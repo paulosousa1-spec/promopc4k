@@ -1,16 +1,16 @@
 {
   "versao": "0.4.0",
-  "atualizado_em_utc": "2026-12-08T13:27:14.859753+00:00",
+  "atualizado_em_utc": "2026-12-08T20:43:01.315157+00:00",
   "fonte": "Google News RSS - pistas publicas, nao catalogo oficial",
   "idade_maxima_dias": 30,
   "orcamento_maximo_eur": 1400.0,
   "consultas_planeadas": 18,
   "consultas_concluidas": 18,
   "consultas_com_erro": 0,
-  "total_pistas": 113,
+  "total_pistas": 108,
   "contagem_por_classificacao": {
-    "computador_a_validar": 4,
-    "rever_relevancia": 109
+    "computador_a_validar": 3,
+    "rever_relevancia": 105
   },
   "nota": "Triagem automatica. Nenhum preco, stock, vendedor, portes ou desconto e confirmado por este script.",
   "erros": [],
@@ -34,7 +34,7 @@
       "cpu": "Ryzen 7 9850X3D",
       "ram_gb": 32,
       "ssd_gb": null,
-      "idade_dias": 20,
+      "idade_dias": 21,
       "sinais": {
         "pc_completo": true,
         "gpu_identificada": true,
@@ -52,44 +52,6 @@
         "condicoes de cupoes ou cashback"
       ],
       "publicado_em_utc": "2026-11-17T18:39:35+00:00"
-    },
-    {
-      "classificacao": "computador_a_validar",
-      "pontuacao_triagem": 9,
-      "titulo": "Desktop Gaming CAPTIVA 106559 | AMD Ryzen 9 9900X | GeForce RTX 5070 Ti | 16 GB | SSD 1TB - Fnac.pt",
-      "resumo": "Desktop Gaming CAPTIVA 106559 | AMD Ryzen 9 9900X | GeForce RTX 5070 Ti | 16 GB | SSD 1TB &nbsp;&nbsp; Fnac.pt",
-      "url_origem": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOVW5MNERQMThsT2h4WHRmSXZVeTNOSlVaWHRtTzdUZ2FqRTVmNDc2bzVFNDUtUjFaaWxLMjAtZ09QVlFIQmRSeFhsRWhRSE1rRDQ1RFhldGxoa0EydWY2VGlubWpOVFNjaE1HTnNlYmRqVlJ2dVJkQTVJMUN6N0d6UHdRaC1nNnBPaWdxSTMxT1B2OUZPdmhxOVVPOU1TQldRelV4Yl9lcWtqOE5keVprZm5n?oc=5",
-      "url_produto_direto": null,
-      "dominio_origem": "news.google.com",
-      "preco_mencionado_eur": null,
-      "preco_confirmado": false,
-      "stock_confirmado": false,
-      "vendedor_confirmado": false,
-      "portes_confirmados": false,
-      "gpu": "RTX 5070 Ti",
-      "vram_gb": 16,
-      "nivel_4k_orientativo": 8,
-      "cpu": "Ryzen 9 9900X",
-      "ram_gb": null,
-      "ssd_gb": null,
-      "idade_dias": 0,
-      "sinais": {
-        "pc_completo": true,
-        "gpu_identificada": true,
-        "termos_promocionais": false,
-        "loja_reconhecida": false,
-        "conteudo_potencialmente_editorial": false
-      },
-      "validacao_pendente": [
-        "preco atual na loja",
-        "stock",
-        "vendedor e expedicao",
-        "portes",
-        "configuracao completa",
-        "historico de preco",
-        "condicoes de cupoes ou cashback"
-      ],
-      "publicado_em_utc": "2026-12-08T02:15:36+00:00"
     },
     {
       "classificacao": "computador_a_validar",
@@ -322,44 +284,6 @@
     {
       "classificacao": "rever_relevancia",
       "pontuacao_triagem": 3,
-      "titulo": "Computador Portátil ASUS Zenbook UX3480KA-A72BOHDAS01 | 14'' | AMD Ryzen AI 7 345 | Radeon 840M | 24 GB - Fnac.pt",
-      "resumo": "Computador Portátil ASUS Zenbook UX3480KA-A72BOHDAS01 | 14'' | AMD Ryzen AI 7 345 | Radeon 840M | 24 GB &nbsp;&nbsp; Fnac.pt",
-      "url_origem": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNaF9Yb3hPSmR0aHE0WHpJV0NYLU0tTVZGbVY3UmlkSkg4QUFrM09uWWRaVm85VTk4ZmRWWk4zOUFENnpiSGpCeWVETHprcF9rOEVkZTc5aFVPbjVnalVqckZEVHpmTGViTWxwUjN6Yk9BaUhtYks1bGN6OFBjVnExNl94ZEZhbTVkYkl6a1RqMFBodU1rQ010SzJLQ0VnUGN0X3RWS1hLUDAwcVVuX2NqUkZzcVViQzhVV1ROa0hGbFdibWJtTnI2Q3dNZVQybzA?oc=5",
-      "url_produto_direto": null,
-      "dominio_origem": "news.google.com",
-      "preco_mencionado_eur": null,
-      "preco_confirmado": false,
-      "stock_confirmado": false,
-      "vendedor_confirmado": false,
-      "portes_confirmados": false,
-      "gpu": null,
-      "vram_gb": null,
-      "nivel_4k_orientativo": null,
-      "cpu": null,
-      "ram_gb": null,
-      "ssd_gb": null,
-      "idade_dias": 4,
-      "sinais": {
-        "pc_completo": true,
-        "gpu_identificada": false,
-        "termos_promocionais": false,
-        "loja_reconhecida": false,
-        "conteudo_potencialmente_editorial": false
-      },
-      "validacao_pendente": [
-        "preco atual na loja",
-        "stock",
-        "vendedor e expedicao",
-        "portes",
-        "configuracao completa",
-        "historico de preco",
-        "condicoes de cupoes ou cashback"
-      ],
-      "publicado_em_utc": "2026-12-04T04:48:13+00:00"
-    },
-    {
-      "classificacao": "rever_relevancia",
-      "pontuacao_triagem": 3,
       "titulo": "Compre Computadores Desktop online - Globaldata",
       "resumo": "Compre Computadores Desktop online &nbsp;&nbsp; Globaldata",
       "url_origem": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1KNFNnSy1FSU4tcHpEek1DWHJGclppNzdLMjgxY3NlNUJqeF94SkZfZ05RQk9oTmhuRXk1Z1ViellxR0t1OE81LWhiQXg0R3JkQnBKa3Zld1QxYmtGZ05KR3g3M3BOaHJZT0c2ZFlKamV6ZFZMNXE5WWF3?oc=5",
@@ -414,7 +338,7 @@
       "cpu": "Core Ultra 7 356H",
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 4,
+      "idade_dias": 5,
       "sinais": {
         "pc_completo": true,
         "gpu_identificada": false,
@@ -436,9 +360,9 @@
     {
       "classificacao": "rever_relevancia",
       "pontuacao_triagem": 3,
-      "titulo": "Computador Desktop PCDIGA Gaming GML-PI514PL6 - PCDIGA",
-      "resumo": "Computador Desktop PCDIGA Gaming GML-PI514PL6 &nbsp;&nbsp; PCDIGA",
-      "url_origem": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOSkdHUm8zOHdrZWd0QTN2OGtzMW14dEV1WE54ZlFqWFRPVHpQREN2aUpENGtsMDlZbFhyY2pPV1ZPWUh4Szl6TkJuWmQtVWVkSy10WFJsWm9QYmE1ZkZ1aTFMQzU2RTRQNF9yenVHSVllSk5Wb2pNS09uYVFZemVyYmJNNzBXVTU5VkFCUmtjZTMtZXVuMnVvaWlHcjJXc3o3aTNISG1EMl9hMzBUeEJaenpqSXlfNG91SEtNbTNlZFZJVHkwX2x5T2lLZHFGb3YzcVBHekhSajlqNkYtOTN5X0VLeXBtVENmYjIya0lBcmlmQThtdkFRUGk5ck5BUFlj?oc=5",
+      "titulo": "Computador AURA Gamer-PC Ryzen 5 5500 16GB DDR4 512GB RTX 3050 WiFi W11 - Globaldata",
+      "resumo": "Computador AURA Gamer-PC Ryzen 5 5500 16GB DDR4 512GB RTX 3050 WiFi W11 &nbsp;&nbsp; Globaldata",
+      "url_origem": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSUwtZ01VaXJDWjhpQmtQeFM1V2pnYmtOY0NuSlRHUk5US0xHZFlQNU9jV1BnbHhyOG10NWlqMkpnZWlOVEZOSkctSDVRTW41Zy1KeUFGQnRseE1Ob3hpYTYwdmFFczJ6bExYS1hWTmctSWFkU3FmZTZQdjVEbkxuWXBWdkRDSnJucXBUcEpqUVhwNTAyc3NfbWRpUVB4QnpUOUFNcmdROXJQeHM0cm95VGVCcnBpb1ZmR0I0?oc=5",
       "url_produto_direto": null,
       "dominio_origem": "news.google.com",
       "preco_mencionado_eur": null,
@@ -449,10 +373,10 @@
       "gpu": null,
       "vram_gb": null,
       "nivel_4k_orientativo": null,
-      "cpu": null,
-      "ram_gb": null,
+      "cpu": "Ryzen 5 5500",
+      "ram_gb": 16,
       "ssd_gb": null,
-      "idade_dias": 7,
+      "idade_dias": 5,
       "sinais": {
         "pc_completo": true,
         "gpu_identificada": false,
@@ -469,7 +393,7 @@
         "historico de preco",
         "condicoes de cupoes ou cashback"
       ],
-      "publicado_em_utc": "2026-12-01T12:09:28+00:00"
+      "publicado_em_utc": "2026-12-03T08:00:00+00:00"
     },
     {
       "classificacao": "rever_relevancia",
@@ -507,14 +431,14 @@
         "historico de preco",
         "condicoes de cupoes ou cashback"
       ],
-      "publicado_em_utc": "2026-11-30T12:00:00+00:00"
+      "publicado_em_utc": "2026-11-30T08:00:00+00:00"
     },
     {
       "classificacao": "rever_relevancia",
       "pontuacao_triagem": 3,
-      "titulo": "Computador Desktop PCDIGA Gaming GML-MR77XM6 - PCDIGA",
-      "resumo": "Computador Desktop PCDIGA Gaming GML-MR77XM6 &nbsp;&nbsp; PCDIGA",
-      "url_origem": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQSU9UVzAwUHMySm5NN2swOU42SGd1YV9fWWh1aGt4a2ZJSHVfLUk2TWdLcmtOSU9Va3lmRlNXSWpEX2llRENSSlAxaFQ0UnZId3d0WFdSSEFvNkhObmVaUTMxYlFjTXQ3SlhxMEh0Y0VxMHNucmZZT3l6bHduMFJXZGV6TTdkVF9xOUVvY1MzdkV2RWV4X25hMTAtdFo2amFqSEs1OUhyOGs4VUZhOEJ4TmMwd083aFpjLVV6QkM4NWQzdk9pNm5ISkMxbnM0WTF3bVlaWUV0UGdOWHpaUVJibzRjQXVjMTIxWHRHWWlzSXkzSmdsNWNZN1Zn?oc=5",
+      "titulo": "Computador Desktop PCDIGA Gaming GML-AR57UL6 POWERED BY ASUS - PCDIGA",
+      "resumo": "Computador Desktop PCDIGA Gaming GML-AR57UL6 POWERED BY ASUS &nbsp;&nbsp; PCDIGA",
+      "url_origem": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQcUZzaU16OEtkM0o5OHZRQ1g5c0pvTDJVYzJIQUZHSThxTVpibndweHFTMF93M19xdnI5Rk1SSEdtZll0SXRKbGdsc05ZOG5ESlExYktReUZwTnIza3I5R3VzNHFvS0VWZlFOUXM5Z0FYaHd2VzFmMm9JSGljQ2hJamE1RFV5dHlEN1pkejdZUEtOOS1yYkR1RjVOdjhIR2JrVWp4OTk5RHREeUJUNE9YRm93dmNKeXRUNTZKeGFXRjVTdVVsM2JtbE9KRkFDTFpHMkxPS0s5OXlDRzJsZjBKX3BVSXpZeXBKNWI5VWlESGlGR3JKblBFSWhYN3RCa3pjc0FhWjV4SjgtajZ4d25CVQ?oc=5",
       "url_produto_direto": null,
       "dominio_origem": "news.google.com",
       "preco_mencionado_eur": null,
@@ -528,7 +452,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 16,
+      "idade_dias": 15,
       "sinais": {
         "pc_completo": true,
         "gpu_identificada": false,
@@ -545,14 +469,14 @@
         "historico de preco",
         "condicoes de cupoes ou cashback"
       ],
-      "publicado_em_utc": "2026-11-21T13:50:31+00:00"
+      "publicado_em_utc": "2026-11-23T06:31:40+00:00"
     },
     {
       "classificacao": "rever_relevancia",
       "pontuacao_triagem": 3,
-      "titulo": "Computador Desktop PCDIGA Gaming GML-AR57VL6 POWERED BY ASUS - PCDIGA",
-      "resumo": "Computador Desktop PCDIGA Gaming GML-AR57VL6 POWERED BY ASUS &nbsp;&nbsp; PCDIGA",
-      "url_origem": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQajBfdGpvT2JCSldQb2RaY0RzMl8taG96MlR1VVVyYWY4THhvTVlVUWZDWE56cGRkRkU5VGxCY1doZWxGOHI2MUxXWk5ib0lJaVZYdzJ6SEh2cEFYaE5SNmlXMGxuWENlaUg1al9UdHM0YVJ6a1lxQ2ItTGR2ZU9BTUZhVG90ZlZoWkYwY1pqLS1wY2pmSTlCdVdMd29nU2FJTkVIMzZPemloU0JBQUdfbERYcVczb2JFYlI5elEyLU9kbVNWaXVKSm5wLXkwMjktUzRpTkhDMlh5NXZDa2JfdWllZWRzb01YckxCS0V3bWdxaEtDaGVUemduRjU0VElMNS1iMFZ0aE1jMktIT09lSg?oc=5",
+      "titulo": "Computador Desktop PCDIGA Gaming GML-MR77XM6 - PCDIGA",
+      "resumo": "Computador Desktop PCDIGA Gaming GML-MR77XM6 &nbsp;&nbsp; PCDIGA",
+      "url_origem": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQSU9UVzAwUHMySm5NN2swOU42SGd1YV9fWWh1aGt4a2ZJSHVfLUk2TWdLcmtOSU9Va3lmRlNXSWpEX2llRENSSlAxaFQ0UnZId3d0WFdSSEFvNkhObmVaUTMxYlFjTXQ3SlhxMEh0Y0VxMHNucmZZT3l6bHduMFJXZGV6TTdkVF9xOUVvY1MzdkV2RWV4X25hMTAtdFo2amFqSEs1OUhyOGs4VUZhOEJ4TmMwd083aFpjLVV6QkM4NWQzdk9pNm5ISkMxbnM0WTF3bVlaWUV0UGdOWHpaUVJibzRjQXVjMTIxWHRHWWlzSXkzSmdsNWNZN1Zn?oc=5",
       "url_produto_direto": null,
       "dominio_origem": "news.google.com",
       "preco_mencionado_eur": null,
@@ -583,7 +507,7 @@
         "historico de preco",
         "condicoes de cupoes ou cashback"
       ],
-      "publicado_em_utc": "2026-11-20T22:36:59+00:00"
+      "publicado_em_utc": "2026-11-21T13:50:31+00:00"
     },
     {
       "classificacao": "rever_relevancia",
@@ -664,6 +588,44 @@
     {
       "classificacao": "rever_relevancia",
       "pontuacao_triagem": 3,
+      "titulo": "MSI EdgeMesa N AI+: Mini PC Com NVIDIA RTX Spark Para Correr IA Localmente - PCDIGA",
+      "resumo": "MSI EdgeMesa N AI+: Mini PC Com NVIDIA RTX Spark Para Correr IA Localmente &nbsp;&nbsp; PCDIGA",
+      "url_origem": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNa25YT29sY1duRFZPeFNxQlJETUdBQ2ZEcnY3U01LY0ZRYnZBdzcyU1BsXzhWbDhaY0RqRzlFaU9velc1cVhyNmFxMlYyMURjZEZlNDgtaFRKSkJ5MktCZ2tQZm5HRmFwYjlNODdxRjlEV016RkVtRzFCT1BIVWFQQ0VpN2R2ai13cHRlejdfRzRfWUhLV0JwWERhNi14UXVxd3hTUGIxOThXX3VUZzU0?oc=5",
+      "url_produto_direto": null,
+      "dominio_origem": "news.google.com",
+      "preco_mencionado_eur": null,
+      "preco_confirmado": false,
+      "stock_confirmado": false,
+      "vendedor_confirmado": false,
+      "portes_confirmados": false,
+      "gpu": null,
+      "vram_gb": null,
+      "nivel_4k_orientativo": null,
+      "cpu": null,
+      "ram_gb": null,
+      "ssd_gb": null,
+      "idade_dias": 19,
+      "sinais": {
+        "pc_completo": true,
+        "gpu_identificada": false,
+        "termos_promocionais": false,
+        "loja_reconhecida": false,
+        "conteudo_potencialmente_editorial": false
+      },
+      "validacao_pendente": [
+        "preco atual na loja",
+        "stock",
+        "vendedor e expedicao",
+        "portes",
+        "configuracao completa",
+        "historico de preco",
+        "condicoes de cupoes ou cashback"
+      ],
+      "publicado_em_utc": "2026-11-19T08:00:00+00:00"
+    },
+    {
+      "classificacao": "rever_relevancia",
+      "pontuacao_triagem": 3,
       "titulo": "Computador Portátil Híbrido 2 em 1 Lenovo Yoga 9 2-in-1 16N1X11 | 16'' | NVIDIA RTX Spark N1X | 32 GB | SSD 1TB - Fnac.pt",
       "resumo": "Computador Portátil Híbrido 2 em 1 Lenovo Yoga 9 2-in-1 16N1X11 | 16'' | NVIDIA RTX Spark N1X | 32 GB | SSD 1TB &nbsp;&nbsp; Fnac.pt",
       "url_origem": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQbDUxNThEb2RrUk9wLS1sUVc4d0pybU53clR3SUhUU1U5MDRoMmFYNHVTRFJ4UEdzTFgyUFJrQVBXall3TldTTTk3UE5Td1JsX29ZdUJMTHZLa1FwRFQtal9DaGE5MXprTklFUUxpNjhhTktYMmlRS1RkWm9EdTlRM0YwTU40VnluenZpMkRab0hIUGxIYWxSS2k5QXF2NW1ISEdLMlVaa2lqQTJVVFlXdUZySTJvdWpCQW1jWHZSYmZJR1pua0Q3Tm96Y2M?oc=5",
@@ -680,7 +642,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 19,
+      "idade_dias": 20,
       "sinais": {
         "pc_completo": true,
         "gpu_identificada": false,
@@ -718,7 +680,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 19,
+      "idade_dias": 20,
       "sinais": {
         "pc_completo": true,
         "gpu_identificada": false,
@@ -756,7 +718,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 22,
+      "idade_dias": 23,
       "sinais": {
         "pc_completo": true,
         "gpu_identificada": false,
@@ -984,7 +946,7 @@
       "cpu": null,
       "ram_gb": 16,
       "ssd_gb": null,
-      "idade_dias": 7,
+      "idade_dias": 8,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": true,
@@ -1002,6 +964,44 @@
         "condicoes de cupoes ou cashback"
       ],
       "publicado_em_utc": "2026-11-30T16:54:27+00:00"
+    },
+    {
+      "classificacao": "rever_relevancia",
+      "pontuacao_triagem": -1,
+      "titulo": "Lenovo Days 🔥 | Gama RTX Spark Lenovo com Descontos de até 150€ - PCDIGA",
+      "resumo": "Lenovo Days 🔥 | Gama RTX Spark Lenovo com Descontos de até 150€ &nbsp;&nbsp; PCDIGA",
+      "url_origem": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5ZOEpCRElMeFNhRzNhNUVNT1FPdDQ5WWRkWENuYlRESWZhdUFac2RKNXJ1OVRYdG9oWUpxV0pjVklCT1NJdjdSOUwwT2RFZkxIWEZKMDFyLWcxRzZoWkJzT3h4elFwUlFkRjk2U3Fmaw?oc=5",
+      "url_produto_direto": null,
+      "dominio_origem": "news.google.com",
+      "preco_mencionado_eur": 150.0,
+      "preco_confirmado": false,
+      "stock_confirmado": false,
+      "vendedor_confirmado": false,
+      "portes_confirmados": false,
+      "gpu": null,
+      "vram_gb": null,
+      "nivel_4k_orientativo": null,
+      "cpu": null,
+      "ram_gb": null,
+      "ssd_gb": null,
+      "idade_dias": 11,
+      "sinais": {
+        "pc_completo": false,
+        "gpu_identificada": false,
+        "termos_promocionais": false,
+        "loja_reconhecida": false,
+        "conteudo_potencialmente_editorial": false
+      },
+      "validacao_pendente": [
+        "preco atual na loja",
+        "stock",
+        "vendedor e expedicao",
+        "portes",
+        "configuracao completa",
+        "historico de preco",
+        "condicoes de cupoes ou cashback"
+      ],
+      "publicado_em_utc": "2026-11-27T13:38:51+00:00"
     },
     {
       "classificacao": "rever_relevancia",
@@ -1060,44 +1060,6 @@
       "cpu": null,
       "ram_gb": 16,
       "ssd_gb": 1000,
-      "idade_dias": 6,
-      "sinais": {
-        "pc_completo": false,
-        "gpu_identificada": false,
-        "termos_promocionais": false,
-        "loja_reconhecida": false,
-        "conteudo_potencialmente_editorial": false
-      },
-      "validacao_pendente": [
-        "preco atual na loja",
-        "stock",
-        "vendedor e expedicao",
-        "portes",
-        "configuracao completa",
-        "historico de preco",
-        "condicoes de cupoes ou cashback"
-      ],
-      "publicado_em_utc": "2026-12-01T18:41:39+00:00"
-    },
-    {
-      "classificacao": "rever_relevancia",
-      "pontuacao_triagem": -2,
-      "titulo": "Portátil Apple MacBook Pro M5 Pro 14.2\" 15-Cores 24GB RAM 1TB SSD Preto Espacial - Globaldata",
-      "resumo": "Portátil Apple MacBook Pro M5 Pro 14.2\" 15-Cores 24GB RAM 1TB SSD Preto Espacial &nbsp;&nbsp; Globaldata",
-      "url_origem": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1ueEhGVEpwd3h4ZzJBYlNVcXY1U0Z2RWpZNFQ1THhsSERwTW43bzlPZXpTMklBSFRqYVl1VHY1b3ozMjNCeTJnVGExRzRnOHJz?oc=5",
-      "url_produto_direto": null,
-      "dominio_origem": "news.google.com",
-      "preco_mencionado_eur": null,
-      "preco_confirmado": false,
-      "stock_confirmado": false,
-      "vendedor_confirmado": false,
-      "portes_confirmados": false,
-      "gpu": null,
-      "vram_gb": null,
-      "nivel_4k_orientativo": null,
-      "cpu": null,
-      "ram_gb": null,
-      "ssd_gb": 1000,
       "idade_dias": 7,
       "sinais": {
         "pc_completo": false,
@@ -1115,7 +1077,7 @@
         "historico de preco",
         "condicoes de cupoes ou cashback"
       ],
-      "publicado_em_utc": "2026-11-30T19:42:11+00:00"
+      "publicado_em_utc": "2026-12-01T18:41:39+00:00"
     },
     {
       "classificacao": "rever_relevancia",
@@ -1234,9 +1196,9 @@
     {
       "classificacao": "rever_relevancia",
       "pontuacao_triagem": -3,
-      "titulo": "Rato Gaming SteelSeries Aerox 3 Gen2 Wireless + Bluetooth TrueMove Air 26000DPI 4K Shadow - Globaldata",
-      "resumo": "Rato Gaming SteelSeries Aerox 3 Gen2 Wireless + Bluetooth TrueMove Air 26000DPI 4K Shadow &nbsp;&nbsp; Globaldata",
-      "url_origem": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNVlhGSG9JZjNJYkdYSzRad3V2NTE2aENQSE5GVVFhQ0JzMWMwSmhjNkxSU3dNclhYcG44QmM5YWZONHp2ZkVMM2oyaUN6TWdMYk9kV2dOQ19qR2lEbXdGN3hkcGZnbzBWMTgzcW9CQkZJYWUwUl82YjM3YVRURnFCdkpiTzlKZlMxTlFiNjlZeURqT0t0ZHdRWFBuOWRSZDFCTjRDdDA4VzI3M3AzeXpTOEhGaHlzS3c4OWxXeHYzc2xNdw?oc=5",
+      "titulo": "Smartband Garmin Cirqa S-M Cinzento - Globaldata",
+      "resumo": "Smartband Garmin Cirqa S-M Cinzento &nbsp;&nbsp; Globaldata",
+      "url_origem": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQTHRNb2pKOVJ2cUE3N2x2bTNVUURZdnQyM0hnQnczaVJUQU1BQ0ctc2VRRlNNMnh5dU1lTVBDdzlWdUJBUGRuc3d6UVlJeG5jd29JVmdCZVRTckZwdWVoRHRzOTRLbUNyQ20xQ1o4X0I5aWdEcGtQQkhBSFVTY0RpUmxWWVlYdw?oc=5",
       "url_produto_direto": null,
       "dominio_origem": "news.google.com",
       "preco_mencionado_eur": null,
@@ -1267,13 +1229,13 @@
         "historico de preco",
         "condicoes de cupoes ou cashback"
       ],
-      "publicado_em_utc": "2026-12-07T21:35:20+00:00"
+      "publicado_em_utc": "2026-12-08T01:08:22+00:00"
     },
     {
       "classificacao": "rever_relevancia",
       "pontuacao_triagem": -3,
-      "titulo": "intel bundle holiday - Fnac.pt",
-      "resumo": "intel bundle holiday &nbsp;&nbsp; Fnac.pt",
+      "titulo": "intel bundle holiday - Fnac.pt - Fnac.pt",
+      "resumo": "intel bundle holiday - Fnac.pt &nbsp;&nbsp; Fnac.pt",
       "url_origem": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQVTNGdEszWE9oUml3aFNEY3BVaktleFZZQVFQMDNvOE9BUklNcW9iNDBBckhyYkwycmh5RUstd0pDZmtEU01XM21DMnhuYzhEM0dnWi1iNTZiV1RYRXV5NHpPb3ZzSUxHcE5zR3dtVmt3Rlg4RXk4TWw1V2c5aWtueQ?oc=5",
       "url_produto_direto": null,
       "dominio_origem": "news.google.com",
@@ -1288,7 +1250,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 0,
+      "idade_dias": 1,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": false,
@@ -1326,7 +1288,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 0,
+      "idade_dias": 1,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": false,
@@ -1478,7 +1440,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 2,
+      "idade_dias": 3,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": false,
@@ -1516,7 +1478,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": 512,
-      "idade_dias": 2,
+      "idade_dias": 3,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": false,
@@ -1554,7 +1516,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 2,
+      "idade_dias": 3,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": false,
@@ -1668,44 +1630,6 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 3,
-      "sinais": {
-        "pc_completo": false,
-        "gpu_identificada": false,
-        "termos_promocionais": false,
-        "loja_reconhecida": false,
-        "conteudo_potencialmente_editorial": false
-      },
-      "validacao_pendente": [
-        "preco atual na loja",
-        "stock",
-        "vendedor e expedicao",
-        "portes",
-        "configuracao completa",
-        "historico de preco",
-        "condicoes de cupoes ou cashback"
-      ],
-      "publicado_em_utc": "2026-12-04T19:54:58+00:00"
-    },
-    {
-      "classificacao": "rever_relevancia",
-      "pontuacao_triagem": -3,
-      "titulo": "Portátil ASUS VivoBook 14 Flip TP3407AA-73BOHDCP1 14\" Ultra 7 355 32GB 1TB Intel Graphics WUXGA Touch W11 Pro - Globaldata",
-      "resumo": "Portátil ASUS VivoBook 14 Flip TP3407AA-73BOHDCP1 14\" Ultra 7 355 32GB 1TB Intel Graphics WUXGA Touch W11 Pro &nbsp;&nbsp; Globaldata",
-      "url_origem": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNbHplWW9CT0M1Tkt0b283OFFBWEs0YkhMSVNKSkJXMDljLUNDeG9zWDZMRk5WV241cGdDZWFLZU9Hd0xmZkh4YngyZF9rbFU2ZEZlTDViZFY3cnJNZzRvZGhVd3lRS25ONGlTdGhlT3ZzWXdST18ydnAwTzR4a2VrOEVxREZHS3FYTUtmVmpGTFU0LURIZklzU0NxU2luZ18xTUFwY1hPZUdzaGRCM2QyUWV0Q2ZtR202MzlLVWJteTJJRmQ0SHdVTXJxY2VsR3NhMWNIYlBfS3p2X2xXcV9GX1Z5M1lHVG5ieTA0?oc=5",
-      "url_produto_direto": null,
-      "dominio_origem": "news.google.com",
-      "preco_mencionado_eur": null,
-      "preco_confirmado": false,
-      "stock_confirmado": false,
-      "vendedor_confirmado": false,
-      "portes_confirmados": false,
-      "gpu": null,
-      "vram_gb": null,
-      "nivel_4k_orientativo": null,
-      "cpu": null,
-      "ram_gb": null,
-      "ssd_gb": null,
       "idade_dias": 4,
       "sinais": {
         "pc_completo": false,
@@ -1723,7 +1647,7 @@
         "historico de preco",
         "condicoes de cupoes ou cashback"
       ],
-      "publicado_em_utc": "2026-12-04T10:17:25+00:00"
+      "publicado_em_utc": "2026-12-04T19:54:58+00:00"
     },
     {
       "classificacao": "rever_relevancia",
@@ -1766,82 +1690,6 @@
     {
       "classificacao": "rever_relevancia",
       "pontuacao_triagem": -3,
-      "titulo": "Compre Caixas online - Globaldata",
-      "resumo": "Compre Caixas online &nbsp;&nbsp; Globaldata",
-      "url_origem": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9ma3pEODJoM05wdHMwc2JkWUJldWNXc3M1Y1BTQVQxbjJPVmxZQUNkay1ZUF80TW5SczdBRFJ3aHQ1d2lNMlNjTFlWaHF0RERZVDlYVkh6VnRLcmI2dV84UjZNREM4UQ?oc=5",
-      "url_produto_direto": null,
-      "dominio_origem": "news.google.com",
-      "preco_mencionado_eur": null,
-      "preco_confirmado": false,
-      "stock_confirmado": false,
-      "vendedor_confirmado": false,
-      "portes_confirmados": false,
-      "gpu": null,
-      "vram_gb": null,
-      "nivel_4k_orientativo": null,
-      "cpu": null,
-      "ram_gb": null,
-      "ssd_gb": null,
-      "idade_dias": 4,
-      "sinais": {
-        "pc_completo": false,
-        "gpu_identificada": false,
-        "termos_promocionais": false,
-        "loja_reconhecida": false,
-        "conteudo_potencialmente_editorial": false
-      },
-      "validacao_pendente": [
-        "preco atual na loja",
-        "stock",
-        "vendedor e expedicao",
-        "portes",
-        "configuracao completa",
-        "historico de preco",
-        "condicoes de cupoes ou cashback"
-      ],
-      "publicado_em_utc": "2026-12-03T23:40:20+00:00"
-    },
-    {
-      "classificacao": "rever_relevancia",
-      "pontuacao_triagem": -3,
-      "titulo": "Thermal Pad Thermal Grizzly Minus Pad Pro 120x20x0,75mm(Pack 2) - Globaldata",
-      "resumo": "Thermal Pad Thermal Grizzly Minus Pad Pro 120x20x0,75mm(Pack 2) &nbsp;&nbsp; Globaldata",
-      "url_origem": "https://news.google.com/rss/articles/CBMirwFBVV95cUxONGRWcmZGZWRUX2djaVV1eTY4Y05BTWdwdVBKelNSOUxvUFVfb3NCNHVqUzVWSW95MlVueWlCc2puZ0hINWVabktzV0gtVU02ekRtS1dLaU1ibDQ4MXAwRkpoVW1nZ2Nqc2E4bUkyOElablhUU1hWQmM2dUVIUWI4V0NrUWUwX1ZmR2NCY3BvbjdfRG5hdktLUzN5U3NlcTl4RDBTY0xwMFJDa3VzR1Nj?oc=5",
-      "url_produto_direto": null,
-      "dominio_origem": "news.google.com",
-      "preco_mencionado_eur": null,
-      "preco_confirmado": false,
-      "stock_confirmado": false,
-      "vendedor_confirmado": false,
-      "portes_confirmados": false,
-      "gpu": null,
-      "vram_gb": null,
-      "nivel_4k_orientativo": null,
-      "cpu": null,
-      "ram_gb": null,
-      "ssd_gb": null,
-      "idade_dias": 4,
-      "sinais": {
-        "pc_completo": false,
-        "gpu_identificada": false,
-        "termos_promocionais": false,
-        "loja_reconhecida": false,
-        "conteudo_potencialmente_editorial": false
-      },
-      "validacao_pendente": [
-        "preco atual na loja",
-        "stock",
-        "vendedor e expedicao",
-        "portes",
-        "configuracao completa",
-        "historico de preco",
-        "condicoes de cupoes ou cashback"
-      ],
-      "publicado_em_utc": "2026-12-03T19:49:56+00:00"
-    },
-    {
-      "classificacao": "rever_relevancia",
-      "pontuacao_triagem": -3,
       "titulo": "ASUS ROG Maximus Z990 Hero e Strix Z990-E Gaming: O Que Já Sabemos das Novas Motherboards Para Intel Nova Lake - PCDIGA",
       "resumo": "ASUS ROG Maximus Z990 Hero e Strix Z990-E Gaming: O Que Já Sabemos das Novas Motherboards Para Intel Nova Lake &nbsp;&nbsp; PCDIGA",
       "url_origem": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNSmdDbFNoWTUzQ2dwZEhqNU9zYXYybVFleU5aWFRxNzA5d2VRX1Q2dlQ0WExwVk5qQTVFUXctdU5MZExYX2ZKNXc0RWZQLUZGLVFnTkl0Vk9jQ2k5NWk5YWNyelI5eU9rUm1nZGJiV2ZWQVU3ckNVQm5IbGlMMjRlODFycGFBbDBSRjNNQS01M0hFODdiOVZ6djNvM3dQUFM3RG54d1FyU2x4QURIVDNrRDlPXzl5Yy00UjJTLUhpRTlmSW5qRXBzT054NHB0SG1oQ3A3WjFDSC1Dd0IzalBrNQ?oc=5",
@@ -1858,7 +1706,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 4,
+      "idade_dias": 5,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": false,
@@ -1972,7 +1820,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 5,
+      "idade_dias": 6,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": false,
@@ -1990,44 +1838,6 @@
         "condicoes de cupoes ou cashback"
       ],
       "publicado_em_utc": "2026-12-02T19:51:42+00:00"
-    },
-    {
-      "classificacao": "rever_relevancia",
-      "pontuacao_triagem": -3,
-      "titulo": "LEGO PlayStation 72306: A PS1 Original Agora em 1911 Blocos - PCDIGA",
-      "resumo": "LEGO PlayStation 72306: A PS1 Original Agora em 1911 Blocos &nbsp;&nbsp; PCDIGA",
-      "url_origem": "https://news.google.com/rss/articles/CBMingFBVV95cUxQcjVId1JMQjFjUDNaaGQ3OW1IVEdiVC00YVZ4R2xiY0tLR1N4cE9yaGJjemVaVzd3bzVjWldUa1YzSUM1aGZDYlQtLWlyNlFzUDlWR211LTlUMUE4YU1mQlpodGszMm1URm1pQmVlX0l6b01NMjZvMVhzZ3dYOVNhWDRHNzJPenZKNlUtdmltR0I4bTc5aTVDdUxIT1FqUQ?oc=5",
-      "url_produto_direto": null,
-      "dominio_origem": "news.google.com",
-      "preco_mencionado_eur": null,
-      "preco_confirmado": false,
-      "stock_confirmado": false,
-      "vendedor_confirmado": false,
-      "portes_confirmados": false,
-      "gpu": null,
-      "vram_gb": null,
-      "nivel_4k_orientativo": null,
-      "cpu": null,
-      "ram_gb": null,
-      "ssd_gb": null,
-      "idade_dias": 5,
-      "sinais": {
-        "pc_completo": false,
-        "gpu_identificada": false,
-        "termos_promocionais": false,
-        "loja_reconhecida": false,
-        "conteudo_potencialmente_editorial": false
-      },
-      "validacao_pendente": [
-        "preco atual na loja",
-        "stock",
-        "vendedor e expedicao",
-        "portes",
-        "configuracao completa",
-        "historico de preco",
-        "condicoes de cupoes ou cashback"
-      ],
-      "publicado_em_utc": "2026-12-02T17:25:36+00:00"
     },
     {
       "classificacao": "rever_relevancia",
@@ -2066,6 +1876,44 @@
         "condicoes de cupoes ou cashback"
       ],
       "publicado_em_utc": "2026-12-02T09:02:00+00:00"
+    },
+    {
+      "classificacao": "rever_relevancia",
+      "pontuacao_triagem": -3,
+      "titulo": "Corsair Kit 32GB (2 x 16GB) DDR5 6400MHz Vengeance RGB Black CL32 - Globaldata",
+      "resumo": "Corsair Kit 32GB (2 x 16GB) DDR5 6400MHz Vengeance RGB Black CL32 &nbsp;&nbsp; Globaldata",
+      "url_origem": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNU2VHMVpKVHQ0Y2Y4UVU2TU93bnFaTVlJazdJU254M0xxenVMN240dEptMFRfRnBTemFkZVJnR3JHdXZCT0ZFM2s1RjZmUDlkYkdTNTZYS3FyT2NXLUctWllmdllwa1dUVkY2VU9EWUNJN19XWUpjVXNIbUVqRzRlYVNodnUwNm5penRPSG1WblJTcnBhMmZtNm1BRGxYeDZmOHVtM2c1RkozSW12RkN4MkI4SQ?oc=5",
+      "url_produto_direto": null,
+      "dominio_origem": "news.google.com",
+      "preco_mencionado_eur": null,
+      "preco_confirmado": false,
+      "stock_confirmado": false,
+      "vendedor_confirmado": false,
+      "portes_confirmados": false,
+      "gpu": null,
+      "vram_gb": null,
+      "nivel_4k_orientativo": null,
+      "cpu": null,
+      "ram_gb": null,
+      "ssd_gb": null,
+      "idade_dias": 6,
+      "sinais": {
+        "pc_completo": false,
+        "gpu_identificada": false,
+        "termos_promocionais": false,
+        "loja_reconhecida": false,
+        "conteudo_potencialmente_editorial": false
+      },
+      "validacao_pendente": [
+        "preco atual na loja",
+        "stock",
+        "vendedor e expedicao",
+        "portes",
+        "configuracao completa",
+        "historico de preco",
+        "condicoes de cupoes ou cashback"
+      ],
+      "publicado_em_utc": "2026-12-02T08:00:00+00:00"
     },
     {
       "classificacao": "rever_relevancia",
@@ -2124,7 +1972,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 6,
+      "idade_dias": 7,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": false,
@@ -2142,82 +1990,6 @@
         "condicoes de cupoes ou cashback"
       ],
       "publicado_em_utc": "2026-12-01T19:25:36+00:00"
-    },
-    {
-      "classificacao": "rever_relevancia",
-      "pontuacao_triagem": -3,
-      "titulo": "Rato SteelSeries Rival Pro Wireless UWB Optical Switches 42000DPI 8K Branco - Globaldata",
-      "resumo": "Rato SteelSeries Rival Pro Wireless UWB Optical Switches 42000DPI 8K Branco &nbsp;&nbsp; Globaldata",
-      "url_origem": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUmZrN1hBaHlkS3pBX2tFODhkTkJWWmJ6ekJ5UDlEYTVKYTk5Z1QxWjdBYnlRSkE1N2tKVV9aWVJlR05YZ1VCWlV5UFA1dWhMaXowWldqRGhQbnBkY0ZrVjROeTk3TFNkbkhfS01MN2xKSVdZZjN5empnUVE5NC1jRy1XUll3UWVZN1NVODJrS29aMFhJUGc2US1lbGJPQjg0M01ZLUsxaHBZcnhNQW5YWFR3?oc=5",
-      "url_produto_direto": null,
-      "dominio_origem": "news.google.com",
-      "preco_mencionado_eur": null,
-      "preco_confirmado": false,
-      "stock_confirmado": false,
-      "vendedor_confirmado": false,
-      "portes_confirmados": false,
-      "gpu": null,
-      "vram_gb": null,
-      "nivel_4k_orientativo": null,
-      "cpu": null,
-      "ram_gb": null,
-      "ssd_gb": null,
-      "idade_dias": 6,
-      "sinais": {
-        "pc_completo": false,
-        "gpu_identificada": false,
-        "termos_promocionais": false,
-        "loja_reconhecida": false,
-        "conteudo_potencialmente_editorial": false
-      },
-      "validacao_pendente": [
-        "preco atual na loja",
-        "stock",
-        "vendedor e expedicao",
-        "portes",
-        "configuracao completa",
-        "historico de preco",
-        "condicoes de cupoes ou cashback"
-      ],
-      "publicado_em_utc": "2026-12-01T14:12:29+00:00"
-    },
-    {
-      "classificacao": "rever_relevancia",
-      "pontuacao_triagem": -3,
-      "titulo": "Rato SteelSeries Rival Pro Mini Wireless UWB Optical Switches 42000DPI 8K Branco - Globaldata",
-      "resumo": "Rato SteelSeries Rival Pro Mini Wireless UWB Optical Switches 42000DPI 8K Branco &nbsp;&nbsp; Globaldata",
-      "url_origem": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOVUFENUlWUC13ZG1LMU04ZGdkSVBfa0FaWDVzdzNka19vVGZTSE5RSDZZclNRbEpJUnFOYjI4XzNSYWRlX2pvYWVOQmVtOUJyX2FsTmtORnJGQmttZTI2QkpzR3lKNDJxZEZuYWNrMXprWUhvcTVaUXJ5dXFSelQtblptOS1CV29NVkFqMXBIMG5GVlQ3N3lqbEo1QzZ2dWExd0Y5UG9XOUQwVjZGc3FWbVdIQ2ZEVHJv?oc=5",
-      "url_produto_direto": null,
-      "dominio_origem": "news.google.com",
-      "preco_mencionado_eur": null,
-      "preco_confirmado": false,
-      "stock_confirmado": false,
-      "vendedor_confirmado": false,
-      "portes_confirmados": false,
-      "gpu": null,
-      "vram_gb": null,
-      "nivel_4k_orientativo": null,
-      "cpu": null,
-      "ram_gb": null,
-      "ssd_gb": null,
-      "idade_dias": 6,
-      "sinais": {
-        "pc_completo": false,
-        "gpu_identificada": false,
-        "termos_promocionais": false,
-        "loja_reconhecida": false,
-        "conteudo_potencialmente_editorial": false
-      },
-      "validacao_pendente": [
-        "preco atual na loja",
-        "stock",
-        "vendedor e expedicao",
-        "portes",
-        "configuracao completa",
-        "historico de preco",
-        "condicoes de cupoes ou cashback"
-      ],
-      "publicado_em_utc": "2026-12-01T13:43:48+00:00"
     },
     {
       "classificacao": "rever_relevancia",
@@ -2336,6 +2108,44 @@
     {
       "classificacao": "rever_relevancia",
       "pontuacao_triagem": -3,
+      "titulo": "Thermal Grizzly Intel 1700 Gen CPU Contact Frame - Globaldata",
+      "resumo": "Thermal Grizzly Intel 1700 Gen CPU Contact Frame &nbsp;&nbsp; Globaldata",
+      "url_origem": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOUzJQbWl2TjQ3bEZmN2s5eHo5bkRpZjY3Uk85ZWcxRVQ0MG41YXZJMEdrX1Nxd1B6RDAzcVdFTldXb1czQnEybmUyVExRZGItZXhOdm1GMDRyOGtsZTNKQ3hSQkpHd2RVZzR0RGpyblBJTE52bXNyajhnUl8zbmk2dHJ0Wl80V1JsY19jNXE2ejBDdC1wR3Y1SDR3?oc=5",
+      "url_produto_direto": null,
+      "dominio_origem": "news.google.com",
+      "preco_mencionado_eur": null,
+      "preco_confirmado": false,
+      "stock_confirmado": false,
+      "vendedor_confirmado": false,
+      "portes_confirmados": false,
+      "gpu": null,
+      "vram_gb": null,
+      "nivel_4k_orientativo": null,
+      "cpu": null,
+      "ram_gb": null,
+      "ssd_gb": null,
+      "idade_dias": 7,
+      "sinais": {
+        "pc_completo": false,
+        "gpu_identificada": false,
+        "termos_promocionais": false,
+        "loja_reconhecida": false,
+        "conteudo_potencialmente_editorial": false
+      },
+      "validacao_pendente": [
+        "preco atual na loja",
+        "stock",
+        "vendedor e expedicao",
+        "portes",
+        "configuracao completa",
+        "historico de preco",
+        "condicoes de cupoes ou cashback"
+      ],
+      "publicado_em_utc": "2026-12-01T08:00:00+00:00"
+    },
+    {
+      "classificacao": "rever_relevancia",
+      "pontuacao_triagem": -3,
       "titulo": "Water Cooler CPU AIO Arctic Liquid Freezer III PRO - 280mm - Globaldata",
       "resumo": "Water Cooler CPU AIO Arctic Liquid Freezer III PRO - 280mm &nbsp;&nbsp; Globaldata",
       "url_origem": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPZ0lsbUtNcmRMbTF3Rm5KMERCUlVhdmdKOEtscWREbUhGanZqUXVKMW1KRExIeVlKcmxUUjBTSDdTelB5S3N2ZnJrVVdzQXJ3YWg4RDQxOEIyc29BOFRYZG5pMW1ISmliUGlxQlNCUmU4VWp0MzJMRkZBdER5UnhzOW1QZDFWaHZDV3RSQ2M4TmpwbjlSSEl1WXJpbzBzMGtr?oc=5",
@@ -2374,9 +2184,9 @@
     {
       "classificacao": "rever_relevancia",
       "pontuacao_triagem": -3,
-      "titulo": "Portátil Asus ROG Strix SCAR 18 (2026) 18\" G835LWG-U92B58PB1 Off Black - PCDIGA",
-      "resumo": "Portátil Asus ROG Strix SCAR 18 (2026) 18\" G835LWG-U92B58PB1 Off Black &nbsp;&nbsp; PCDIGA",
-      "url_origem": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNNVZmeEp6QUM4c2tCN1JPQ0x2dmNVWmFvQXNwTEpIQ0dSM0RRd1hQUlh4Skd6R2k4YVlwc1VmM3NNZlBYSHc3elB1X21hcWpEUE53ME9SVm1rd3ROYkI2MDQ1ckRub1owSWlMVGVtYnZQbnE3Ri0taExBZldxOFI5d0RUdEVLU2EtY0tRSkU5ZERnZlFPM1FlMXRsN2ZnX0wtX2hvT2lUc2lmcUd5S0VpaE5vSlVCV3BmZkt1X1l5YTVsUnBRbVhXaG0xQWdPRTR0N2FOMUUta0V4UUE1OUJGaFotOGpickJsc1BUZXNmazdiczhrdUtBbzkxTWV3NjMxakk2VzJweWs4MlBNYktjNFE3Y3BPdw?oc=5",
+      "titulo": "Placa de Som Creative Sound Blaster X4 - Globaldata",
+      "resumo": "Placa de Som Creative Sound Blaster X4 &nbsp;&nbsp; Globaldata",
+      "url_origem": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQNEhTcldkMWxGSFBTWEdQRGxqWkQ1RFU0QXp5NTNRZEpWQkRabGFyYmh2bFpQUFVZbFZDblUzVW9nYWpaWk1Ua2tFcTRGVElORVZKNHJ1UWlCcmMwR25ZUUVXWVo5Y2pMcjBmZHB2NnNxeHBsZ0NyM1psbWVYdzZENlZ0TWJWQWN1UjVJ?oc=5",
       "url_produto_direto": null,
       "dominio_origem": "news.google.com",
       "preco_mencionado_eur": null,
@@ -2390,7 +2200,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 9,
+      "idade_dias": 7,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": false,
@@ -2407,14 +2217,14 @@
         "historico de preco",
         "condicoes de cupoes ou cashback"
       ],
-      "publicado_em_utc": "2026-11-29T10:41:59+00:00"
+      "publicado_em_utc": "2026-12-01T08:00:00+00:00"
     },
     {
       "classificacao": "rever_relevancia",
       "pontuacao_triagem": -3,
-      "titulo": "Access Point Ubiquiti UniFi U6 Mesh Pro Wi-Fi 6 Dual-Band PoE - Globaldata",
-      "resumo": "Access Point Ubiquiti UniFi U6 Mesh Pro Wi-Fi 6 Dual-Band PoE &nbsp;&nbsp; Globaldata",
-      "url_origem": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNeGduRl81Si1TTnloZndwTUFDZjdncmh3Z09rMjdQTHpXV1g4MFJJbldsVkhVSUp0Um5WaG5VNlNGT25sUmljakVSbDRZZDF1NzNFY2dEb1hEYmhSd0ZCS29CQU5nLUxaQ2kzYmZCeUlsbV9neElUazl3RDhmcmJsaF8xMFA2ZDRBVjc2LThtLWIxejJwdXBmOGtCSFlOdlZPT21kM2hENA?oc=5",
+      "titulo": "Monitor AOC Gaming 27\" Q27G4ZD QD-OLED QHD 280Hz 0,03ms Adaptive-Sync / G-Sync - Globaldata",
+      "resumo": "Monitor AOC Gaming 27\" Q27G4ZD QD-OLED QHD 280Hz 0,03ms Adaptive-Sync / G-Sync &nbsp;&nbsp; Globaldata",
+      "url_origem": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPa3NneEplOWJjdTNRa0k2NnZSbmVkWUFoY2ZUUGhoQ3VtMk1WTTZ3MGJpZ1l6VklMVXRFTVNfdUt5N1lCWTNhcm1CbW5UaV9xckNYWUVSc2RZTElNTzV6ZHhXSXJMVHlpeDNrWDFqR01BYU1WYWRxcFZHb1ZIRXM4WlVOWUVOSTBybE00WUpWb0loVlV5VHN1Q2lTZlFOLUVudGJ3aS00NUEyQjFLRW1pbWczQWc?oc=5",
       "url_produto_direto": null,
       "dominio_origem": "news.google.com",
       "preco_mencionado_eur": null,
@@ -2428,7 +2238,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 9,
+      "idade_dias": 8,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": false,
@@ -2445,7 +2255,7 @@
         "historico de preco",
         "condicoes de cupoes ou cashback"
       ],
-      "publicado_em_utc": "2026-11-28T14:01:30+00:00"
+      "publicado_em_utc": "2026-11-30T06:56:12+00:00"
     },
     {
       "classificacao": "rever_relevancia",
@@ -2542,7 +2352,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 12,
+      "idade_dias": 13,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": false,
@@ -2580,7 +2390,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 14,
+      "idade_dias": 15,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": false,
@@ -2598,44 +2408,6 @@
         "condicoes de cupoes ou cashback"
       ],
       "publicado_em_utc": "2026-11-23T17:00:00+00:00"
-    },
-    {
-      "classificacao": "rever_relevancia",
-      "pontuacao_triagem": -3,
-      "titulo": "Mesa Digitalizadora Geração XPPen Artist 16 3rd QHD | Ecrã de 16384 Níveis | Chip X4 - Fnac.pt",
-      "resumo": "Mesa Digitalizadora Geração XPPen Artist 16 3rd QHD | Ecrã de 16384 Níveis | Chip X4 &nbsp;&nbsp; Fnac.pt",
-      "url_origem": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNcEEwS04zM0ZiTkdaR3R1cFZVSmIzYzJEZVdqWUVlakZKaTVUNU9sSmFxVGxLMVRoSXV3VUwwTzcwanZoZ0lnUFBGRi1RamlwOGVUSWRXWllqV2xyWFVaMndkcWYwTkt3c3lOVzBRR094NWw5c2lrY1FlVzVhMkpJU0poVWJaVHlBN0E2aW5vcGxvVFA3WjBBRDJ2RjUzLTE1R2pONDc1WlVzR3o5cS02SQ?oc=5",
-      "url_produto_direto": null,
-      "dominio_origem": "news.google.com",
-      "preco_mencionado_eur": null,
-      "preco_confirmado": false,
-      "stock_confirmado": false,
-      "vendedor_confirmado": false,
-      "portes_confirmados": false,
-      "gpu": null,
-      "vram_gb": null,
-      "nivel_4k_orientativo": null,
-      "cpu": null,
-      "ram_gb": null,
-      "ssd_gb": null,
-      "idade_dias": 14,
-      "sinais": {
-        "pc_completo": false,
-        "gpu_identificada": false,
-        "termos_promocionais": false,
-        "loja_reconhecida": false,
-        "conteudo_potencialmente_editorial": false
-      },
-      "validacao_pendente": [
-        "preco atual na loja",
-        "stock",
-        "vendedor e expedicao",
-        "portes",
-        "configuracao completa",
-        "historico de preco",
-        "condicoes de cupoes ou cashback"
-      ],
-      "publicado_em_utc": "2026-11-23T15:15:39+00:00"
     },
     {
       "classificacao": "rever_relevancia",
@@ -2830,9 +2602,9 @@
     {
       "classificacao": "rever_relevancia",
       "pontuacao_triagem": -3,
-      "titulo": "Teclado Mecânico Keychron V1 Ultra 8K 75% Tri-Mode Switch Silk POM Brown Tactile Preto (PT) - Globaldata",
-      "resumo": "Teclado Mecânico Keychron V1 Ultra 8K 75% Tri-Mode Switch Silk POM Brown Tactile Preto (PT) &nbsp;&nbsp; Globaldata",
-      "url_origem": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNQXVsTXhrbDVSd0o5VFgyNXdHdDRpZkJfMW44aEdZTS1XV0NXR3RGSEYxd2plOEIxNXhXQXNsRGs4cjcwLW53QkZTY0NfV05xYjBtelFvaUJDVkI0cVlJa0NvWmhneGVNOHZIRnJBVEdSazU5cFJPUGRQOS1YN3ZKTnE2OHJhVkRxQTJsLWlqSi1tdmI4VXlfZU95Vk5ROUg4OHZVdGhnWW12VGFkczM2N3ZGakNlZUpmMUN6WElqYW8wMjhEcF9J?oc=5",
+      "titulo": "Teclado Mecânico Keychron V1 Ultra 8K 75% Tri-Mode Switch Silk POM Red Linear Preto (PT) - Globaldata",
+      "resumo": "Teclado Mecânico Keychron V1 Ultra 8K 75% Tri-Mode Switch Silk POM Red Linear Preto (PT) &nbsp;&nbsp; Globaldata",
+      "url_origem": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRnAzZ1JHdnpkS3JnWHNMS1FhQ1dlZTI4YlY3eHdicWU4ajVtRXJWT2p2UDVkT1V3N01oWTdkdklMN2swaFl0YVNQaE9YcE5qMnF0Qjl0ZnlfaDJ3THduYWJwamVMRjd5Rnc3QXNBRktseHcydktRUXpaU0Q2ZkdULXZudnhKVUpXaUV4cldWVHI3LUR2NXdyRGVCam0wdUFZTDFVTU1QeU52a0dGeHF5M2JrM2lXY19EaUpWYVBxcjVFTW8?oc=5",
       "url_produto_direto": null,
       "dominio_origem": "news.google.com",
       "preco_mencionado_eur": null,
@@ -2868,9 +2640,9 @@
     {
       "classificacao": "rever_relevancia",
       "pontuacao_triagem": -3,
-      "titulo": "Teclado Mecânico Keychron V1 Ultra 8K 75% Tri-Mode Switch Silk POM Red Linear Preto (PT) - Globaldata",
-      "resumo": "Teclado Mecânico Keychron V1 Ultra 8K 75% Tri-Mode Switch Silk POM Red Linear Preto (PT) &nbsp;&nbsp; Globaldata",
-      "url_origem": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRnAzZ1JHdnpkS3JnWHNMS1FhQ1dlZTI4YlY3eHdicWU4ajVtRXJWT2p2UDVkT1V3N01oWTdkdklMN2swaFl0YVNQaE9YcE5qMnF0Qjl0ZnlfaDJ3THduYWJwamVMRjd5Rnc3QXNBRktseHcydktRUXpaU0Q2ZkdULXZudnhKVUpXaUV4cldWVHI3LUR2NXdyRGVCam0wdUFZTDFVTU1QeU52a0dGeHF5M2JrM2lXY19EaUpWYVBxcjVFTW8?oc=5",
+      "titulo": "Teclado Mecânico Keychron V1 Ultra 8K 75% Tri-Mode Switch Silk POM Brown Tactile Preto (PT) - Globaldata",
+      "resumo": "Teclado Mecânico Keychron V1 Ultra 8K 75% Tri-Mode Switch Silk POM Brown Tactile Preto (PT) &nbsp;&nbsp; Globaldata",
+      "url_origem": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNQXVsTXhrbDVSd0o5VFgyNXdHdDRpZkJfMW44aEdZTS1XV0NXR3RGSEYxd2plOEIxNXhXQXNsRGs4cjcwLW53QkZTY0NfV05xYjBtelFvaUJDVkI0cVlJa0NvWmhneGVNOHZIRnJBVEdSazU5cFJPUGRQOS1YN3ZKTnE2OHJhVkRxQTJsLWlqSi1tdmI4VXlfZU95Vk5ROUg4OHZVdGhnWW12VGFkczM2N3ZGakNlZUpmMUN6WElqYW8wMjhEcF9J?oc=5",
       "url_produto_direto": null,
       "dominio_origem": "news.google.com",
       "preco_mencionado_eur": null,
@@ -2960,7 +2732,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 19,
+      "idade_dias": 20,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": false,
@@ -2998,7 +2770,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 19,
+      "idade_dias": 20,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": false,
@@ -3036,7 +2808,7 @@
       "cpu": null,
       "ram_gb": 128,
       "ssd_gb": null,
-      "idade_dias": 19,
+      "idade_dias": 20,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": false,
@@ -3074,7 +2846,7 @@
       "cpu": null,
       "ram_gb": 64,
       "ssd_gb": null,
-      "idade_dias": 19,
+      "idade_dias": 20,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": false,
@@ -3112,44 +2884,6 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 19,
-      "sinais": {
-        "pc_completo": false,
-        "gpu_identificada": false,
-        "termos_promocionais": false,
-        "loja_reconhecida": false,
-        "conteudo_potencialmente_editorial": false
-      },
-      "validacao_pendente": [
-        "preco atual na loja",
-        "stock",
-        "vendedor e expedicao",
-        "portes",
-        "configuracao completa",
-        "historico de preco",
-        "condicoes de cupoes ou cashback"
-      ],
-      "publicado_em_utc": "2026-11-18T18:17:45+00:00"
-    },
-    {
-      "classificacao": "rever_relevancia",
-      "pontuacao_triagem": -3,
-      "titulo": "** B Grade ** Cadeira noblechairs EPIC PU Sprout Edition - Globaldata",
-      "resumo": "** B Grade ** Cadeira noblechairs EPIC PU Sprout Edition &nbsp;&nbsp; Globaldata",
-      "url_origem": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE96cFJVOGJGWUhkak5SR0dVei01MzRYeEJrZ2NMelE1RGlQSFFsR3c2MVc3S3FFTXZEeXVvUjFkZEJ2cDhkWFhhbm42WUEzcFFMaHVJenRKYndvdnE0?oc=5",
-      "url_produto_direto": null,
-      "dominio_origem": "news.google.com",
-      "preco_mencionado_eur": null,
-      "preco_confirmado": false,
-      "stock_confirmado": false,
-      "vendedor_confirmado": false,
-      "portes_confirmados": false,
-      "gpu": null,
-      "vram_gb": null,
-      "nivel_4k_orientativo": null,
-      "cpu": null,
-      "ram_gb": null,
-      "ssd_gb": null,
       "idade_dias": 20,
       "sinais": {
         "pc_completo": false,
@@ -3167,7 +2901,7 @@
         "historico de preco",
         "condicoes de cupoes ou cashback"
       ],
-      "publicado_em_utc": "2026-11-18T11:12:41+00:00"
+      "publicado_em_utc": "2026-11-18T18:17:45+00:00"
     },
     {
       "classificacao": "rever_relevancia",
@@ -3264,7 +2998,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 20,
+      "idade_dias": 21,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": false,
@@ -3302,7 +3036,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 20,
+      "idade_dias": 21,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": false,
@@ -3476,9 +3210,9 @@
     {
       "classificacao": "rever_relevancia",
       "pontuacao_triagem": -3,
-      "titulo": "Compre Intel Core Ultra 5 online - Globaldata",
-      "resumo": "Compre Intel Core Ultra 5 online &nbsp;&nbsp; Globaldata",
-      "url_origem": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPdUFpSFdLS3RKRENGRFVwdXAxNTd6UmMtY1JFa0IzaVFxQXgyNnEyTkRFd2ppdUl4SHd0ZkhLZmE4R1QzNTBwZGVVR3BlblhvM1BOWlNYdUo2Q2Y3YWxYc001ZjBxU3U4SXhkSWNnSkg5ZFEtNWdkZmFITzdrYk9SaFhPdzFLTzZqUjVNbTRKekpTcmFtdWhSV01iZGlGSW56?oc=5",
+      "titulo": "Smartwatch Garmin Fenix 9 Pro AMOLED LTE 51mm Grafite - Globaldata",
+      "resumo": "Smartwatch Garmin Fenix 9 Pro AMOLED LTE 51mm Grafite &nbsp;&nbsp; Globaldata",
+      "url_origem": "https://news.google.com/rss/articles/CBMingFBVV95cUxONm9rSXJscE45ZGJlVzZhN1lnamduVmdCTG52b0VaMnRncm1yekN6STgwR0R1V3YtSDduY1lFd0ZJZF9pQVgxcElNcFdTazFjaUFNMEp1SXA4VDdBaEx1WnA3dWtramxGTHBMX243MkpGaWZIR29Vb3lza1IzWnJVaFphQVVkaTZ1SEVLWkYxV1A1UXBiRFZiU2kzeWh4QQ?oc=5",
       "url_produto_direto": null,
       "dominio_origem": "news.google.com",
       "preco_mencionado_eur": null,
@@ -3509,83 +3243,45 @@
         "historico de preco",
         "condicoes de cupoes ou cashback"
       ],
+      "publicado_em_utc": "2026-11-13T20:46:33+00:00"
+    },
+    {
+      "classificacao": "rever_relevancia",
+      "pontuacao_triagem": -3,
+      "titulo": "Compre Intel Core Ultra 5 online - Globaldata",
+      "resumo": "Compre Intel Core Ultra 5 online &nbsp;&nbsp; Globaldata",
+      "url_origem": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPdUFpSFdLS3RKRENGRFVwdXAxNTd6UmMtY1JFa0IzaVFxQXgyNnEyTkRFd2ppdUl4SHd0ZkhLZmE4R1QzNTBwZGVVR3BlblhvM1BOWlNYdUo2Q2Y3YWxYc001ZjBxU3U4SXhkSWNnSkg5ZFEtNWdkZmFITzdrYk9SaFhPdzFLTzZqUjVNbTRKekpTcmFtdWhSV01iZGlGSW56?oc=5",
+      "url_produto_direto": null,
+      "dominio_origem": "news.google.com",
+      "preco_mencionado_eur": null,
+      "preco_confirmado": false,
+      "stock_confirmado": false,
+      "vendedor_confirmado": false,
+      "portes_confirmados": false,
+      "gpu": null,
+      "vram_gb": null,
+      "nivel_4k_orientativo": null,
+      "cpu": null,
+      "ram_gb": null,
+      "ssd_gb": null,
+      "idade_dias": 25,
+      "sinais": {
+        "pc_completo": false,
+        "gpu_identificada": false,
+        "termos_promocionais": false,
+        "loja_reconhecida": false,
+        "conteudo_potencialmente_editorial": false
+      },
+      "validacao_pendente": [
+        "preco atual na loja",
+        "stock",
+        "vendedor e expedicao",
+        "portes",
+        "configuracao completa",
+        "historico de preco",
+        "condicoes de cupoes ou cashback"
+      ],
       "publicado_em_utc": "2026-11-13T20:19:18+00:00"
-    },
-    {
-      "classificacao": "rever_relevancia",
-      "pontuacao_triagem": -3,
-      "titulo": "Smartwatch Xiaomi Watch S5 41mm Azul Claro - Globaldata",
-      "resumo": "Smartwatch Xiaomi Watch S5 41mm Azul Claro &nbsp;&nbsp; Globaldata",
-      "url_origem": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPSmh6YVVaNTdYOC1nVDlMX3dDVE9WZzhfeDA3QU5NcmhsNFhyU3NBNlNick9BSkxXdi0xV3hIUEJCUFVKTnN2dldfWUN6WlVKcEVOdVRzM1BsZUdiNWcwbGJuT29qMGd0blE3QVZwek5aRzdNdEcydm0yajNRNmQ3NHplY044YWd3ZXRJ?oc=5",
-      "url_produto_direto": null,
-      "dominio_origem": "news.google.com",
-      "preco_mencionado_eur": null,
-      "preco_confirmado": false,
-      "stock_confirmado": false,
-      "vendedor_confirmado": false,
-      "portes_confirmados": false,
-      "gpu": null,
-      "vram_gb": null,
-      "nivel_4k_orientativo": null,
-      "cpu": null,
-      "ram_gb": null,
-      "ssd_gb": null,
-      "idade_dias": 25,
-      "sinais": {
-        "pc_completo": false,
-        "gpu_identificada": false,
-        "termos_promocionais": false,
-        "loja_reconhecida": false,
-        "conteudo_potencialmente_editorial": false
-      },
-      "validacao_pendente": [
-        "preco atual na loja",
-        "stock",
-        "vendedor e expedicao",
-        "portes",
-        "configuracao completa",
-        "historico de preco",
-        "condicoes de cupoes ou cashback"
-      ],
-      "publicado_em_utc": "2026-11-13T12:45:42+00:00"
-    },
-    {
-      "classificacao": "rever_relevancia",
-      "pontuacao_triagem": -3,
-      "titulo": "Smartwatch Xiaomi Redmi Watch 6 Active Prateado - Globaldata",
-      "resumo": "Smartwatch Xiaomi Redmi Watch 6 Active Prateado &nbsp;&nbsp; Globaldata",
-      "url_origem": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPeF9GWWljMVVHZUNPX3EyMnNtUk5xcm13ZmR3SWVRZ2I3TDJyZXhEU2JYX1laY005OTB1ckpVTFU0ZnFHdkJoMUg2UF9YY05jWXJlNi00enRrTTRZMWI3cjdUN2V4aDBFRHhCTTg3cVVLSEJSV3BUam9wS05hd3dGbEpJV3g0M3VpcFZodVJ6VEQxUQ?oc=5",
-      "url_produto_direto": null,
-      "dominio_origem": "news.google.com",
-      "preco_mencionado_eur": null,
-      "preco_confirmado": false,
-      "stock_confirmado": false,
-      "vendedor_confirmado": false,
-      "portes_confirmados": false,
-      "gpu": null,
-      "vram_gb": null,
-      "nivel_4k_orientativo": null,
-      "cpu": null,
-      "ram_gb": null,
-      "ssd_gb": null,
-      "idade_dias": 25,
-      "sinais": {
-        "pc_completo": false,
-        "gpu_identificada": false,
-        "termos_promocionais": false,
-        "loja_reconhecida": false,
-        "conteudo_potencialmente_editorial": false
-      },
-      "validacao_pendente": [
-        "preco atual na loja",
-        "stock",
-        "vendedor e expedicao",
-        "portes",
-        "configuracao completa",
-        "historico de preco",
-        "condicoes de cupoes ou cashback"
-      ],
-      "publicado_em_utc": "2026-11-13T12:45:42+00:00"
     },
     {
       "classificacao": "rever_relevancia",
@@ -3631,6 +3327,82 @@
       "titulo": "Smartwatch Xiaomi Redmi Watch 6 Lite Prateado - Globaldata",
       "resumo": "Smartwatch Xiaomi Redmi Watch 6 Lite Prateado &nbsp;&nbsp; Globaldata",
       "url_origem": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQc1gzRHcwS0JhQmVjaWlaVjBlejZObDVsQmR0VVdtSm93UFhMemVwZm53bXFtbzZqeVgxM3FjTU9LRnc0Y2stWGZITWJzZkNobENOWU1sMXpuQTNXYktKZGRqSVFrQnZ3eC1PeldZSnhCdDZnR1hXWDNDcC1keWFtTm1RZ0NGZGxudlBKaGtzRQ?oc=5",
+      "url_produto_direto": null,
+      "dominio_origem": "news.google.com",
+      "preco_mencionado_eur": null,
+      "preco_confirmado": false,
+      "stock_confirmado": false,
+      "vendedor_confirmado": false,
+      "portes_confirmados": false,
+      "gpu": null,
+      "vram_gb": null,
+      "nivel_4k_orientativo": null,
+      "cpu": null,
+      "ram_gb": null,
+      "ssd_gb": null,
+      "idade_dias": 25,
+      "sinais": {
+        "pc_completo": false,
+        "gpu_identificada": false,
+        "termos_promocionais": false,
+        "loja_reconhecida": false,
+        "conteudo_potencialmente_editorial": false
+      },
+      "validacao_pendente": [
+        "preco atual na loja",
+        "stock",
+        "vendedor e expedicao",
+        "portes",
+        "configuracao completa",
+        "historico de preco",
+        "condicoes de cupoes ou cashback"
+      ],
+      "publicado_em_utc": "2026-11-13T12:45:42+00:00"
+    },
+    {
+      "classificacao": "rever_relevancia",
+      "pontuacao_triagem": -3,
+      "titulo": "Smartwatch Xiaomi Watch S5 41mm Azul Claro - Globaldata",
+      "resumo": "Smartwatch Xiaomi Watch S5 41mm Azul Claro &nbsp;&nbsp; Globaldata",
+      "url_origem": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPSmh6YVVaNTdYOC1nVDlMX3dDVE9WZzhfeDA3QU5NcmhsNFhyU3NBNlNick9BSkxXdi0xV3hIUEJCUFVKTnN2dldfWUN6WlVKcEVOdVRzM1BsZUdiNWcwbGJuT29qMGd0blE3QVZwek5aRzdNdEcydm0yajNRNmQ3NHplY044YWd3ZXRJ?oc=5",
+      "url_produto_direto": null,
+      "dominio_origem": "news.google.com",
+      "preco_mencionado_eur": null,
+      "preco_confirmado": false,
+      "stock_confirmado": false,
+      "vendedor_confirmado": false,
+      "portes_confirmados": false,
+      "gpu": null,
+      "vram_gb": null,
+      "nivel_4k_orientativo": null,
+      "cpu": null,
+      "ram_gb": null,
+      "ssd_gb": null,
+      "idade_dias": 25,
+      "sinais": {
+        "pc_completo": false,
+        "gpu_identificada": false,
+        "termos_promocionais": false,
+        "loja_reconhecida": false,
+        "conteudo_potencialmente_editorial": false
+      },
+      "validacao_pendente": [
+        "preco atual na loja",
+        "stock",
+        "vendedor e expedicao",
+        "portes",
+        "configuracao completa",
+        "historico de preco",
+        "condicoes de cupoes ou cashback"
+      ],
+      "publicado_em_utc": "2026-11-13T12:45:42+00:00"
+    },
+    {
+      "classificacao": "rever_relevancia",
+      "pontuacao_triagem": -3,
+      "titulo": "Smartwatch Xiaomi Redmi Watch 6 Active Prateado - Globaldata",
+      "resumo": "Smartwatch Xiaomi Redmi Watch 6 Active Prateado &nbsp;&nbsp; Globaldata",
+      "url_origem": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPeF9GWWljMVVHZUNPX3EyMnNtUk5xcm13ZmR3SWVRZ2I3TDJyZXhEU2JYX1laY005OTB1ckpVTFU0ZnFHdkJoMUg2UF9YY05jWXJlNi00enRrTTRZMWI3cjdUN2V4aDBFRHhCTTg3cVVLSEJSV3BUam9wS05hd3dGbEpJV3g0M3VpcFZodVJ6VEQxUQ?oc=5",
       "url_produto_direto": null,
       "dominio_origem": "news.google.com",
       "preco_mencionado_eur": null,
@@ -3780,9 +3552,47 @@
     {
       "classificacao": "rever_relevancia",
       "pontuacao_triagem": -3,
-      "titulo": "Smartwatch Xiaomi Watch 5 NFC Verde - Globaldata",
-      "resumo": "Smartwatch Xiaomi Watch 5 NFC Verde &nbsp;&nbsp; Globaldata",
-      "url_origem": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOd2hZdXFxVWk4X25lMEZ0VV9FUGd1SEZJd3JnV2d1dlhMam90cnBMcHlvZkVHNldXeUJuNTFsYjNXLVVEV3FLWS0ydXZxUnp4RWt4YUxfaTRBZmpMWEFDd3hlSnZSWmd6YXR2RlNHTU4yMjRSRGI2bjc4TXpIRG9abXl3?oc=5",
+      "titulo": "Tapete de Rato (Mousepad) Gaming SteelSeries QcK L Fortnite Fishstick Edition 450 x 400 mm 2 mm Multicolor - Globaldata",
+      "resumo": "Tapete de Rato (Mousepad) Gaming SteelSeries QcK L Fortnite Fishstick Edition 450 x 400 mm 2 mm Multicolor &nbsp;&nbsp; Globaldata",
+      "url_origem": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQM2tJU3lBTm1WNGR4TWU0NV9zSjlhSzZJN1NUZXZrVDFXWlJEaHQ4alp0RkxsQTlrOHRaZ09zZkgydXp2SGltSldFNktFVm1WNVN5R2xzVE5oMGFMdUc1S1pnTHU1bU5EckFpV1U1ZHpRQUUzd3phaWRmMXhmb2QybVU3cGxsYUFkX1VrMFdnSFVuYUJNZTY0QlBzc3RsU2FGX2Q2U3FjRy0ySjhqbUpzQzhCUUJRcWQ1TmRPNVVpLVc2OW9KSnpDZ2Z4Z242M3Y4aFQ2eTdidmI?oc=5",
+      "url_produto_direto": null,
+      "dominio_origem": "news.google.com",
+      "preco_mencionado_eur": null,
+      "preco_confirmado": false,
+      "stock_confirmado": false,
+      "vendedor_confirmado": false,
+      "portes_confirmados": false,
+      "gpu": null,
+      "vram_gb": null,
+      "nivel_4k_orientativo": null,
+      "cpu": null,
+      "ram_gb": null,
+      "ssd_gb": null,
+      "idade_dias": 26,
+      "sinais": {
+        "pc_completo": false,
+        "gpu_identificada": false,
+        "termos_promocionais": false,
+        "loja_reconhecida": false,
+        "conteudo_potencialmente_editorial": false
+      },
+      "validacao_pendente": [
+        "preco atual na loja",
+        "stock",
+        "vendedor e expedicao",
+        "portes",
+        "configuracao completa",
+        "historico de preco",
+        "condicoes de cupoes ou cashback"
+      ],
+      "publicado_em_utc": "2026-11-12T20:25:53+00:00"
+    },
+    {
+      "classificacao": "rever_relevancia",
+      "pontuacao_triagem": -3,
+      "titulo": "Smartwatch Xiaomi Watch S5 46mm Preto - Globaldata",
+      "resumo": "Smartwatch Xiaomi Watch S5 46mm Preto &nbsp;&nbsp; Globaldata",
+      "url_origem": "https://news.google.com/rss/articles/CBMihAFBVV95cUxONmg3NTFISkpHS2lQbDRzWEFBckdvQy1OM0xYdVFuSlFxc2pfcVJzVWpXRHRrcTl6NHNPeE1NdDljSVZUWDdvSV8tZjZCSnozbFdYcklrdm5INzVycEZuSjZqMWRTaFI2WmNHTm1iOHczRlJTZmJqQ3FnZ21BWU9jeGhxT24?oc=5",
       "url_produto_direto": null,
       "dominio_origem": "news.google.com",
       "preco_mencionado_eur": null,
@@ -3818,9 +3628,9 @@
     {
       "classificacao": "rever_relevancia",
       "pontuacao_triagem": -3,
-      "titulo": "Smartwatch Xiaomi Watch S5 46mm Preto - Globaldata",
-      "resumo": "Smartwatch Xiaomi Watch S5 46mm Preto &nbsp;&nbsp; Globaldata",
-      "url_origem": "https://news.google.com/rss/articles/CBMihAFBVV95cUxONmg3NTFISkpHS2lQbDRzWEFBckdvQy1OM0xYdVFuSlFxc2pfcVJzVWpXRHRrcTl6NHNPeE1NdDljSVZUWDdvSV8tZjZCSnozbFdYcklrdm5INzVycEZuSjZqMWRTaFI2WmNHTm1iOHczRlJTZmJqQ3FnZ21BWU9jeGhxT24?oc=5",
+      "titulo": "Smartwatch Xiaomi Watch 5 NFC Verde - Globaldata",
+      "resumo": "Smartwatch Xiaomi Watch 5 NFC Verde &nbsp;&nbsp; Globaldata",
+      "url_origem": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOd2hZdXFxVWk4X25lMEZ0VV9FUGd1SEZJd3JnV2d1dlhMam90cnBMcHlvZkVHNldXeUJuNTFsYjNXLVVEV3FLWS0ydXZxUnp4RWt4YUxfaTRBZmpMWEFDd3hlSnZSWmd6YXR2RlNHTU4yMjRSRGI2bjc4TXpIRG9abXl3?oc=5",
       "url_produto_direto": null,
       "dominio_origem": "news.google.com",
       "preco_mencionado_eur": null,
@@ -3910,7 +3720,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 26,
+      "idade_dias": 27,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": false,
@@ -3948,7 +3758,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 26,
+      "idade_dias": 27,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": false,
@@ -3986,7 +3796,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 26,
+      "idade_dias": 27,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": false,
@@ -4004,6 +3814,44 @@
         "condicoes de cupoes ou cashback"
       ],
       "publicado_em_utc": "2026-11-11T15:23:35+00:00"
+    },
+    {
+      "classificacao": "rever_relevancia",
+      "pontuacao_triagem": -3,
+      "titulo": "Cabo USB 3.2 Gen2x2 Nanocable 60W 4K/60Hz USB-C+USB-A/M / USB-C/M 1 M - Globaldata",
+      "resumo": "Cabo USB 3.2 Gen2x2 Nanocable 60W 4K/60Hz USB-C+USB-A/M / USB-C/M 1 M &nbsp;&nbsp; Globaldata",
+      "url_origem": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOanJsUk5BRnNpOWVuaENKMXhjb2dOX3hKQnJ2NGE0TXlqbmVLc0YzNnZ0MGVSOWFOMnU3TTVUcENhQnpvUW4xT3VaMGQteThfbjZkZzRrT2Y5RHkzU2Q3Zm5LdWVVM1VVSkNzd2RnZDNkMjE4TTFpU2ZYd0pQdnZSX3RJT1RtS3lmLWtHLVl2T1ZnSXhvZUhrLUhzRDdvSHJsc3VCd3FqeE4xdkx3MGc?oc=5",
+      "url_produto_direto": null,
+      "dominio_origem": "news.google.com",
+      "preco_mencionado_eur": null,
+      "preco_confirmado": false,
+      "stock_confirmado": false,
+      "vendedor_confirmado": false,
+      "portes_confirmados": false,
+      "gpu": null,
+      "vram_gb": null,
+      "nivel_4k_orientativo": null,
+      "cpu": null,
+      "ram_gb": null,
+      "ssd_gb": null,
+      "idade_dias": 27,
+      "sinais": {
+        "pc_completo": false,
+        "gpu_identificada": false,
+        "termos_promocionais": false,
+        "loja_reconhecida": false,
+        "conteudo_potencialmente_editorial": false
+      },
+      "validacao_pendente": [
+        "preco atual na loja",
+        "stock",
+        "vendedor e expedicao",
+        "portes",
+        "configuracao completa",
+        "historico de preco",
+        "condicoes de cupoes ou cashback"
+      ],
+      "publicado_em_utc": "2026-11-11T12:51:45+00:00"
     },
     {
       "classificacao": "rever_relevancia",
@@ -4084,44 +3932,6 @@
     {
       "classificacao": "rever_relevancia",
       "pontuacao_triagem": -3,
-      "titulo": "Suporte de Mesa Tabletop Tooq Tilt e Altura Ajustável 17\" a 32\" Max. 10kg Preto - Globaldata",
-      "resumo": "Suporte de Mesa Tabletop Tooq Tilt e Altura Ajustável 17\" a 32\" Max. 10kg Preto &nbsp;&nbsp; Globaldata",
-      "url_origem": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQajFkY2dnU1BMNVNDYlFsOWR3MDNmU1ZYcVhHQWJTd2Q0bC03emRZUUlhMDEwUGV4bjBsQkxrVGV4N1FBV1JmR2VtQ3NqMGNuQzM3RGNKdkpwOGM5UjR5WFlMSUFBZTE2OHFKbUp5VmdvVG9nakZtZTBlMDFTQktXckVNaFJhOTMta1FvZHZmN2QtQ0xQSXZvQjFDUkxUR1RPam1FaWZxQzlzOHMxcFhCRUFOMWlBT0hWY0xz?oc=5",
-      "url_produto_direto": null,
-      "dominio_origem": "news.google.com",
-      "preco_mencionado_eur": null,
-      "preco_confirmado": false,
-      "stock_confirmado": false,
-      "vendedor_confirmado": false,
-      "portes_confirmados": false,
-      "gpu": null,
-      "vram_gb": null,
-      "nivel_4k_orientativo": null,
-      "cpu": null,
-      "ram_gb": null,
-      "ssd_gb": null,
-      "idade_dias": 27,
-      "sinais": {
-        "pc_completo": false,
-        "gpu_identificada": false,
-        "termos_promocionais": false,
-        "loja_reconhecida": false,
-        "conteudo_potencialmente_editorial": false
-      },
-      "validacao_pendente": [
-        "preco atual na loja",
-        "stock",
-        "vendedor e expedicao",
-        "portes",
-        "configuracao completa",
-        "historico de preco",
-        "condicoes de cupoes ou cashback"
-      ],
-      "publicado_em_utc": "2026-11-11T11:40:38+00:00"
-    },
-    {
-      "classificacao": "rever_relevancia",
-      "pontuacao_triagem": -3,
       "titulo": "NVIDIA RTX SPARK - Globaldata",
       "resumo": "NVIDIA RTX SPARK &nbsp;&nbsp; Globaldata",
       "url_origem": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOU245VDY1U2VsemJNYXJnUWg4X01aV2d0WWlLemp4VFdDWXpnUVVwNXBaQ0dVeDdzU2p5TFM4TGNfaUt6TWltcVkyRTRSOTd3amdPbVZtUWtJR1Z6b0VEdU1FLXYxUkR6cU5NYWJnb3huSGttN05jWGJKOFNXYUZyeHJyZEo2Z2ZXMEUtdnByYVFqbUZVc28tWXFBbWFHNmVVRVJsUElpQkJWUnpHZW5qVW5xdzdDS25jZGsxUDRBdWhXSzlhYlB1YTQ1M0lKdnUxV3dsQWpIU2wza2JEbWhvWFladmxHUHR3YkxFTjUxUVdzbnp3clVYXzZvMzR5YTR5?oc=5",
@@ -4138,7 +3948,7 @@
       "cpu": null,
       "ram_gb": null,
       "ssd_gb": null,
-      "idade_dias": 27,
+      "idade_dias": 28,
       "sinais": {
         "pc_completo": false,
         "gpu_identificada": false,
