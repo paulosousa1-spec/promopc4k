@@ -1,0 +1,19 @@
+
+name: PromoPC 4K - Pesquisa de Promocoes
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 8,20 * * *"
+
+jobs:
+  pesquisar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Iniciar pesquisa
+        run: |
+          echo "PromoPC 4K iniciado"
+          echo "Data e hora:"
+          date -u
+          echo "Servico automatico ativo"
