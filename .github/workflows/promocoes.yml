@@ -6,14 +6,33 @@ on:
   schedule:
     - cron: "0 8,20 * * *"
 
+permissions:
+  contents: write
+
 jobs:
   pesquisar:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Iniciar pesquisa
+      - name: Obter codigo
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Executar pesquisa
+        run: python scripts/pesquisar.py
+
+      - name: Guardar resultados
         run: |
-          echo "PromoPC 4K iniciado"
-          echo "Data e hora:"
-          date -u
-          echo "Servico automatico ativo"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/ofertas.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualizar ofertas encontradas"
+            git push
+          else
+            echo "Sem alteracoes nos resultados"
+          fi
