@@ -1,70 +1,160 @@
-import json, re, time, html
+#!/usr/bin/env python3
+# PromoPC 4K - recolha gratuita de pistas públicas
+# Versão 0.2.1
+#
+# Usa feeds RSS públicos do Google News como fonte de pistas.
+# NÃO confirma preços, stock, vendedor, portes ou condições.
+# Os resultados devem ser verificados manualmente na loja.
+
+import json
+import re
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import quote, urlparse
-from urllib.request import Request, urlopen
+
+VERSION = "0.2.1"
+OUTPUT = Path("dados/ofertas.json")
+USER_AGENT = "PromoPC4K/0.2.1 (personal price-watch project)"
+MAX_PER_QUERY = 20
 
 QUERIES = [
- "PC gaming Ryzen 5 7600 32GB RX 9070 XT Portugal",
- "PC gaming RTX 5070 Ti 32GB Portugal",
- "PC gaming RX 9070 XT 32GB Espanha",
- "site:pccomponentes.pt PC gaming RTX 5070 32GB",
- "site:globaldata.pt computador gaming RX 9070 XT",
- "site:pcdiga.com computador gaming RTX 5070",
- "site:amazon.es PC gaming RTX 5070 Ti 32GB",
- "site:mediamarkt.es PC gaming RX 9070 XT",
+    ("PT", 'PC gaming RTX 5070 promoção Portugal'),
+    ("PT", 'computador gaming RTX 5070 desconto Portugal'),
+    ("PT", 'PC gaming RTX 5060 Ti 16GB promoção Portugal'),
+    ("PT", 'computador gaming 4K promoção Portugal'),
+    ("PT", 'site:globaldata.pt PC gaming promoção'),
+    ("PT", 'site:pcdiga.com computador gaming promoção'),
+    ("PT", 'site:worten.pt PC gaming RTX promoção'),
+    ("ES", 'PC gaming RTX 5070 oferta España'),
+    ("ES", 'ordenador gaming RTX 5070 descuento España'),
+    ("ES", 'PC gaming RTX 5060 Ti 16GB oferta España'),
+    ("ES", 'site:pccomponentes.com PC gaming RTX oferta'),
+    ("ES", 'site:mediamarkt.es ordenador gaming RTX oferta'),
 ]
-HOSTS = ("amazon.", "pccomponentes", "pcdiga", "globaldata", "mediamarkt", "worten", "fnac", "new-market", "kuantokusta")
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; PromoPC4K/0.2)"}
 
-def fetch(url):
-    req = Request(url, headers=HEADERS)
-    with urlopen(req, timeout=20) as r:
-        return r.read().decode("utf-8", "replace")
+SHOP_DOMAINS = (
+    "globaldata.pt", "pcdiga.com", "worten.pt", "fnac.pt",
+    "pccomponentes.com", "mediamarkt.es", "amazon.es",
+    "coolmod.com", "neobyte.es", "alternate.es", "caseking.de",
+)
 
-def clean(s):
-    return html.unescape(re.sub(r"<[^>]+>", " ", s)).strip()
+def clean_text(value):
+    value = re.sub(r"<[^>]+>", " ", value or "")
+    value = re.sub(r"\s+", " ", value)
+    return value.strip()
+
+def make_feed_url(query, market):
+    if market == "ES":
+        params = {"q": query, "hl": "es", "gl": "ES", "ceid": "ES:es"}
+    else:
+        params = {"q": query, "hl": "pt-PT", "gl": "PT", "ceid": "PT:pt"}
+    return "https://news.google.com/rss/search?" + urllib.parse.urlencode(params)
+
+def fetch_feed(url):
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=25) as response:
+        if response.status != 200:
+            raise RuntimeError(f"HTTP {response.status}")
+        return response.read()
+
+def parse_feed(xml_bytes, market, query):
+    root = ET.fromstring(xml_bytes)
+    items = []
+    for item in root.findall(".//item")[:MAX_PER_QUERY]:
+        title = clean_text(item.findtext("title"))
+        link = (item.findtext("link") or "").strip()
+        description = clean_text(item.findtext("description"))
+        pub_date = (item.findtext("pubDate") or "").strip()
+        source_node = item.find("source")
+        publisher = clean_text(source_node.text if source_node is not None else "")
+        if not title or not link:
+            continue
+        items.append({
+            "mercado": market,
+            "consulta": query,
+            "titulo": title,
+            "publicador": publisher or None,
+            "url": link,
+            "data_publicacao": pub_date or None,
+            "resumo": description[:600] or None,
+            "preco_indicado_eur": None,
+            "preco_verificado": False,
+            "stock_verificado": False,
+            "estado": "pista_nao_verificada",
+            "fonte": "Google News RSS",
+        })
+    return items
+
+def is_relevant(item):
+    text = (item["titulo"] + " " + (item["resumo"] or "")).lower()
+    terms = ("gaming", "gamer", "rtx", "geforce", "pc sobremesa",
+             "ordenador", "computador", "desktop", "5070", "5060", "5080")
+    return any(term in text for term in terms)
 
 def main():
-    seen, offers, errors = set(), [], []
-    for query in QUERIES:
+    all_items = []
+    errors = []
+    successful_queries = 0
+
+    for market, query in QUERIES:
         try:
-            page = fetch("https://html.duckduckgo.com/html/?q=" + quote(query))
-            blocks = re.findall(r'<div class="result[^"]*".*?</div>\s*</div>', page, re.S)
-            for block in blocks:
-                m = re.search(r'<a[^>]+class="result__a"[^>]+href="([^"]+)"[^>]*>(.*?)</a>', block, re.S)
-                if not m:
-                    continue
-                url = html.unescape(m.group(1)).split("#")[0]
-                title = clean(m.group(2))
-                host = urlparse(url).netloc.lower()
-                if not url.startswith("http") or url in seen or not any(h in host for h in HOSTS):
-                    continue
-                seen.add(url)
-                sm = re.search(r'class="result__snippet"[^>]*>(.*?)</', block, re.S)
-                snippet = clean(sm.group(1)) if sm else ""
-                offers.append({
-                    "titulo": title, "loja_dominio": host, "url": url,
-                    "preco_indicado_eur": None, "estado": "pista_nao_verificada",
-                    "dentro_orcamento": None, "consulta": query,
-                    "excerto": snippet,
-                    "observacao": "Confirmar preço, vendedor, portes, especificações e stock na loja."
-                })
-            time.sleep(2)
-        except Exception as e:
-            errors.append({"consulta": query, "erro": str(e)[:250]})
-    out = Path("dados/ofertas.json")
-    out.parent.mkdir(parents=True, exist_ok=True)
+            xml_bytes = fetch_feed(make_feed_url(query, market))
+            results = parse_feed(xml_bytes, market, query)
+            successful_queries += 1
+            all_items.extend(item for item in results if is_relevant(item))
+            print(f"[OK] {market} | {query} | {len(results)} resultados RSS")
+        except Exception as exc:
+            errors.append({"mercado": market, "consulta": query, "erro": str(exc)})
+            print(f"[ERRO] {market} | {query} | {exc}")
+        time.sleep(0.8)
+
+    # Remove duplicados por URL, mantendo a primeira ocorrência.
+    unique = []
+    seen = set()
+    for item in all_items:
+        key = item["url"].split("&ved=")[0]
+        if key not in seen:
+            seen.add(key)
+            unique.append(item)
+
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     data = {
-        "versao": "0.2.0",
-        "atualizado_utc": datetime.now(timezone.utc).isoformat(),
-        "orcamento_maximo_eur": 1400,
-        "nota": "Pistas de pesquisa, não preços confirmados.",
-        "total_pistas": len(offers), "ofertas": offers, "erros": errors
+        "versao": VERSION,
+        "atualizado_em_utc": datetime.now(timezone.utc).isoformat(),
+        "fonte": "Google News RSS (pistas públicas; feed não oficial para pesquisa de produtos)",
+        "consultas_planeadas": len(QUERIES),
+        "consultas_concluidas": successful_queries,
+        "consultas_com_erro": len(errors),
+        "total_pistas": len(unique),
+        "aviso": (
+            "As pistas não são ofertas confirmadas. O programa não verifica preço, "
+            "disponibilidade, vendedor, portes, cupões ou condições. Abrir o link e "
+            "confirmar tudo na loja antes de considerar uma compra."
+        ),
+        "erros": errors,
+        "ofertas": unique,
     }
-    out.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"PromoPC 4K: {len(offers)} pistas; {len(errors)} consultas com erro.")
-    print(f"Resultados: {out}")
+    OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    print(f"PromoPC 4K v{VERSION}")
+    print(f"Consultas concluídas: {successful_queries}/{len(QUERIES)}")
+    print(f"Consultas com erro: {len(errors)}")
+    print(f"Pistas recolhidas: {len(unique)}")
+    print(f"Resultados: {OUTPUT.as_posix()}")
+
+    # Falha apenas se TODAS as consultas falharem: assim o GitHub mostra
+    # claramente problemas de acesso, em vez de fingir que houve zero resultados.
+    if successful_queries == 0:
+        raise SystemExit("Todas as consultas falharam; verificar os erros acima.")
 
 if __name__ == "__main__":
     main()
