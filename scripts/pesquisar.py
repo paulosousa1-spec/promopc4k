@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-# PromoPC 4K - recolha gratuita e filtragem de pistas públicas
-# Versão 0.3.0
+# PromoPC 4K - recolha e triagem de pistas publicas
+# Versao 0.4.0
 #
-# Usa Google News RSS como fonte de pistas, não como catálogo de lojas.
-# Filtra resultados antigos e dá prioridade a páginas/notícias com sinais
-# de produto completo e de preço/promoção.
-# NÃO confirma preço, stock, vendedor, portes, cupões ou condições.
+# IMPORTANTE:
+# - Google News RSS fornece pistas, nao um catalogo de produtos.
+# - O script NAO confirma stock, preco atual, vendedor, portes, cupoes ou historico.
+# - Especificacoes so sao extraidas quando aparecem explicitamente no titulo/snippet.
+# - Campos desconhecidos ficam null / "por_verificar"; nunca sao inventados.
 
 import json
 import re
@@ -13,75 +14,58 @@ import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-VERSION = "0.3.0"
-OUTPUT = Path("dados/ofertas.json")
-USER_AGENT = "PromoPC4K/0.3.0 (personal price-watch project)"
-MAX_PER_QUERY = 30
+VERSION = "0.4.0"
+MAX_PRICE = 1400.0
 MAX_AGE_DAYS = 30
+OUTPUT = Path("dados/ofertas.json")
 
 QUERIES = [
-    ("PT", 'PC gaming RTX 5070 (promoção OR desconto OR preço) when:30d'),
-    ("PT", 'computador gaming RTX 5070 (promoção OR desconto OR preço) when:30d'),
-    ("PT", 'PC gaming RTX 5060 Ti 16GB (promoção OR desconto OR preço) when:30d'),
-    ("PT", 'computador gaming RTX 5080 (promoção OR desconto OR preço) when:30d'),
-    ("PT", 'site:globaldata.pt (gaming OR gamer) (RTX 5070 OR RTX 5080) when:30d'),
-    ("PT", 'site:pcdiga.com (gaming OR gamer) (RTX 5070 OR RTX 5080) when:30d'),
-    ("PT", 'site:worten.pt computador gaming RTX desconto when:30d'),
-    ("PT", 'site:fnac.pt PC gaming RTX promoção when:30d'),
-    ("ES", 'PC gaming RTX 5070 (oferta OR descuento OR precio) when:30d'),
-    ("ES", 'ordenador gaming RTX 5070 (oferta OR descuento OR precio) when:30d'),
-    ("ES", 'PC gaming RTX 5060 Ti 16GB (oferta OR descuento OR precio) when:30d'),
-    ("ES", 'site:pccomponentes.com PC gaming RTX (oferta OR descuento) when:30d'),
-    ("ES", 'site:mediamarkt.es ordenador gaming RTX oferta when:30d'),
-    ("ES", 'site:coolmod.com PC gaming RTX oferta when:30d'),
-    ("ES", 'site:neobyte.es ordenador gaming RTX oferta when:30d'),
+    '"PC gaming" RTX 5070 oferta España when:30d',
+    '"PC gaming" RTX 5070 oferta Portugal when:30d',
+    '"PC gaming" RTX 5070 Ti oferta España when:30d',
+    '"PC gaming" RTX 5070 Ti oferta Portugal when:30d',
+    '"PC gaming" RTX 5060 Ti 16GB oferta España when:30d',
+    '"PC gaming" RTX 5060 Ti 16GB oferta Portugal when:30d',
+    '"ordenador gaming" RTX 5080 oferta España when:30d',
+    '"PC gaming" RTX 5080 oferta Portugal when:30d',
+    '"PC gaming" RX 9070 XT oferta España when:30d',
+    '"PC gaming" RX 9070 XT oferta Portugal when:30d',
+    'site:pccomponentes.com PC gaming RTX oferta when:30d',
+    'site:amazon.es PC gaming RTX oferta when:30d',
+    'site:globaldata.pt computador gaming RTX promoção when:30d',
+    'site:pcdiga.com computador gaming RTX promoção when:30d',
+    'site:fnac.pt computador gaming RTX promoção when:30d',
+    'site:worten.pt computador gaming RTX promoção when:30d',
+    'site:mediamarkt.es PC gaming RTX oferta when:30d',
+    'site:amazon.es "RTX 5070 Ti" ordenador gaming when:30d',
 ]
 
-PRODUCT_TERMS = (
-    "pc gaming", "computador gaming", "computador gamer", "computador de gaming",
-    "computador sobremesa", "pc sobremesa", "ordenador gaming", "ordenador sobremesa",
-    "desktop gaming", "gaming pc", "king mod",
+STORE_DOMAINS = (
+    "amazon.", "pccomponentes.", "globaldata.", "pcdiga.", "fnac.",
+    "worten.", "mediamarkt.", "mediamarkt.", "darty.", "caseking.",
+    "neobyte.", "coolmod.", "powerplanet.", "xtremmedia.", "ensun."
 )
-GPU_TERMS = ("rtx 5070", "rtx 5060", "rtx 5080", "rtx 5090", "rtx 5070 ti",
-             "rtx 5060 ti", "rtx 5080 ti", "rtx 5090")
-PROMO_TERMS = ("promoção", "promocao", "desconto", "oferta", "saldos", "campanha",
-               "cupão", "cupom", "voucher", "rebaixa", "rebaja", "descuento",
-               "oferta", "precio", "preço", "€", "eur")
-NEWS_ONLY_TERMS = ("driver", "benchmark", "review", "análise", "analise", "rumor",
-                   "rumour", "lançamento", "lancamento", "chega esta semana",
-                   "vai ser um ano", "notícia", "noticia", "trailer", "jogo grátis",
-                   "jogo gratis", "bundle game", "próxima geração", "proxima geracao")
 
-def clean_text(value):
+GPU_PATTERNS = [
+    ("RTX 5090", 32, 10), ("RTX 5080", 16, 9), ("RTX 5070 Ti", 16, 8),
+    ("RTX 5070", 12, 7), ("RTX 5060 Ti", None, 5), ("RTX 5060", 8, 3),
+    ("RTX 4090", 24, 10), ("RTX 4080 SUPER", 16, 9), ("RTX 4080", 16, 9),
+    ("RTX 4070 Ti SUPER", 16, 8), ("RTX 4070 Ti", 12, 7),
+    ("RTX 4070 SUPER", 12, 7), ("RTX 4070", 12, 6),
+    ("RX 9070 XT", 16, 8), ("RX 9070", 16, 7),
+    ("RX 9060 XT", None, 5), ("RX 7900 XTX", 24, 9),
+    ("RX 7900 XT", 20, 8), ("RX 7800 XT", 16, 6),
+]
+
+def clean_html(value):
     value = re.sub(r"<[^>]+>", " ", value or "")
-    value = re.sub(r"&nbsp;", " ", value, flags=re.I)
-    value = re.sub(r"\s+", " ", value)
-    return value.strip()
-
-def make_feed_url(query, market):
-    if market == "ES":
-        params = {"q": query, "hl": "es", "gl": "ES", "ceid": "ES:es"}
-    else:
-        params = {"q": query, "hl": "pt-PT", "gl": "PT", "ceid": "PT:pt"}
-    return "https://news.google.com/rss/search?" + urllib.parse.urlencode(params)
-
-def fetch_feed(url):
-    request = urllib.request.Request(url, headers={
-        "User-Agent": USER_AGENT,
-        "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
-    })
-    with urllib.request.urlopen(request, timeout=25) as response:
-        if response.status != 200:
-            raise RuntimeError(f"HTTP {response.status}")
-        return response.read()
+    return re.sub(r"\s+", " ", value).strip()
 
 def parse_date(value):
-    if not value:
-        return None
     try:
         dt = parsedate_to_datetime(value)
         if dt.tzinfo is None:
@@ -90,137 +74,203 @@ def parse_date(value):
     except Exception:
         return None
 
-def classify(title, description, pub_date):
-    combined = (title + " " + description).lower()
-    has_product = any(term in combined for term in PRODUCT_TERMS)
-    has_gpu = any(term in combined for term in GPU_TERMS)
-    has_promo = any(term in combined for term in PROMO_TERMS)
-    news_only = any(term in combined for term in NEWS_ONLY_TERMS)
+def parse_price(text):
+    # Reconhece formatos PT/ES: 1.399 €, 1 399 €, 1399 €, 1.399,99 €.
+    patterns = [
+        r"(?:€|EUR)\s*([0-9][0-9., ]*)",
+        r"([0-9][0-9., ]*)\s*(?:€|EUR)",
+    ]
+    for pattern in patterns:
+        m = re.search(pattern, text or "", re.I)
+        if m:
+            raw = m.group(1).replace(" ", "")
+            if "," in raw and "." in raw:
+                if raw.rfind(",") > raw.rfind("."):
+                    raw = raw.replace(".", "").replace(",", ".")
+                else:
+                    raw = raw.replace(",", "")
+            elif "," in raw:
+                parts = raw.split(",")
+                raw = ("".join(parts[:-1]) + "." + parts[-1]) if len(parts[-1]) == 2 else "".join(parts)
+            elif "." in raw:
+                parts = raw.split(".")
+                raw = "".join(parts) if len(parts[-1]) == 3 else raw
+            try:
+                price = float(raw)
+                if 100 <= price <= 15000:
+                    return round(price, 2)
+            except ValueError:
+                pass
+    return None
 
-    # Pontuação simples e explicável: não equivale a confirmação comercial.
+def detect_gpu(text):
+    upper = (text or "").upper().replace("GEFORCE ", "")
+    for model, default_vram, tier in GPU_PATTERNS:
+        if model.upper() in upper:
+            vram = default_vram
+            # Variantes com VRAM ambigua: só assumir se o texto indicar.
+            if model.upper() == "RTX 5060 TI":
+                near_gpu = re.search(r"RTX\s*5060\s*TI\D{0,8}(8|16)\s*GB", upper)
+                vram = int(near_gpu.group(1)) if near_gpu else None
+            elif model.upper() == "RX 9060 XT":
+                near_gpu = re.search(r"RX\s*9060\s*XT\D{0,8}(8|16)\s*GB", upper)
+                vram = int(near_gpu.group(1)) if near_gpu else None
+            return {"modelo": model, "vram_gb": vram, "nivel_4k_orientativo": tier}
+    return {"modelo": None, "vram_gb": None, "nivel_4k_orientativo": None}
+
+def extract_specs(text):
+    t = text or ""
+    gpu = detect_gpu(t)
+    ram = None
+    m = re.search(r"\b(16|32|64|96|128)\s*GB\s*(?:DDR[45]\s*)?RAM\b|\b(16|32|64|96|128)\s*GB\s*DDR[45]\b", t, re.I)
+    if m:
+        ram = int(m.group(1) or m.group(2))
+    ssd = None
+    m = re.search(r"\b(256|512|1000|1024|2000|2048|4000)\s*GB\s*(?:NVME\s*)?SSD\b|\b(1|2|4)\s*TB\s*(?:NVME\s*)?SSD\b", t, re.I)
+    if m:
+        if m.group(1): ssd = int(m.group(1))
+        elif m.group(2): ssd = int(m.group(2)) * 1000
+    cpu_match = re.search(r"\b(Ryzen\s*[3579]\s*\d{4,5}[A-Z0-9]*|Core\s*Ultra\s*[579]\s*\d{3,4}[A-Z]*|Core\s*i[3579]-?\d{4,5}[A-Z]*)\b", t, re.I)
+    cpu = cpu_match.group(1) if cpu_match else None
+    return {"gpu": gpu, "ram_gb": ram, "ssd_gb": ssd, "cpu": cpu}
+
+def classify(title, snippet, link, published):
+    text = f"{title} {snippet}"
+    lower = text.lower()
+    host = urllib.parse.urlparse(link).netloc.lower()
+    specs = extract_specs(text)
+    price = parse_price(text)
+    is_pc = bool(re.search(r"\b(pc|ordenador|computador|desktop|torre)\b", lower))
+    has_gpu = specs["gpu"]["modelo"] is not None
+    promo = bool(re.search(r"\b(oferta|promo|desconto|rebaja|descuento|cup[oó]n|black friday|liquidaci[oó]n|menos euros)\b", lower))
+    news_noise = bool(re.search(r"\b(an[aá]lisis|review|not[ií]cias|noticias|rumor|benchmark|driver|lançamento de jogo|lanzamiento de juego)\b", lower))
+    store = any(d in host for d in STORE_DOMAINS)
+    age_days = None
+    if published:
+        age_days = max(0, (datetime.now(timezone.utc) - published).days)
+
     score = 0
-    if has_product:
-        score += 4
-    if has_gpu:
-        score += 3
-    if has_promo:
-        score += 3
-    if not news_only:
-        score += 1
-    if pub_date:
-        age = (datetime.now(timezone.utc) - pub_date).days
-        if age <= 7:
-            score += 2
-        elif age <= MAX_AGE_DAYS:
-            score += 1
+    if is_pc: score += 3
+    if has_gpu: score += 4
+    if store: score += 3
+    if promo: score += 2
+    if price is not None: score += 2
+    if specs["ram_gb"] == 32: score += 1
+    if specs["ssd_gb"] and specs["ssd_gb"] >= 1000: score += 1
+    if specs["gpu"]["nivel_4k_orientativo"] and specs["gpu"]["nivel_4k_orientativo"] >= 8: score += 2
+    if news_noise: score -= 5
+    if not is_pc: score -= 3
 
-    if has_product and has_gpu and has_promo and not news_only:
-        category = "possivel_promocao"
-    elif has_product and has_gpu and not news_only:
-        category = "computador_ou_produto_a_verificar"
-    elif has_product or has_gpu:
-        category = "rever_relevancia"
+    if not is_pc or not has_gpu or news_noise:
+        classification = "rever_relevancia"
+    elif price is not None and price <= MAX_PRICE and specs["gpu"]["nivel_4k_orientativo"] and specs["gpu"]["nivel_4k_orientativo"] >= 7:
+        classification = "candidato_forte_a_validar"
+    elif price is not None and price > MAX_PRICE:
+        classification = "acima_do_orcamento"
     else:
-        category = "provavelmente_irrelevante"
+        classification = "computador_a_validar"
 
-    return category, score, has_product, has_gpu, has_promo
+    # Nao tratar o URL Google News como URL de produto.
+    direct_url = link if not ("news.google.com" in host) else None
+    return {
+        "classificacao": classification,
+        "pontuacao_triagem": score,
+        "titulo": title,
+        "resumo": snippet[:700],
+        "url_origem": link,
+        "url_produto_direto": direct_url,
+        "dominio_origem": host,
+        "preco_mencionado_eur": price,
+        "preco_confirmado": False,
+        "stock_confirmado": False,
+        "vendedor_confirmado": False,
+        "portes_confirmados": False,
+        "gpu": specs["gpu"]["modelo"],
+        "vram_gb": specs["gpu"]["vram_gb"],
+        "nivel_4k_orientativo": specs["gpu"]["nivel_4k_orientativo"],
+        "cpu": specs["cpu"],
+        "ram_gb": specs["ram_gb"],
+        "ssd_gb": specs["ssd_gb"],
+        "idade_dias": age_days,
+        "sinais": {
+            "pc_completo": is_pc, "gpu_identificada": has_gpu,
+            "termos_promocionais": promo, "loja_reconhecida": store,
+            "conteudo_potencialmente_editorial": news_noise
+        },
+        "validacao_pendente": [
+            "preco atual na loja", "stock", "vendedor e expedicao",
+            "portes", "configuracao completa", "historico de preco",
+            "condicoes de cupoes ou cashback"
+        ]
+    }
 
-def parse_feed(xml_bytes, market, query):
-    root = ET.fromstring(xml_bytes)
-    items = []
-    cutoff = datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)
-    for item in root.findall(".//item")[:MAX_PER_QUERY]:
-        title = clean_text(item.findtext("title"))
-        link = (item.findtext("link") or "").strip()
-        description = clean_text(item.findtext("description"))
-        pub_date_raw = (item.findtext("pubDate") or "").strip()
-        pub_date = parse_date(pub_date_raw)
-        source_node = item.find("source")
-        publisher = clean_text(source_node.text if source_node is not None else "")
-        if not title or not link:
-            continue
-        if not pub_date or pub_date < cutoff:
-            continue
-        category, score, has_product, has_gpu, has_promo = classify(title, description, pub_date)
-        if category == "provavelmente_irrelevante":
-            continue
-        items.append({
-            "mercado": market,
-            "consulta": query,
-            "titulo": title,
-            "publicador": publisher or None,
-            "url": link,
-            "data_publicacao": pub_date.isoformat(),
-            "idade_dias": max(0, (datetime.now(timezone.utc) - pub_date).days),
-            "resumo": description[:600] or None,
-            "classificacao": category,
-            "pontuacao_relevancia": score,
-            "sinais": {
-                "computador_completo_mencionado": has_product,
-                "grafica_rtx_mencionada": has_gpu,
-                "promocao_ou_preco_mencionado": has_promo,
-            },
-            "preco_indicado_eur": None,
-            "preco_verificado": False,
-            "stock_verificado": False,
-            "estado": "pista_nao_verificada",
-            "fonte": "Google News RSS",
-        })
-    return items
+def fetch_feed(query):
+    url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({
+        "q": query, "hl": "pt-PT", "gl": "PT", "ceid": "PT:pt-PT"
+    })
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 PromoPC4K/0.4.0"})
+    with urllib.request.urlopen(req, timeout=20) as response:
+        return ET.fromstring(response.read())
 
 def main():
-    all_items, errors = [], []
-    successful_queries = 0
+    all_items = {}
+    errors = []
+    completed = 0
+    now = datetime.now(timezone.utc)
 
-    for market, query in QUERIES:
+    for query in QUERIES:
         try:
-            results = parse_feed(fetch_feed(make_feed_url(query, market)), market, query)
-            successful_queries += 1
-            all_items.extend(results)
-            print(f"[OK] {market} | {query} | {len(results)} pistas recentes e filtradas")
+            root = fetch_feed(query)
+            completed += 1
+            for item in root.findall(".//item"):
+                title = clean_html(item.findtext("title", ""))
+                snippet = clean_html(item.findtext("description", ""))
+                link = item.findtext("link", "")
+                published = parse_date(item.findtext("pubDate", ""))
+                if not title or not link or not published:
+                    continue
+                age = (now - published).days
+                if age < 0 or age > MAX_AGE_DAYS:
+                    continue
+                record = classify(title, snippet, link, published)
+                key = (title.lower(), link)
+                if key not in all_items or record["pontuacao_triagem"] > all_items[key]["pontuacao_triagem"]:
+                    record["publicado_em_utc"] = published.isoformat()
+                    all_items[key] = record
         except Exception as exc:
-            errors.append({"mercado": market, "consulta": query, "erro": str(exc)})
-            print(f"[ERRO] {market} | {query} | {exc}")
-        time.sleep(1.0)
+            errors.append({"consulta": query, "erro": str(exc)[:300]})
+        time.sleep(0.35)
 
-    unique, seen = [], set()
-    for item in all_items:
-        key = item["url"].split("&ved=")[0]
-        if key not in seen:
-            seen.add(key)
-            unique.append(item)
+    items = sorted(all_items.values(), key=lambda x: (
+        x["classificacao"] == "candidato_forte_a_validar",
+        x["pontuacao_triagem"],
+        x["publicado_em_utc"]
+    ), reverse=True)
 
-    unique.sort(key=lambda x: (x["pontuacao_relevancia"], x["data_publicacao"]), reverse=True)
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    data = {
+    counts = {}
+    for item in items:
+        counts[item["classificacao"]] = counts.get(item["classificacao"], 0) + 1
+
+    output = {
         "versao": VERSION,
-        "atualizado_em_utc": datetime.now(timezone.utc).isoformat(),
-        "fonte": "Google News RSS (pistas públicas; não é um catálogo oficial de lojas)",
+        "atualizado_em_utc": now.isoformat(),
+        "fonte": "Google News RSS - pistas publicas, nao catalogo oficial",
         "idade_maxima_dias": MAX_AGE_DAYS,
+        "orcamento_maximo_eur": MAX_PRICE,
         "consultas_planeadas": len(QUERIES),
-        "consultas_concluidas": successful_queries,
+        "consultas_concluidas": completed,
         "consultas_com_erro": len(errors),
-        "total_pistas": len(unique),
-        "contagem_por_classificacao": {
-            name: sum(1 for x in unique if x["classificacao"] == name)
-            for name in ("possivel_promocao", "computador_ou_produto_a_verificar", "rever_relevancia")
-        },
-        "aviso": (
-            "A classificação é automática e serve apenas para ordenar pistas. "
-            "Não confirma preço, desconto real, disponibilidade, vendedor, portes, "
-            "cupões ou condições. Abrir o link e confirmar tudo na loja."
-        ),
+        "total_pistas": len(items),
+        "contagem_por_classificacao": counts,
+        "nota": "Triagem automatica. Nenhum preco, stock, vendedor, portes ou desconto e confirmado por este script.",
         "erros": errors,
-        "ofertas": unique,
+        "ofertas": items
     }
-    OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"PromoPC 4K v{VERSION}")
-    print(f"Consultas concluídas: {successful_queries}/{len(QUERIES)}")
-    print(f"Consultas com erro: {len(errors)}")
-    print(f"Pistas recentes e filtradas: {len(unique)}")
-    print(f"Resultados: {OUTPUT.as_posix()}")
-    if successful_queries == 0:
-        raise SystemExit("Todas as consultas falharam; verificar os erros acima.")
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"PromoPC 4K {VERSION}: {len(items)} pistas; {completed}/{len(QUERIES)} consultas; {len(errors)} erros.")
+    print("Candidatos fortes a validar:", counts.get("candidato_forte_a_validar", 0))
+    print("Ficheiro atualizado:", OUTPUT)
 
 if __name__ == "__main__":
     main()
