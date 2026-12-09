@@ -156,7 +156,7 @@ def parse_product(url,title,source):
     stock=True if re.search(r"\bEm stock\b",txt,re.I) else (False if re.search(r"\bEsgotado\b|\bSem stock\b",txt,re.I) else None)
     # O objetivo é 4K AAA: RTX 5060/5060 Ti e placas inferiores não entram na lista principal.
     adequate_4k = bool(tier is not None and tier >= 8)
-    quality_4k = ("4K forte" if tier is not None and tier >= 8 else
+    quality_4k = ("4K forte" if tier is not None and tier >= 9 else
                   "4K com ajustes/upscaling" if adequate_4k else
                   "Abaixo do objetivo 4K AAA")
     # Price history shown by Compensa, if present.
