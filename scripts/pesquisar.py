@@ -11,7 +11,7 @@ from pathlib import Path
 
 VERSION = "0.8.2"
 MAX_PRICE = 1400.0
-MAX_PRODUCTS = 100
+MAX_PRODUCTS = 60
 OUTPUT = Path("dados/ofertas.json")
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
 COMPENSA_CATEGORIES = ["https://compensa.com.pt/c/computadores"] + [f"https://compensa.com.pt/c/computadores?pagina={n}" for n in range(2,9)]
@@ -37,7 +37,7 @@ GPU_PATTERNS = [
 def clean(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", " ", s or ""))).strip()
 
-def fetch(url, timeout=20):
+def fetch(url, timeout=12):
     req=urllib.request.Request(url,headers={"User-Agent":UA,"Accept-Language":"pt-PT,pt;q=0.9,en;q=0.7"})
     with urllib.request.urlopen(req,timeout=timeout) as r:
         return r.geturl(),r.read(5_000_000).decode(r.headers.get_content_charset() or "utf-8","replace")
@@ -105,7 +105,7 @@ def discover_bing():
         url="https://www.bing.com/search?"+urllib.parse.urlencode({"q":q,"format":"rss","count":"30","setlang":"pt-PT"})
         try:
             req=urllib.request.Request(url,headers={"User-Agent":UA})
-            with urllib.request.urlopen(req,timeout=18) as r: root=ET.fromstring(r.read())
+            with urllib.request.urlopen(req,timeout=12) as r: root=ET.fromstring(r.read())
             for item in root.findall(".//item"):
                 link=item.findtext("link",""); title=clean(item.findtext("title",""))
                 if "compensa.com.pt/p/" in link or any(d in link for d in ("pcdiga.com","pccomponentes.pt","globaldata.pt")):
