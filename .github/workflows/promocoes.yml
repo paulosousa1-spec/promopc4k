@@ -36,7 +36,8 @@ jobs:
           git add dados/ofertas.json
           if ! git diff --cached --quiet; then
             git commit -m "Atualizar ofertas encontradas"
-            git push
+            git pull --rebase origin main
+          git push
           else
             echo "Sem alteracoes nos resultados"
           fi
