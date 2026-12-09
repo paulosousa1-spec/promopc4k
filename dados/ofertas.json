@@ -1,6 +1,6 @@
 {
   "versao": "0.8.2",
-  "atualizado_em_utc": "2026-12-09T15:45:56.957003+00:00",
+  "atualizado_em_utc": "2026-12-09T15:47:03.574423+00:00",
   "fonte": "Compensa (preço total/portes/stock/histórico) + Bing RSS secundário",
   "idade_maxima_dias": 21,
   "orcamento_maximo_eur": 1400.0,
@@ -233,7 +233,7 @@
       "vram_gb": 16,
       "nivel_4k_orientativo": 8,
       "adequado_4k": true,
-      "avaliacao_4k": "4K forte",
+      "avaliacao_4k": "4K com ajustes/upscaling",
       "media_90_dias_eur": 2899.06,
       "minimo_historico_disponivel_eur": 2799.0,
       "classificacao_preco": "preco_habitual",
