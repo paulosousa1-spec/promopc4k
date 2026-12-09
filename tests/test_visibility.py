@@ -14,6 +14,10 @@ class VisibilityRegressionTests(unittest.TestCase):
         self.assertIn('"adequados_4k":sum(1 for x in detected if x.get("adequado_4k"))', SOURCE)
         self.assertIn('"abaixo_do_objetivo_4k":sum(1 for x in detected if not x.get("adequado_4k"))', SOURCE)
 
+    def test_search_covers_more_retailers(self):
+        for domain in ("amazon.es", "mediamarkt.es", "worten.pt", "fnac.pt", "chip7.pt"):
+            self.assertIn(domain, SOURCE)
+
     def test_candidate_limit_is_explicit_and_increased(self):
         match = re.search(r"MAX_PRODUCTS\s*=\s*(\d+)", SOURCE)
         self.assertIsNotNone(match)
