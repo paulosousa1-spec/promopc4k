@@ -44,11 +44,11 @@ GPU_PATTERNS = [
 ]
 
 def clean(s):
-    return re.sub(r"\\s+", " ", html.unescape(re.sub(r"<[^>]*>", " ", s or ""))).strip()
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", " ", s or ""))).strip()
 
 def price_num(v):
     if not v: return None
-    s = str(v).replace("\\xa0","").replace("€","").replace(" ","")
+    s = str(v).replace("\xa0","").replace("€","").replace(" ","")
     if not re.fullmatch(r"[0-9][0-9.,]*",s): return None
     if "," in s and "." in s:
         s = s.replace(".","").replace(",",".") if s.rfind(",")>s.rfind(".") else s.replace(",","")
@@ -123,7 +123,7 @@ def walk(x):
 
 def product_info(page):
     name=None; price=None; stock=None; seller=None
-    for raw in re.findall(r'<script[^>]+type=["\\']application/ld\\+json["\\'][^>]*>(.*?)</script\\s*>',page,re.I|re.S):
+    for raw in re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script\s*>',page,re.I|re.S):
         try: obj=json.loads(html.unescape(raw.strip()))
         except: continue
         for n in walk(obj):
@@ -142,9 +142,9 @@ def product_info(page):
                 if isinstance(o.get("seller"),dict): seller=seller or o["seller"].get("name")
     # OpenGraph / product metadata, with currency required.
     metas={}
-    for tag in re.findall(r"<meta\\b[^>]*>",page,re.I):
-        prop=re.search(r'(?:property|name)=["\\']([^"\\']+)',tag,re.I)
-        cont=re.search(r'content=["\\']([^"\\']+)',tag,re.I)
+    for tag in re.findall(r"<meta\b[^>]*>",page,re.I):
+        prop=re.search(r'(?:property|name)=["\']([^"\']+)',tag,re.I)
+        cont=re.search(r'content=["\']([^"\']+)',tag,re.I)
         if prop and cont: metas[prop.group(1).lower()]=html.unescape(cont.group(1))
     currency=(metas.get("product:price:currency") or metas.get("og:price:currency") or "").upper()
     raw=metas.get("product:price:amount") or metas.get("og:price:amount")
@@ -152,7 +152,7 @@ def product_info(page):
     if name is None: name=metas.get("og:title")
     # Last fallback: explicit EUR amount near product-price labels, not arbitrary numbers.
     if price is None:
-        candidates=re.findall(r'(?:Preço|Price|Agora|Por apenas|\u20ac)\\s*[:：]?\\s*(?:€\\s*)?([0-9][0-9.,]{2,})\\s*€?',clean(page)[:500000],re.I)
+        candidates=re.findall(r'(?:Preço|Price|Agora|Por apenas|\u20ac)\s*[:：]?\s*(?:€\s*)?([0-9][0-9.,]{2,})\s*€?',clean(page)[:500000],re.I)
         for c in candidates:
             p=price_num(c)
             if p is not None: price=p; break
@@ -163,9 +163,9 @@ def detect_gpu(text):
     for model,vram,tier in GPU_PATTERNS:
         if model in u:
             if model=="RTX 5060 TI":
-                m=re.search(r"RTX\\s*5060\\s*TI\\D{0,8}(8|16)\\s*GB",u); vram=int(m.group(1)) if m else None
+                m=re.search(r"RTX\s*5060\s*TI\D{0,8}(8|16)\s*GB",u); vram=int(m.group(1)) if m else None
             if model=="RX 9060 XT":
-                m=re.search(r"RX\\s*9060\\s*XT\\D{0,8}(8|16)\\s*GB",u); vram=int(m.group(1)) if m else None
+                m=re.search(r"RX\s*9060\s*XT\D{0,8}(8|16)\s*GB",u); vram=int(m.group(1)) if m else None
             return model,vram,tier
     return None,None,None
 
@@ -179,7 +179,7 @@ def validate(candidate):
         full_title=name or title
         gpu,vram,tier=detect_gpu(full_title+" "+title+" "+page_text)
         # Reject components and non-desktop systems; require explicit desktop PC evidence.
-        pc_signal=bool(re.search(r"\\b(pc gaming|computador gaming|computador desktop|desktop gaming|torre gaming|computador\\s+desktop)\\b",full_title+" "+title+" "+page_text,re.I))
+        pc_signal=bool(re.search(r"\b(pc gaming|computador gaming|computador desktop|desktop gaming|torre gaming|computador\s+desktop)\b",full_title+" "+title+" "+page_text,re.I))
         if not pc_signal or not gpu: return None
         return {
             "classificacao":("preco_e_stock_confirmados" if price and stock is True and price<=MAX_PRICE else
