@@ -3,6 +3,10 @@ name: PromoPC 4K - Pesquisa de Promocoes
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "scripts/pesquisar.py"
+      - ".github/workflows/promocoes.yml"
   schedule:
     - cron: "0 8,20 * * *"
 
