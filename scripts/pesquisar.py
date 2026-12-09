@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # PromoPC 4K - comparador portugues + validacao de computadores gaming
-# Versao 0.8.2
+# Versao 0.8.3
 # Fonte principal: Compensa (precos totais, lojas, portes e historico quando disponivel).
 # Fonte secundaria: Bing RSS. Nao publica produtos sem identificar uma GPU dedicada.
 import html, json, re, time, urllib.parse, urllib.request
@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "0.8.2"
+VERSION = "0.8.3"
 MAX_PRICE = 1400.0
 MAX_PRODUCTS = 60
 OUTPUT = Path("dados/ofertas.json")
@@ -114,6 +114,60 @@ def discover_bing():
         time.sleep(0.35)
     return found
 
+
+def iter_dicts(obj):
+    if isinstance(obj,dict):
+        yield obj
+        for value in obj.values(): yield from iter_dicts(value)
+    elif isinstance(obj,list):
+        for value in obj: yield from iter_dicts(value)
+
+def verify_store_offer(url,expected_gpu,fallback_shop):
+    """Confirma o produto, preço e disponibilidade na página da loja."""
+    try:
+        final,page=fetch(url,timeout=8)
+        host=(urllib.parse.urlparse(final).hostname or "").lower()
+        if not host or "compensa.com.pt" in host: return None
+        parser=PageParser(); parser.feed(page)
+        text=clean(" ".join(parser.text))
+        found_gpu,_,_=gpu_detect(text)
+        if found_gpu!=expected_gpu: return None
+        shop=fallback_shop
+        for domain,label in (("pcdiga","PCDIGA"),("worten","Worten"),("globaldata","Globaldata"),
+                             ("chip7","Chip7"),("chiptec","Chiptec"),("tek4life","Tek4life"),
+                             ("fnac","FNAC"),("amazon","Amazon.pt"),("pccomponentes","PcComponentes")):
+            if domain in host: shop=label; break
+        price=None; stock=None
+        for raw in re.findall(r"""<script\b[^>]*type=["']application/ld\+json["'][^>]*>(.*?)</script\s*>""",page,re.I|re.S):
+            try: obj=json.loads(html.unescape(raw.strip()))
+            except Exception: continue
+            for node in iter_dicts(obj):
+                if str(node.get("priceCurrency") or "").upper()=="EUR" and node.get("price") is not None:
+                    price=price or euro(node.get("price"))
+                availability=str(node.get("availability") or "").lower()
+                if "instock" in availability or "limitedavailability" in availability: stock=True
+                elif "outofstock" in availability or "soldout" in availability: stock=False
+        metas={}
+        for tag in re.findall(r"<meta\b[^>]*>",page,re.I):
+            prop=re.search(r"""(?:property|name)=["']([^"']+)""",tag,re.I)
+            content=re.search(r"""content=["']([^"']+)""",tag,re.I)
+            if prop and content: metas[prop.group(1).lower()]=html.unescape(content.group(1))
+        currency=(metas.get("product:price:currency") or metas.get("og:price:currency") or "").upper()
+        if price is None and currency=="EUR":
+            price=euro(metas.get("product:price:amount") or metas.get("og:price:amount"))
+        if price is None:
+            m=re.search(r"([0-9][0-9.]*,[0-9]{2})\s*€",text)
+            if m: price=euro(m.group(1))
+        if re.search(r"\b(esgotado|sem stock|fora de stock|indispon[ií]vel|out of stock|sold out|não disponível)\b",text,re.I):
+            stock=False
+        elif stock is None and re.search(r"\b(adicionar ao carrinho|em stock|disponível|disponibilidade imediata|pronto para envio|em armazém)\b",text,re.I):
+            stock=True
+        return {"loja":shop,"url_final_loja":final,"dominio_loja":host,
+                "verificado":True,"preco_loja_eur":price,"stock_confirmado_na_loja":stock}
+    except Exception as e:
+        print("Verificação da loja falhou:",url,str(e)[:100])
+        return None
+
 def parse_product(url,title,source):
     final,page=fetch(url)
     p=PageParser(); p.feed(page)
@@ -181,35 +235,44 @@ def parse_product(url,title,source):
     for tag in re.findall(r"<title[^>]*>(.*?)</title>",page,re.I|re.S):
         name=clean(tag); break
     if not name: name=title
-    if price is not None and price<=MAX_PRICE and stock is True:
-        classification="preco_e_stock_confirmados"
-    elif price is not None and price>MAX_PRICE:
+    if price is not None and price>MAX_PRICE:
         classification="acima_do_orcamento"
-    elif price is not None:
+    elif price_confirmed and stock_store is True:
+        classification="preco_e_stock_confirmados"
+    elif price_confirmed and stock_store is False:
+        classification="produto_esgotado_na_loja"
+    elif price_confirmed:
         classification="preco_confirmado_stock_por_verificar"
+    elif price is not None:
+        classification="preco_compensa_sem_confirmacao_loja"
     else:
         classification="produto_sem_preco_confirmado"
-    direct=stores[0]["url"] if stores else final
+    direct=selected["url"] if selected else (stores[0]["url"] if stores else final)
     pending=[]
-    if price is None: pending.append("preço total atual")
-    if stock is None: pending.append("stock")
+    if not price_confirmed: pending.append("preço atual na página da loja")
+    if stock_store is None: pending.append("stock atual na página da loja")
+    if price is None: pending.append("preço total com portes no comparador")
     if not stores: pending.append("ligação direta da loja")
-    pending.append("confirmar configuração e portes no checkout da loja")
+    pending.append("confirmar portes finais e condições no checkout")
     return {
         "classificacao":classification,
         "titulo":name[:240],"resumo":title[:700],
         "url_origem":final,"url_produto_direto":direct,"url_comparador":final,
         "dominio_origem":"compensa.com.pt" if "compensa.com.pt" in final else urllib.parse.urlparse(final).hostname,
-        "preco_mencionado_eur":price,"preco_confirmado":price is not None,
-        "preco_com_portes_eur":price,"moeda_preco":"EUR" if price is not None else None,
-        "fonte_preco":"Compensa - preço total apresentado com portes" if price is not None else None,
-        "stock_confirmado":stock is not None,"em_stock":stock,
-        "vendedor":seller,"vendedor_confirmado":bool(seller),
+        "preco_mencionado_eur":price,"preco_confirmado":price_confirmed,
+        "preco_loja_confirmado_eur":price_store if price_confirmed else None,
+        "preco_compensa_eur":price,"preco_com_portes_eur":price,
+        "preco_total_compensa_confirmado":price is not None,
+        "moeda_preco":"EUR" if price is not None else None,
+        "fonte_preco":"Página da loja: "+str(seller_final) if price_confirmed else ("Compensa, sem confirmação na loja" if price is not None else None),
+        "stock_confirmado":stock_store is not None,"em_stock":stock_store,
+        "stock_compensa_confirmado":stock is not None,"em_stock_compensa":stock,
+        "vendedor":seller_final,"vendedor_confirmado":bool(selected and selected.get("verificado")),
         "ofertas_lojas":stores,"gpu":gpu,"vram_gb":vram,"nivel_4k_orientativo":tier,
         "adequado_4k":adequate_4k,"avaliacao_4k":quality_4k,
         "media_90_dias_eur":avg,"minimo_historico_disponivel_eur":minimum,
         "classificacao_preco":price_tag,
-        "alerta_recomendado":bool(adequate_4k and price is not None and price<=MAX_PRICE and stock is True and price_tag in ("minimo_historico","bom_preco_compensa","possivel_bom_preco")),
+        "alerta_recomendado":bool(adequate_4k and price_confirmed and stock_store is True and price is not None and price<=MAX_PRICE and price_tag in ("minimo_historico","bom_preco_compensa","possivel_bom_preco")),
         "idade_dias":0,"fonte_descoberta":source,
         "validacao_pendente":pending
     }
