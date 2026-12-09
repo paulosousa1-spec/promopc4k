@@ -12,7 +12,7 @@ Monitor gratuito de computadores desktop para jogos AAA em 4K, com orçamento m�
 
 ## Critério 4K
 
-A lista principal inclui apenas torres com GPU de nível mínimo 8: RTX 5070 Ti, RTX 4070 Ti SUPER, RTX 4080/5080, RX 9070 XT, RX 7900 XT/XTX ou equivalentes reconhecidos pelo coletor. São opções de entrada para 4K com ajustes/upscaling ou superiores. GPUs como RTX 5060, RTX 5060 Ti e RTX 5070 ficam fora da lista principal, mesmo que tenham preço baixo, por não corresponderem ao objetivo 4K AAA definido.
+Todos os computadores desktop detetados com GPU dedicada identificada são publicados, incluindo RTX 5070, RTX 5060 Ti e modelos abaixo do patamar 4K AAA. O campo `adequado_4k` classifica a adequação orientativa, mas não exclui produtos. A aplicação começa por mostrar todos os resultados; os filtros de orçamento, VRAM, RAM e adequação 4K são opcionais.
 
 ## Quando é recomendada uma promoção
 
@@ -27,6 +27,6 @@ Mesmo assim, confirmar portes finais, vendedor, configuração e disponibilidade
 ## Atualização e limitações
 
 - GitHub Actions executa a recolha duas vezes por dia, às 08:00 e 20:00 UTC.
-- A recolha é gratuita e depende de páginas públicas; algumas lojas bloqueiam pedidos automatizados.
+- A recolha é gratuita e depende de páginas públicas; algumas lojas bloqueiam pedidos automatizados. O coletor publica todos os computadores identificados até ao limite de segurança de 150 candidatos por execução, e contabiliza quantos cumprem o patamar 4K e quantos ficam abaixo.
 - Não existe garantia de cobertura total nem de alertas em tempo real. A aplicação lê os dados publicados quando atualiza.
 - Histórico insuficiente ou bloqueios são assinalados como informação por confirmar; não se inventam preços, descontos ou stock.
