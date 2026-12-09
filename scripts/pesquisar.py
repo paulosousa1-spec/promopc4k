@@ -1,38 +1,29 @@
 #!/usr/bin/env python3
-# PromoPC 4K - recolha por categorias e pesquisa web
-# Versao 0.7.0
-# Sem API paga: tenta categorias publicas de lojas e Bing RSS como fonte secundaria.
-# So publica preco quando encontrado na pagina do produto em EUR.
-
+# PromoPC 4K - comparador portugues + validacao de computadores gaming
+# Versao 0.8.0
+# Fonte principal: Compensa (precos totais, lojas, portes e historico quando disponivel).
+# Fonte secundaria: Bing RSS. Nao publica produtos sem identificar uma GPU dedicada.
 import html, json, re, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 MAX_PRICE = 1400.0
-MAX_PAGES = 80
+MAX_PRODUCTS = 100
 OUTPUT = Path("dados/ofertas.json")
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
-HOSTS = ("pcdiga.com", "globaldata.pt", "worten.pt", "fnac.pt", "mediamarkt.pt",
-         "kuantokusta.pt", "chip7.pt", "pccomponentes.pt", "switchtechnology.pt",
-         "insomnia.pt", "amazon.pt")
-CATEGORY_URLS = [
-    "https://www.pcdiga.com/computadores-e-software/computadores-desktop/computadores-pcdiga-gaming",
-    "https://www.pcdiga.com/computadores-e-software/computadores-desktop/computadores-gaming",
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+COMPENSA_CATEGORY = "https://compensa.com.pt/c/computadores"
+SEARCH_QUERIES = [
+    'site:compensa.com.pt/p/ computador torre RTX 5070',
+    'site:compensa.com.pt/p/ computador torre RTX 5060 Ti',
+    'site:compensa.com.pt/p/ computador torre RX 9070',
+    'site:compensa.com.pt/p/ computador gaming RTX Portugal',
+    'site:pccomponentes.pt/desktops-pcs RTX 5070',
+    'site:pcdiga.com computador desktop gaming RTX 5070',
+    'site:globaldata.pt computador gaming RTX desktop',
 ]
-QUERIES = [
-    'PC gaming desktop RTX 5070 Portugal comprar',
-    'computador gaming RTX 5060 Portugal loja',
-    'PC gaming RX 9060 XT Portugal preço',
-    'site:globaldata.pt computador gaming RTX',
-    'site:worten.pt PC gaming RTX desktop',
-    'site:chip7.pt computador gaming RTX',
-    'site:fnac.pt computador gaming RTX desktop',
-    'site:kuantokusta.pt computador gaming RTX',
-]
-
 GPU_PATTERNS = [
     ("RTX 5090",32,10),("RTX 5080",16,9),("RTX 5070 Ti",16,8),("RTX 5070",12,7),
     ("RTX 5060 Ti",None,5),("RTX 5060",8,3),("RTX 4090",24,10),("RTX 4080 SUPER",16,9),
@@ -46,12 +37,43 @@ GPU_PATTERNS = [
 def clean(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", " ", s or ""))).strip()
 
-def price_num(v):
-    if not v: return None
-    s = str(v).replace("\xa0","").replace("€","").replace(" ","")
+def fetch(url, timeout=20):
+    req=urllib.request.Request(url,headers={"User-Agent":UA,"Accept-Language":"pt-PT,pt;q=0.9,en;q=0.7"})
+    with urllib.request.urlopen(req,timeout=timeout) as r:
+        return r.geturl(),r.read(5_000_000).decode(r.headers.get_content_charset() or "utf-8","replace")
+
+class PageParser(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.links=[]; self.text=[]
+        self.href=None; self.anchor=[]
+    def handle_starttag(self,tag,attrs):
+        if tag=="a":
+            self.href=dict(attrs).get("href"); self.anchor=[]
+    def handle_data(self,data):
+        self.text.append(data)
+        if self.href is not None: self.anchor.append(data)
+    def handle_endtag(self,tag):
+        if tag=="a" and self.href is not None:
+            self.links.append((self.href,clean(" ".join(self.anchor))))
+            self.href=None; self.anchor=[]
+
+def gpu_detect(text):
+    u=(text or "").upper().replace("GEFORCE ","")
+    for model,vram,tier in GPU_PATTERNS:
+        if model in u:
+            if model=="RTX 5060 TI":
+                m=re.search(r"RTX\s*5060\s*TI\D{0,10}(8|16)\s*GB",u); vram=int(m.group(1)) if m else None
+            if model=="RX 9060 XT":
+                m=re.search(r"RX\s*9060\s*XT\D{0,10}(8|16)\s*GB",u); vram=int(m.group(1)) if m else None
+            return model,vram,tier
+    return None,None,None
+
+def euro(s):
+    if not s: return None
+    s=str(s).replace("€","").replace("\xa0","").replace(" ","")
     if not re.fullmatch(r"[0-9][0-9.,]*",s): return None
     if "," in s and "." in s:
-        s = s.replace(".","").replace(",",".") if s.rfind(",")>s.rfind(".") else s.replace(",","")
+        s=s.replace(".","").replace(",",".") if s.rfind(",")>s.rfind(".") else s.replace(",","")
     elif "," in s:
         p=s.split(","); s=("".join(p[:-1])+"."+p[-1]) if len(p[-1]) in (1,2) else "".join(p)
     elif "." in s and len(s.split(".")[-1])==3: s=s.replace(".","")
@@ -59,177 +81,140 @@ def price_num(v):
         n=float(s); return round(n,2) if 100 <= n <= 20000 else None
     except: return None
 
-def host_ok(url):
-    h=(urllib.parse.urlparse(url).hostname or "").lower()
-    return any(h==x or h.endswith("."+x) for x in HOSTS)
-
-def get(url, timeout=18):
-    req=urllib.request.Request(url,headers={"User-Agent":UA,"Accept-Language":"pt-PT,pt;q=0.9,en;q=0.7"})
-    with urllib.request.urlopen(req,timeout=timeout) as r:
-        return r.geturl(),r.read(4_000_000).decode(r.headers.get_content_charset() or "utf-8","replace")
-
-class Links(HTMLParser):
-    def __init__(self):
-        super().__init__(); self.items=[]; self.href=None; self.buf=[]
-    def handle_starttag(self,tag,attrs):
-        if tag=="a":
-            self.href=dict(attrs).get("href"); self.buf=[]
-    def handle_data(self,data):
-        if self.href is not None: self.buf.append(data)
-    def handle_endtag(self,tag):
-        if tag=="a" and self.href is not None:
-            self.items.append((self.href,clean(" ".join(self.buf))))
-            self.href=None; self.buf=[]
-
-def discover_category(url):
-    found=[]
+def discover_compensa():
+    found={}
     try:
-        final,page=get(url)
-        parser=Links(); parser.feed(page)
-        base=urllib.parse.urlparse(final)
-        for href,title in parser.items:
-            if not href or not title: continue
+        final,page=fetch(COMPENSA_CATEGORY)
+        p=PageParser(); p.feed(page)
+        for href,title in p.links:
             full=urllib.parse.urljoin(final,href)
-            path=urllib.parse.urlparse(full).path.lower()
-            if host_ok(full) and full.rstrip("/")!=final.rstrip("/") and len(title)>12:
-                if any(w in (title+" "+path).lower() for w in ("computador","desktop","gaming","pc-gaming","pc gaming")):
-                    if not any(x in path for x in ("/categoria/","/category/","/computadores-desktop/computadores-pcdiga-gaming")):
-                        found.append((full,title,"categoria"))
+            if "/p/" in urllib.parse.urlparse(full).path and title:
+                model,_,_=gpu_detect(title)
+                if model: found[full.split("?")[0]]=(full,title,"compensa")
+        print("Compensa: ligações de produto gaming encontradas:",len(found))
     except Exception as e:
-        print("Categoria falhou:",url,str(e)[:120])
+        print("Compensa categoria falhou:",str(e)[:180])
     return found
 
-def discover_bing(query):
-    found=[]
-    u="https://www.bing.com/search?"+urllib.parse.urlencode({"q":query,"format":"rss","count":"30","setlang":"pt-PT"})
-    req=urllib.request.Request(u,headers={"User-Agent":UA,"Accept":"application/rss+xml,application/xml"})
-    try:
-        with urllib.request.urlopen(req,timeout=20) as r: root=ET.fromstring(r.read())
-        for item in root.findall(".//item"):
-            link=item.findtext("link","")
-            title=clean(item.findtext("title",""))
-            desc=clean(item.findtext("description",""))
-            # Bing RSS may return a redirect URL; retain only links already on an allowed retailer domain.
-            if host_ok(link): found.append((link,title+" "+desc,"bing"))
-    except Exception as e: print("Pesquisa falhou:",str(e)[:120])
+def discover_bing():
+    found={}
+    for q in SEARCH_QUERIES:
+        url="https://www.bing.com/search?"+urllib.parse.urlencode({"q":q,"format":"rss","count":"30","setlang":"pt-PT"})
+        try:
+            req=urllib.request.Request(url,headers={"User-Agent":UA})
+            with urllib.request.urlopen(req,timeout=18) as r: root=ET.fromstring(r.read())
+            for item in root.findall(".//item"):
+                link=item.findtext("link",""); title=clean(item.findtext("title",""))
+                if "compensa.com.pt/p/" in link or any(d in link for d in ("pcdiga.com","pccomponentes.pt","globaldata.pt")):
+                    if gpu_detect(title)[0]: found[link.split("?")[0]]=(link,title,"bing")
+        except Exception as e: print("Bing falhou:",str(e)[:100])
+        time.sleep(0.35)
     return found
 
-def walk(x):
-    if isinstance(x,dict):
-        yield x
-        for v in x.values(): yield from walk(v)
-    elif isinstance(x,list):
-        for v in x: yield from walk(v)
-
-def product_info(page):
-    name=None; price=None; stock=None; seller=None
-    for raw in re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script\s*>',page,re.I|re.S):
-        try: obj=json.loads(html.unescape(raw.strip()))
-        except: continue
-        for n in walk(obj):
-            typ=n.get("@type",[]); typ=typ if isinstance(typ,list) else [typ]
-            if not any(str(t).lower()=="product" for t in typ): continue
-            name=name or n.get("name")
-            offers=n.get("offers",[]); offers=offers if isinstance(offers,list) else [offers]
-            for o in offers:
-                if not isinstance(o,dict): continue
-                cur=str(o.get("priceCurrency") or "").upper()
-                p=o.get("price") or o.get("lowPrice")
-                if p is not None and cur=="EUR": price=price_num(p) or price
-                av=str(o.get("availability") or "").lower()
-                if "instock" in av or "limitedavailability" in av: stock=True
-                elif "outofstock" in av or "soldout" in av: stock=False
-                if isinstance(o.get("seller"),dict): seller=seller or o["seller"].get("name")
-    # OpenGraph / product metadata, with currency required.
-    metas={}
-    for tag in re.findall(r"<meta\b[^>]*>",page,re.I):
-        prop=re.search(r'(?:property|name)=["\']([^"\']+)',tag,re.I)
-        cont=re.search(r'content=["\']([^"\']+)',tag,re.I)
-        if prop and cont: metas[prop.group(1).lower()]=html.unescape(cont.group(1))
-    currency=(metas.get("product:price:currency") or metas.get("og:price:currency") or "").upper()
-    raw=metas.get("product:price:amount") or metas.get("og:price:amount")
-    if price is None and raw and currency=="EUR": price=price_num(raw)
-    if name is None: name=metas.get("og:title")
-    # Last fallback: explicit EUR amount near product-price labels, not arbitrary numbers.
+def parse_product(url,title,source):
+    final,page=fetch(url)
+    p=PageParser(); p.feed(page)
+    txt=clean(" ".join(p.text))
+    alltext=(title+" "+txt)
+    gpu,vram,tier=gpu_detect(alltext)
+    if not gpu: return None
+    # Keep only tower/desktop PCs, not laptops, all-in-ones or graphics cards.
+    tower=bool(re.search(r"\b(Torre|Tower|Desktop|Computador de secret[aá]ria)\b",alltext,re.I))
+    if not tower: return None
+    # Compensa product pages explicitly label the best total price including shipping.
+    price=None
+    m=re.search(r"(?:Melhor preço total, com portes|desde)\s*([0-9][0-9.]*,[0-9]{2})\s*€",txt,re.I)
+    if m: price=euro(m.group(1))
     if price is None:
-        candidates=re.findall(r'(?:Preço|Price|Agora|Por apenas|\u20ac)\s*[:：]?\s*(?:€\s*)?([0-9][0-9.,]{2,})\s*€?',clean(page)[:500000],re.I)
-        for c in candidates:
-            p=price_num(c)
-            if p is not None: price=p; break
-    return clean(str(name)) if name else None,price,stock,clean(str(seller)) if seller else None
-
-def detect_gpu(text):
-    u=(text or "").upper().replace("GEFORCE ","")
-    for model,vram,tier in GPU_PATTERNS:
-        if model in u:
-            if model=="RTX 5060 TI":
-                m=re.search(r"RTX\s*5060\s*TI\D{0,8}(8|16)\s*GB",u); vram=int(m.group(1)) if m else None
-            if model=="RX 9060 XT":
-                m=re.search(r"RX\s*9060\s*XT\D{0,8}(8|16)\s*GB",u); vram=int(m.group(1)) if m else None
-            return model,vram,tier
-    return None,None,None
-
-def validate(candidate):
-    url,title,source=candidate
-    try:
-        final,page=get(url)
-        if not host_ok(final): return None
-        name,price,stock,seller=product_info(page)
-        page_text=clean(page[:900000])
-        full_title=name or title
-        gpu,vram,tier=detect_gpu(full_title+" "+title+" "+page_text)
-        # Reject components and non-desktop systems; require explicit desktop PC evidence.
-        pc_signal=bool(re.search(r"\b(pc gaming|computador gaming|computador desktop|desktop gaming|torre gaming|computador\s+desktop)\b",full_title+" "+title+" "+page_text,re.I))
-        if not pc_signal or not gpu: return None
-        return {
-            "classificacao":("preco_e_stock_confirmados" if price and stock is True and price<=MAX_PRICE else
-                             "acima_do_orcamento" if price and price>MAX_PRICE else
-                             "preco_confirmado_stock_por_verificar" if price else "produto_sem_preco_confirmado"),
-            "titulo":full_title,"resumo":clean(title)[:700],"url_origem":final,"url_produto_direto":final,
-            "dominio_origem":urllib.parse.urlparse(final).hostname or "",
-            "preco_mencionado_eur":price,"preco_confirmado":price is not None,
-            "moeda_preco":"EUR" if price is not None else None,
-            "fonte_preco":"pagina do produto (dados estruturados/metadados)" if price is not None else None,
-            "stock_confirmado":stock is not None,"em_stock":stock,
-            "vendedor":seller,"vendedor_confirmado":bool(seller),
-            "gpu":gpu,"vram_gb":vram,"nivel_4k_orientativo":tier,
-            "idade_dias":0,"fonte_descoberta":source,
-            "validacao_pendente":[x for x,b in (("preco atual",price is not None),("stock",stock is not None),("vendedor",bool(seller))) if not b]+["portes e historico de preco nao verificados"]
-        }
-    except Exception as e:
-        print("Produto inacessivel:",url,str(e)[:100]); return None
+        m=re.search(r"([0-9][0-9.]*,[0-9]{2})\s*€\s*(?:com portes|na\s+[A-Z])",txt,re.I)
+        if m: price=euro(m.group(1))
+    # Vendor links are taken from the comparator's own offer rows.
+    stores=[]
+    for href,label in p.links:
+        label=clean(label)
+        if not label: continue
+        if re.search(r"(PCDiga|Worten|Globaldata|Chip7|Chiptec|Tek4life|Novo Atalho|FNAC|Amazon|PcComponentes)",label,re.I):
+            direct=urllib.parse.urljoin(final,href)
+            if direct.startswith("http") and direct not in [x["url"] for x in stores]:
+                stores.append({"loja":label[:80],"url":direct})
+    # Best store and stock status.
+    seller=None
+    m=re.search(r"\bna\s+([A-ZÁÉÍÓÚ][A-Za-zÁÉÍÓÚáéíóú0-9 ._-]{1,35})\s*[·|]",txt)
+    if m: seller=m.group(1).strip()
+    stock=True if re.search(r"\bEm stock\b",txt,re.I) else (False if re.search(r"\bEsgotado\b|\bSem stock\b",txt,re.I) else None)
+    # Price history shown by Compensa, if present.
+    avg=minimum=None
+    m=re.search(r"Média 90 dias\s*([0-9][0-9.]*,[0-9]{2})\s*€?",txt,re.I)
+    if m: avg=euro(m.group(1))
+    m=re.search(r"Mínimo\s+\d+\s+dias\s*([0-9][0-9.]*,[0-9]{2})\s*€?",txt,re.I)
+    if m: minimum=euro(m.group(1))
+    name=None
+    for tag in re.findall(r"<title[^>]*>(.*?)</title>",page,re.I|re.S):
+        name=clean(tag); break
+    if not name: name=title
+    if price is not None and price<=MAX_PRICE and stock is True:
+        classification="preco_e_stock_confirmados"
+    elif price is not None and price>MAX_PRICE:
+        classification="acima_do_orcamento"
+    elif price is not None:
+        classification="preco_confirmado_stock_por_verificar"
+    else:
+        classification="produto_sem_preco_confirmado"
+    direct=stores[0]["url"] if stores else final
+    pending=[]
+    if price is None: pending.append("preço total atual")
+    if stock is None: pending.append("stock")
+    if not stores: pending.append("ligação direta da loja")
+    pending.append("confirmar configuração e portes no checkout da loja")
+    return {
+        "classificacao":classification,
+        "titulo":name[:240],"resumo":title[:700],
+        "url_origem":final,"url_produto_direto":direct,"url_comparador":final,
+        "dominio_origem":"compensa.com.pt" if "compensa.com.pt" in final else urllib.parse.urlparse(final).hostname,
+        "preco_mencionado_eur":price,"preco_confirmado":price is not None,
+        "preco_com_portes_eur":price,"moeda_preco":"EUR" if price is not None else None,
+        "fonte_preco":"Compensa - preço total apresentado com portes" if price is not None else None,
+        "stock_confirmado":stock is not None,"em_stock":stock,
+        "vendedor":seller,"vendedor_confirmado":bool(seller),
+        "ofertas_lojas":stores,"gpu":gpu,"vram_gb":vram,"nivel_4k_orientativo":tier,
+        "media_90_dias_eur":avg,"minimo_historico_disponivel_eur":minimum,
+        "idade_dias":0,"fonte_descoberta":source,
+        "validacao_pendente":pending
+    }
 
 def main():
-    discovered={}
-    for url in CATEGORY_URLS:
-        for u,t,s in discover_category(url): discovered[u.split("?")[0]]=(u,t,s)
-        time.sleep(0.5)
-    for q in QUERIES:
-        for u,t,s in discover_bing(q):
-            discovered[u.split("?")[0]]=(u,t,s)
-        time.sleep(0.4)
-    print("Candidatos descobertos:",len(discovered))
-    results=[]
-    for c in list(discovered.values())[:MAX_PAGES]:
-        r=validate(c)
-        if r: results.append(r)
-        time.sleep(0.4)
-    results.sort(key=lambda x:(x.get("classificacao")=="preco_e_stock_confirmados",
-        x.get("preco_confirmado",False) and x.get("preco_mencionado_eur",999999)<=MAX_PRICE,
+    candidates=discover_compensa()
+    secondary=discover_bing()
+    for k,v in secondary.items(): candidates.setdefault(k,v)
+    print("Total de candidatos:",len(candidates))
+    results=[]; errors=0
+    for url,(u,title,source) in list(candidates.items())[:MAX_PRODUCTS]:
+        try:
+            item=parse_product(u,title,source)
+            if item: results.append(item)
+        except Exception as e:
+            errors+=1; print("Falha ao validar",u,str(e)[:140])
+        time.sleep(0.25)
+    results.sort(key=lambda x:(
+        x["classificacao"]=="preco_e_stock_confirmados",
+        x.get("preco_com_portes_eur") is not None and x["preco_com_portes_eur"]<=MAX_PRICE,
         x.get("nivel_4k_orientativo",0)),reverse=True)
     counts={}
     for r in results: counts[r["classificacao"]]=counts.get(r["classificacao"],0)+1
     now=datetime.now(timezone.utc)
-    out={"versao":VERSION,"atualizado_em_utc":now.isoformat(),
-         "fonte":"Categorias publicas PCDIGA + Bing RSS secundario + validacao da pagina do produto",
-         "idade_maxima_dias":21,"orcamento_maximo_eur":MAX_PRICE,
-         "consultas_planeadas":len(QUERIES),"consultas_concluidas":len(QUERIES),
-         "paginas_produto_encontradas":len(discovered),"paginas_loja_analisadas":len(results),
-         "total_pistas":len(results),"contagem_por_classificacao":counts,
-         "nota":"Preço apenas confirmado quando lido na pagina do produto. Sem historico de preco; verificar portes, vendedor e adequacao a 4K.",
-         "erros":[],"ofertas":results}
+    out={
+        "versao":VERSION,"atualizado_em_utc":now.isoformat(),
+        "fonte":"Compensa (preço total/portes/stock/histórico) + Bing RSS secundário",
+        "idade_maxima_dias":21,"orcamento_maximo_eur":MAX_PRICE,
+        "consultas_planeadas":len(SEARCH_QUERIES),"consultas_concluidas":len(SEARCH_QUERIES),
+        "paginas_produto_encontradas":len(candidates),"paginas_loja_analisadas":len(results),
+        "total_pistas":len(results),"contagem_por_classificacao":counts,
+        "erros":errors,
+        "nota":"Compensa agrega preços e portes de lojas portuguesas. A ligação do comparador e a ligação direta da loja são separadas. Confirmar sempre preço/stock no checkout; não há garantia de histórico para todos os produtos.",
+        "ofertas":results
+    }
     OUTPUT.parent.mkdir(parents=True,exist_ok=True)
     OUTPUT.write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding="utf-8")
-    print("PromoPC",VERSION,"produtos validados:",len(results),"classificacoes:",counts)
+    print("PromoPC",VERSION,"produtos:",len(results),"classificações:",counts,"erros:",errors)
 
 if __name__=="__main__": main()
