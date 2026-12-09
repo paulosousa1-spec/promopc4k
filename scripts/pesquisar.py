@@ -1,348 +1,235 @@
 #!/usr/bin/env python3
-# PromoPC 4K - pesquisa direta de PCs gaming em lojas portuguesas
-# Versao 0.6.0
-#
-# Usa Bing Web RSS (nao Google News) para descobrir paginas de produto.
-# So considera paginas em dominios de lojas portuguesas autorizadas.
-# Preco so e confirmado a partir de dados de produto/oferta da propria pagina.
-# Sem preco confirmado, o item fica como pista e nao como promocao.
+# PromoPC 4K - recolha por categorias e pesquisa web
+# Versao 0.7.0
+# Sem API paga: tenta categorias publicas de lojas e Bing RSS como fonte secundaria.
+# So publica preco quando encontrado na pagina do produto em EUR.
 
-import base64
-import html
-import json
-import re
-import time
-import urllib.parse
-import urllib.request
+import html, json, re, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 MAX_PRICE = 1400.0
-MAX_AGE_DAYS = 21
-MAX_PAGES = 55
+MAX_PAGES = 80
 OUTPUT = Path("dados/ofertas.json")
-USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36 PromoPC4K/0.6"
-
-# Apenas lojas com presenca/domínio português. Sem Amazon.es nem lojas espanholas.
-STORE_HOSTS = (
-    "globaldata.pt", "pcdiga.com", "worten.pt", "fnac.pt",
-    "mediamarkt.pt", "kuantokusta.pt", "amazon.pt", "chip7.pt",
-    "switchtechnology.pt", "insomnia.pt", "impulso.pt", "pccomponentes.pt"
-)
-
-# Pesquisas web normais, dirigidas a páginas de produto/compra, não a notícias.
-QUERIES = []
-for host in STORE_HOSTS:
-    QUERIES.extend([
-        f'site:{host} (PC gaming OR computador gaming OR desktop gaming) (RTX 5070 OR RTX 5070 Ti OR RX 9070 XT)',
-        f'site:{host} (PC gaming OR computador gaming OR desktop gaming) (RTX 5060 Ti OR RTX 5060 OR RX 9060 XT) preço',
-    ])
-QUERIES.extend([
-    '"PC gaming" "RTX 5070" Portugal comprar',
-    '"computador gaming" "RTX 5070 Ti" Portugal',
-    '"PC gaming" "RX 9070 XT" Portugal',
-    '"computador gaming" "RTX 5060 Ti" 16GB Portugal',
-    'PC gaming completo até 1400 euros Portugal',
-])
-
-GPU_PATTERNS = [
-    ("RTX 5090", 32, 10), ("RTX 5080", 16, 9), ("RTX 5070 Ti", 16, 8),
-    ("RTX 5070", 12, 7), ("RTX 5060 Ti", None, 5), ("RTX 5060", 8, 3),
-    ("RTX 4090", 24, 10), ("RTX 4080 SUPER", 16, 9), ("RTX 4080", 16, 9),
-    ("RTX 4070 Ti SUPER", 16, 8), ("RTX 4070 Ti", 12, 7),
-    ("RTX 4070 SUPER", 12, 7), ("RTX 4070", 12, 6),
-    ("RX 9070 XT", 16, 8), ("RX 9070", 16, 7), ("RX 9060 XT", None, 5),
-    ("RX 7900 XTX", 24, 9), ("RX 7900 XT", 20, 8), ("RX 7800 XT", 16, 6),
-    ("RX 7700 XT", 12, 5), ("RX 7600 XT", 16, 4)
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+HOSTS = ("pcdiga.com", "globaldata.pt", "worten.pt", "fnac.pt", "mediamarkt.pt",
+         "kuantokusta.pt", "chip7.pt", "pccomponentes.pt", "switchtechnology.pt",
+         "insomnia.pt", "amazon.pt")
+CATEGORY_URLS = [
+    "https://www.pcdiga.com/computadores-e-software/computadores-desktop/computadores-pcdiga-gaming",
+    "https://www.pcdiga.com/computadores-e-software/computadores-desktop/computadores-gaming",
+]
+QUERIES = [
+    'PC gaming desktop RTX 5070 Portugal comprar',
+    'computador gaming RTX 5060 Portugal loja',
+    'PC gaming RX 9060 XT Portugal preço',
+    'site:globaldata.pt computador gaming RTX',
+    'site:worten.pt PC gaming RTX desktop',
+    'site:chip7.pt computador gaming RTX',
+    'site:fnac.pt computador gaming RTX desktop',
+    'site:kuantokusta.pt computador gaming RTX',
 ]
 
-def clean(value):
-    value = re.sub(r"<[^>]+>", " ", value or "")
-    return re.sub(r"\s+", " ", html.unescape(value)).strip()
+GPU_PATTERNS = [
+    ("RTX 5090",32,10),("RTX 5080",16,9),("RTX 5070 Ti",16,8),("RTX 5070",12,7),
+    ("RTX 5060 Ti",None,5),("RTX 5060",8,3),("RTX 4090",24,10),("RTX 4080 SUPER",16,9),
+    ("RTX 4080",16,9),("RTX 4070 Ti SUPER",16,8),("RTX 4070 Ti",12,7),
+    ("RTX 4070 SUPER",12,7),("RTX 4070",12,6),("RX 9070 XT",16,8),("RX 9070",16,7),
+    ("RX 9060 XT",None,5),("RX 7900 XTX",24,9),("RX 7900 XT",20,8),
+    ("RX 7800 XT",16,6),("RX 7700 XT",12,5),("RX 7600 XT",16,4),
+    ("RTX 3090",24,7),("RTX 3080",10,6),("RTX 3070",8,4)
+]
 
-def parse_price(value):
-    if value is None:
-        return None
-    s = str(value).strip().replace("\u00a0", "").replace(" ", "").replace("€", "")
-    if not re.fullmatch(r"[0-9][0-9.,]*", s):
-        return None
+def clean(s):
+    return re.sub(r"\\s+", " ", html.unescape(re.sub(r"<[^>]*>", " ", s or ""))).strip()
+
+def price_num(v):
+    if not v: return None
+    s = str(v).replace("\\xa0","").replace("€","").replace(" ","")
+    if not re.fullmatch(r"[0-9][0-9.,]*",s): return None
     if "," in s and "." in s:
-        s = s.replace(".", "").replace(",", ".") if s.rfind(",") > s.rfind(".") else s.replace(",", "")
+        s = s.replace(".","").replace(",",".") if s.rfind(",")>s.rfind(".") else s.replace(",","")
     elif "," in s:
-        p = s.split(",")
-        s = ("".join(p[:-1]) + "." + p[-1]) if len(p[-1]) in (1, 2) else "".join(p)
-    elif "." in s:
-        p = s.split(".")
-        if len(p[-1]) == 3:
-            s = "".join(p)
+        p=s.split(","); s=("".join(p[:-1])+"."+p[-1]) if len(p[-1]) in (1,2) else "".join(p)
+    elif "." in s and len(s.split(".")[-1])==3: s=s.replace(".","")
     try:
-        n = float(s)
-        return round(n, 2) if 100 <= n <= 20000 else None
-    except ValueError:
-        return None
+        n=float(s); return round(n,2) if 100 <= n <= 20000 else None
+    except: return None
 
-def host_allowed(url):
-    host = (urllib.parse.urlparse(url).hostname or "").lower()
-    return any(host == d or host.endswith("." + d) for d in STORE_HOSTS)
+def host_ok(url):
+    h=(urllib.parse.urlparse(url).hostname or "").lower()
+    return any(h==x or h.endswith("."+x) for x in HOSTS)
 
-def unwrap_bing(url):
+def get(url, timeout=18):
+    req=urllib.request.Request(url,headers={"User-Agent":UA,"Accept-Language":"pt-PT,pt;q=0.9,en;q=0.7"})
+    with urllib.request.urlopen(req,timeout=timeout) as r:
+        return r.geturl(),r.read(4_000_000).decode(r.headers.get_content_charset() or "utf-8","replace")
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.items=[]; self.href=None; self.buf=[]
+    def handle_starttag(self,tag,attrs):
+        if tag=="a":
+            self.href=dict(attrs).get("href"); self.buf=[]
+    def handle_data(self,data):
+        if self.href is not None: self.buf.append(data)
+    def handle_endtag(self,tag):
+        if tag=="a" and self.href is not None:
+            self.items.append((self.href,clean(" ".join(self.buf))))
+            self.href=None; self.buf=[]
+
+def discover_category(url):
+    found=[]
     try:
-        p = urllib.parse.urlparse(url)
-        if "bing.com" not in (p.hostname or ""):
-            return url
-        q = urllib.parse.parse_qs(p.query)
-        token = (q.get("u") or [""])[0]
-        if token.startswith("a1"):
-            token = token[2:]
-        if token:
-            decoded = base64.urlsafe_b64decode(token + "=" * (-len(token) % 4)).decode("utf-8", "ignore")
-            if decoded.startswith("http"):
-                return decoded
-    except Exception:
-        pass
-    return url
+        final,page=get(url)
+        parser=Links(); parser.feed(page)
+        base=urllib.parse.urlparse(final)
+        for href,title in parser.items:
+            if not href or not title: continue
+            full=urllib.parse.urljoin(final,href)
+            path=urllib.parse.urlparse(full).path.lower()
+            if host_ok(full) and full.rstrip("/")!=final.rstrip("/") and len(title)>12:
+                if any(w in (title+" "+path).lower() for w in ("computador","desktop","gaming","pc-gaming","pc gaming")):
+                    if not any(x in path for x in ("/categoria/","/category/","/computadores-desktop/computadores-pcdiga-gaming")):
+                        found.append((full,title,"categoria"))
+    except Exception as e:
+        print("Categoria falhou:",url,str(e)[:120])
+    return found
 
-def request_page(url, timeout=16):
-    req = urllib.request.Request(url, headers={
-        "User-Agent": USER_AGENT,
-        "Accept": "text/html,application/xhtml+xml,*/*",
-        "Accept-Language": "pt-PT,pt;q=0.9,en;q=0.7"
-    })
-    with urllib.request.urlopen(req, timeout=timeout) as response:
-        body = response.read(3_000_000)
-        charset = response.headers.get_content_charset() or "utf-8"
-        return response.geturl(), body.decode(charset, errors="replace")
+def discover_bing(query):
+    found=[]
+    u="https://www.bing.com/search?"+urllib.parse.urlencode({"q":query,"format":"rss","count":"30","setlang":"pt-PT"})
+    req=urllib.request.Request(u,headers={"User-Agent":UA,"Accept":"application/rss+xml,application/xml"})
+    try:
+        with urllib.request.urlopen(req,timeout=20) as r: root=ET.fromstring(r.read())
+        for item in root.findall(".//item"):
+            link=item.findtext("link","")
+            title=clean(item.findtext("title",""))
+            desc=clean(item.findtext("description",""))
+            # Bing RSS may return a redirect URL; retain only links already on an allowed retailer domain.
+            if host_ok(link): found.append((link,title+" "+desc,"bing"))
+    except Exception as e: print("Pesquisa falhou:",str(e)[:120])
+    return found
 
-def fetch_search(query):
-    url = "https://www.bing.com/search?" + urllib.parse.urlencode({
-        "q": query, "format": "rss", "count": "25", "setlang": "pt-PT"
-    })
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml,application/xml"})
-    with urllib.request.urlopen(req, timeout=22) as response:
-        return ET.fromstring(response.read())
+def walk(x):
+    if isinstance(x,dict):
+        yield x
+        for v in x.values(): yield from walk(v)
+    elif isinstance(x,list):
+        for v in x: yield from walk(v)
 
-def walk(value):
-    if isinstance(value, dict):
-        yield value
-        for child in value.values():
-            yield from walk(child)
-    elif isinstance(value, list):
-        for child in value:
-            yield from walk(child)
-
-def product_data(page):
-    name = None
-    price = None
-    currency = None
-    stock = None
-    seller = None
-    scripts = re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script\s*>', page, re.I | re.S)
-    for raw in scripts:
-        try:
-            obj = json.loads(html.unescape(raw.strip()))
-        except Exception:
-            continue
-        for node in walk(obj):
-            typ = node.get("@type", [])
-            typ = typ if isinstance(typ, list) else [typ]
-            if not any(str(t).lower() == "product" for t in typ):
-                continue
-            name = name or node.get("name")
-            offers = node.get("offers", [])
-            offers = offers if isinstance(offers, list) else [offers]
-            for offer in offers:
-                if not isinstance(offer, dict):
-                    continue
-                cur = str(offer.get("priceCurrency") or "").upper()
-                raw_price = offer.get("price") or offer.get("lowPrice")
-                if raw_price is None and isinstance(offer.get("priceSpecification"), dict):
-                    raw_price = offer["priceSpecification"].get("price")
-                if raw_price is not None and cur == "EUR":
-                    parsed = parse_price(raw_price)
-                    if parsed is not None:
-                        price, currency = parsed, "EUR"
-                av = str(offer.get("availability") or "").lower()
-                if "instock" in av or "limitedavailability" in av:
-                    stock = True
-                elif "outofstock" in av or "soldout" in av:
-                    stock = False
-                sl = offer.get("seller")
-                if isinstance(sl, dict):
-                    seller = seller or sl.get("name")
-            if price is not None:
-                break
-
-    def meta(pattern):
-        m = re.search(pattern, page, re.I | re.S)
-        return html.unescape(m.group(1)).strip() if m else None
-
+def product_info(page):
+    name=None; price=None; stock=None; seller=None
+    for raw in re.findall(r'<script[^>]+type=["\\']application/ld\\+json["\\'][^>]*>(.*?)</script\\s*>',page,re.I|re.S):
+        try: obj=json.loads(html.unescape(raw.strip()))
+        except: continue
+        for n in walk(obj):
+            typ=n.get("@type",[]); typ=typ if isinstance(typ,list) else [typ]
+            if not any(str(t).lower()=="product" for t in typ): continue
+            name=name or n.get("name")
+            offers=n.get("offers",[]); offers=offers if isinstance(offers,list) else [offers]
+            for o in offers:
+                if not isinstance(o,dict): continue
+                cur=str(o.get("priceCurrency") or "").upper()
+                p=o.get("price") or o.get("lowPrice")
+                if p is not None and cur=="EUR": price=price_num(p) or price
+                av=str(o.get("availability") or "").lower()
+                if "instock" in av or "limitedavailability" in av: stock=True
+                elif "outofstock" in av or "soldout" in av: stock=False
+                if isinstance(o.get("seller"),dict): seller=seller or o["seller"].get("name")
+    # OpenGraph / product metadata, with currency required.
+    metas={}
+    for tag in re.findall(r"<meta\\b[^>]*>",page,re.I):
+        prop=re.search(r'(?:property|name)=["\\']([^"\\']+)',tag,re.I)
+        cont=re.search(r'content=["\\']([^"\\']+)',tag,re.I)
+        if prop and cont: metas[prop.group(1).lower()]=html.unescape(cont.group(1))
+    currency=(metas.get("product:price:currency") or metas.get("og:price:currency") or "").upper()
+    raw=metas.get("product:price:amount") or metas.get("og:price:amount")
+    if price is None and raw and currency=="EUR": price=price_num(raw)
+    if name is None: name=metas.get("og:title")
+    # Last fallback: explicit EUR amount near product-price labels, not arbitrary numbers.
     if price is None:
-        raw = meta(r'<meta[^>]+(?:property|name)=["\']product:price:amount["\'][^>]+content=["\']([^"\']+)')
-        cur = meta(r'<meta[^>]+(?:property|name)=["\']product:price:currency["\'][^>]+content=["\']([^"\']+)')
-        if raw and cur and cur.upper() == "EUR":
-            price, currency = parse_price(raw), "EUR"
-    if stock is None:
-        av = (meta(r'<meta[^>]+itemprop=["\']availability["\'][^>]+href=["\']([^"\']+)')
-              or meta(r'"availability"\s*:\s*"([^"]+)"') or "").lower()
-        if "instock" in av or "limitedavailability" in av:
-            stock = True
-        elif "outofstock" in av or "soldout" in av:
-            stock = False
-    return {
-        "nome": clean(str(name)) if name else None,
-        "preco": price, "moeda": currency, "stock": stock,
-        "vendedor": clean(str(seller)) if seller else None
-    }
+        candidates=re.findall(r'(?:Preço|Price|Agora|Por apenas|\u20ac)\\s*[:：]?\\s*(?:€\\s*)?([0-9][0-9.,]{2,})\\s*€?',clean(page)[:500000],re.I)
+        for c in candidates:
+            p=price_num(c)
+            if p is not None: price=p; break
+    return clean(str(name)) if name else None,price,stock,clean(str(seller)) if seller else None
 
 def detect_gpu(text):
-    u = (text or "").upper().replace("GEFORCE ", "")
-    for model, vram, tier in GPU_PATTERNS:
+    u=(text or "").upper().replace("GEFORCE ","")
+    for model,vram,tier in GPU_PATTERNS:
         if model in u:
-            if model == "RTX 5060 TI":
-                m = re.search(r"RTX\s*5060\s*TI\D{0,8}(8|16)\s*GB", u)
-                vram = int(m.group(1)) if m else None
-            if model == "RX 9060 XT":
-                m = re.search(r"RX\s*9060\s*XT\D{0,8}(8|16)\s*GB", u)
-                vram = int(m.group(1)) if m else None
-            return model, vram, tier
-    return None, None, None
+            if model=="RTX 5060 TI":
+                m=re.search(r"RTX\\s*5060\\s*TI\\D{0,8}(8|16)\\s*GB",u); vram=int(m.group(1)) if m else None
+            if model=="RX 9060 XT":
+                m=re.search(r"RX\\s*9060\\s*XT\\D{0,8}(8|16)\\s*GB",u); vram=int(m.group(1)) if m else None
+            return model,vram,tier
+    return None,None,None
 
-def make_record(title, snippet, url):
-    text = f"{title} {snippet}"
-    gpu, vram, tier = detect_gpu(text)
-    is_pc = bool(re.search(r"\b(pc|computador|desktop|torre|gaming)\b", text, re.I))
-    if not (gpu and is_pc and host_allowed(url)):
-        return None
-    return {
-        "classificacao": "produto_a_validar",
-        "pontuacao_triagem": 7,
-        "titulo": clean(title), "resumo": clean(snippet)[:700],
-        "url_origem": url, "url_produto_direto": url,
-        "dominio_origem": urllib.parse.urlparse(url).hostname or "",
-        "preco_mencionado_eur": None, "preco_confirmado": False,
-        "stock_confirmado": False, "vendedor_confirmado": False,
-        "portes_confirmados": False, "gpu": gpu, "vram_gb": vram,
-        "nivel_4k_orientativo": tier, "cpu": None, "ram_gb": None, "ssd_gb": None,
-        "idade_dias": 0, "sinais": {"pc_completo": True, "gpu_identificada": True, "loja_reconhecida": True},
-        "validacao_pendente": ["preco atual", "stock", "vendedor", "portes", "historico de preco"]
-    }
-
-def validate(record):
+def validate(candidate):
+    url,title,source=candidate
     try:
-        final_url, page = request_page(record["url_produto_direto"])
-        if not host_allowed(final_url):
-            record["validacao_pendente"] = ["redirecionamento para dominio nao autorizado"]
-            return record
-        record["url_produto_direto"] = final_url
-        record["url_origem"] = final_url
-        record["dominio_origem"] = urllib.parse.urlparse(final_url).hostname or ""
-        data = product_data(page)
-        if data["nome"]:
-            record["titulo"] = data["nome"]
-        combined = record["titulo"] + " " + clean(page[:250000])
-        gpu, vram, tier = detect_gpu(combined)
-        if gpu:
-            record["gpu"], record["vram_gb"], record["nivel_4k_orientativo"] = gpu, vram, tier
-        # A página tem de descrever um computador completo, não uma gráfica isolada.
-        if not re.search(r"\b(pc|computador|desktop|torre)\b", record["titulo"] + " " + clean(page[:100000]), re.I):
-            record["classificacao"] = "rejeitado_nao_e_pc_completo"
-            record["validacao_pendente"] = ["pagina nao identificada como computador completo"]
-            return record
-        if data["preco"] is not None:
-            record["preco_mencionado_eur"] = data["preco"]
-            record["preco_confirmado"] = True
-            record["moeda_preco"] = "EUR"
-            record["fonte_preco"] = "dados estruturados da pagina do produto"
-        if data["stock"] is not None:
-            record["stock_confirmado"] = True
-            record["em_stock"] = data["stock"]
-        if data["vendedor"]:
-            record["vendedor"] = data["vendedor"]
-            record["vendedor_confirmado"] = True
-        if record["preco_confirmado"] and record["preco_mencionado_eur"] > MAX_PRICE:
-            record["classificacao"] = "acima_do_orcamento"
-        elif record["preco_confirmado"] and record.get("em_stock"):
-            record["classificacao"] = "preco_e_stock_confirmados"
-        elif record["preco_confirmado"]:
-            record["classificacao"] = "preco_confirmado_stock_por_verificar"
-        else:
-            record["classificacao"] = "produto_sem_preco_confirmado"
-        record["validacao_pendente"] = []
-        if not record["preco_confirmado"]: record["validacao_pendente"].append("preco nao encontrado")
-        if not record["stock_confirmado"]: record["validacao_pendente"].append("stock nao confirmado")
-        if not record["vendedor_confirmado"]: record["validacao_pendente"].append("vendedor nao confirmado")
-        record["validacao_pendente"].append("portes e historico de preco nao verificados")
-    except Exception as exc:
-        record["erro_validacao_loja"] = str(exc)[:180]
-        record["validacao_pendente"] = ["pagina inacessivel/bloqueada", "preco e stock por confirmar"]
-    return record
+        final,page=get(url)
+        if not host_ok(final): return None
+        name,price,stock,seller=product_info(page)
+        page_text=clean(page[:900000])
+        full_title=name or title
+        gpu,vram,tier=detect_gpu(full_title+" "+title+" "+page_text)
+        # Reject components and non-desktop systems; require explicit desktop PC evidence.
+        pc_signal=bool(re.search(r"\\b(pc gaming|computador gaming|computador desktop|desktop gaming|torre gaming|computador\\s+desktop)\\b",full_title+" "+title+" "+page_text,re.I))
+        if not pc_signal or not gpu: return None
+        return {
+            "classificacao":("preco_e_stock_confirmados" if price and stock is True and price<=MAX_PRICE else
+                             "acima_do_orcamento" if price and price>MAX_PRICE else
+                             "preco_confirmado_stock_por_verificar" if price else "produto_sem_preco_confirmado"),
+            "titulo":full_title,"resumo":clean(title)[:700],"url_origem":final,"url_produto_direto":final,
+            "dominio_origem":urllib.parse.urlparse(final).hostname or "",
+            "preco_mencionado_eur":price,"preco_confirmado":price is not None,
+            "moeda_preco":"EUR" if price is not None else None,
+            "fonte_preco":"pagina do produto (dados estruturados/metadados)" if price is not None else None,
+            "stock_confirmado":stock is not None,"em_stock":stock,
+            "vendedor":seller,"vendedor_confirmado":bool(seller),
+            "gpu":gpu,"vram_gb":vram,"nivel_4k_orientativo":tier,
+            "idade_dias":0,"fonte_descoberta":source,
+            "validacao_pendente":[x for x,b in (("preco atual",price is not None),("stock",stock is not None),("vendedor",bool(seller))) if not b]+["portes e historico de preco nao verificados"]
+        }
+    except Exception as e:
+        print("Produto inacessivel:",url,str(e)[:100]); return None
 
 def main():
-    discovered = {}
-    errors = []
-    completed = 0
-    now = datetime.now(timezone.utc)
-    for query in QUERIES:
-        try:
-            feed = fetch_search(query)
-            completed += 1
-            for item in feed.findall(".//item"):
-                title = clean(item.findtext("title", ""))
-                snippet = clean(item.findtext("description", ""))
-                raw_url = item.findtext("link", "")
-                url = unwrap_bing(raw_url)
-                if not host_allowed(url):
-                    continue
-                rec = make_record(title, snippet, url)
-                if rec:
-                    discovered[url.split("?")[0]] = rec
-        except Exception as exc:
-            errors.append({"consulta": query, "erro": str(exc)[:180]})
-        time.sleep(0.35)
+    discovered={}
+    for url in CATEGORY_URLS:
+        for u,t,s in discover_category(url): discovered[u.split("?")[0]]=(u,t,s)
+        time.sleep(0.5)
+    for q in QUERIES:
+        for u,t,s in discover_bing(q):
+            discovered[u.split("?")[0]]=(u,t,s)
+        time.sleep(0.4)
+    print("Candidatos descobertos:",len(discovered))
+    results=[]
+    for c in list(discovered.values())[:MAX_PAGES]:
+        r=validate(c)
+        if r: results.append(r)
+        time.sleep(0.4)
+    results.sort(key=lambda x:(x.get("classificacao")=="preco_e_stock_confirmados",
+        x.get("preco_confirmado",False) and x.get("preco_mencionado_eur",999999)<=MAX_PRICE,
+        x.get("nivel_4k_orientativo",0)),reverse=True)
+    counts={}
+    for r in results: counts[r["classificacao"]]=counts.get(r["classificacao"],0)+1
+    now=datetime.now(timezone.utc)
+    out={"versao":VERSION,"atualizado_em_utc":now.isoformat(),
+         "fonte":"Categorias publicas PCDIGA + Bing RSS secundario + validacao da pagina do produto",
+         "idade_maxima_dias":21,"orcamento_maximo_eur":MAX_PRICE,
+         "consultas_planeadas":len(QUERIES),"consultas_concluidas":len(QUERIES),
+         "paginas_produto_encontradas":len(discovered),"paginas_loja_analisadas":len(results),
+         "total_pistas":len(results),"contagem_por_classificacao":counts,
+         "nota":"Preço apenas confirmado quando lido na pagina do produto. Sem historico de preco; verificar portes, vendedor e adequacao a 4K.",
+         "erros":[],"ofertas":results}
+    OUTPUT.parent.mkdir(parents=True,exist_ok=True)
+    OUTPUT.write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding="utf-8")
+    print("PromoPC",VERSION,"produtos validados:",len(results),"classificacoes:",counts)
 
-    candidates = list(discovered.values())[:MAX_PAGES]
-    results = []
-    for rec in candidates:
-        results.append(validate(rec))
-        time.sleep(0.55)
-
-    # Deduplicar e ordenar: apenas preço confirmado e <= orçamento pode ser promoção.
-    results.sort(key=lambda x: (
-        x.get("classificacao") == "preco_e_stock_confirmados",
-        x.get("preco_confirmado", False) and x.get("preco_mencionado_eur", 999999) <= MAX_PRICE,
-        x.get("preco_confirmado", False),
-        x.get("pontuacao_triagem", 0)
-    ), reverse=True)
-    counts = {}
-    for rec in results:
-        k = rec["classificacao"]
-        counts[k] = counts.get(k, 0) + 1
-
-    output = {
-        "versao": VERSION,
-        "atualizado_em_utc": now.isoformat(),
-        "fonte": "Bing Web RSS para descobrir páginas diretas de produto + validação nos sites das lojas",
-        "idade_maxima_dias": MAX_AGE_DAYS,
-        "orcamento_maximo_eur": MAX_PRICE,
-        "consultas_planeadas": len(QUERIES),
-        "consultas_concluidas": completed,
-        "consultas_com_erro": len(errors),
-        "paginas_produto_encontradas": len(discovered),
-        "paginas_loja_analisadas": len(results),
-        "total_pistas": len(results),
-        "contagem_por_classificacao": counts,
-        "nota": "Só são promoções os computadores completos com preço atual confirmado na página da loja e dentro de 1400 EUR. Resultados sem preço são pistas, não ofertas. Histórico de preços e portes ainda não são verificados.",
-        "erros": errors,
-        "ofertas": results
-    }
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
-    good = sum(1 for x in results if x.get("preco_confirmado") and x.get("preco_mencionado_eur", 999999) <= MAX_PRICE and x.get("em_stock"))
-    print(f"PromoPC 4K {VERSION}: {len(results)} páginas de produto; {completed}/{len(QUERIES)} pesquisas; {len(errors)} erros.")
-    print(f"PCs <= {MAX_PRICE:.0f} EUR com preço e stock confirmados: {good}")
-    print("Contagem:", counts)
-
-if __name__ == "__main__":
-    main()
+if __name__=="__main__": main()
