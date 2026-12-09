@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # PromoPC 4K - comparador portugues + validacao de computadores gaming
-# Versao 0.8.0
+# Versao 0.8.2
 # Fonte principal: Compensa (precos totais, lojas, portes e historico quando disponivel).
 # Fonte secundaria: Bing RSS. Nao publica produtos sem identificar uma GPU dedicada.
 import html, json, re, time, urllib.parse, urllib.request
@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "0.8.1"
+VERSION = "0.8.2"
 MAX_PRICE = 1400.0
 MAX_PRODUCTS = 100
 OUTPUT = Path("dados/ofertas.json")
@@ -151,7 +151,14 @@ def parse_product(url,title,source):
     seller=None
     m=re.search(r"\bna\s+([A-ZÁÉÍÓÚ][A-Za-zÁÉÍÓÚáéíóú0-9 ._-]{1,35})\s*[·|]",txt)
     if m: seller=m.group(1).strip()
+    if stores and stores[0]["loja"] == "Loja no Compensa":
+        stores[0]["loja"] = seller or "Loja indicada pelo comparador"
     stock=True if re.search(r"\bEm stock\b",txt,re.I) else (False if re.search(r"\bEsgotado\b|\bSem stock\b",txt,re.I) else None)
+    # O objetivo é 4K AAA: RTX 5060/5060 Ti e placas inferiores não entram na lista principal.
+    adequate_4k = bool(tier is not None and tier >= 6)
+    quality_4k = ("4K forte" if tier is not None and tier >= 8 else
+                  "4K com ajustes/upscaling" if adequate_4k else
+                  "Abaixo do objetivo 4K AAA")
     # Price history shown by Compensa, if present.
     avg=minimum=None
     m=re.search(r"Média 90 dias\s*([0-9][0-9.]*,[0-9]{2})\s*€?",txt,re.I)
@@ -199,9 +206,10 @@ def parse_product(url,title,source):
         "stock_confirmado":stock is not None,"em_stock":stock,
         "vendedor":seller,"vendedor_confirmado":bool(seller),
         "ofertas_lojas":stores,"gpu":gpu,"vram_gb":vram,"nivel_4k_orientativo":tier,
+        "adequado_4k":adequate_4k,"avaliacao_4k":quality_4k,
         "media_90_dias_eur":avg,"minimo_historico_disponivel_eur":minimum,
         "classificacao_preco":price_tag,
-        "alerta_recomendado":bool(price is not None and price<=MAX_PRICE and stock is True and price_tag in ("minimo_historico","bom_preco_compensa","possivel_bom_preco")),
+        "alerta_recomendado":bool(adequate_4k and price is not None and price<=MAX_PRICE and stock is True and price_tag in ("minimo_historico","bom_preco_compensa","possivel_bom_preco")),
         "idade_dias":0,"fonte_descoberta":source,
         "validacao_pendente":pending
     }
@@ -211,16 +219,20 @@ def main():
     secondary=discover_bing()
     for k,v in secondary.items(): candidates.setdefault(k,v)
     print("Total de candidatos:",len(candidates))
-    results=[]; errors=0
+    detected=[]; errors=0
     for url,(u,title,source) in list(candidates.items())[:MAX_PRODUCTS]:
         try:
             item=parse_product(u,title,source)
-            if item: results.append(item)
+            if item: detected.append(item)
         except Exception as e:
             errors+=1; print("Falha ao validar",u,str(e)[:140])
         time.sleep(0.25)
+    # A app recebe apenas torres com GPU minimamente adequada ao objetivo 4K.
+    # Os restantes modelos continuam contabilizados, mas não são apresentados como opções 4K.
+    results=[x for x in detected if x.get("adequado_4k")]
     results.sort(key=lambda x:(
         x["classificacao"]=="preco_e_stock_confirmados",
+        x.get("alerta_recomendado",False),
         x.get("preco_com_portes_eur") is not None and x["preco_com_portes_eur"]<=MAX_PRICE,
         x.get("nivel_4k_orientativo",0)),reverse=True)
     counts={}
@@ -231,10 +243,13 @@ def main():
         "fonte":"Compensa (preço total/portes/stock/histórico) + Bing RSS secundário",
         "idade_maxima_dias":21,"orcamento_maximo_eur":MAX_PRICE,
         "consultas_planeadas":len(SEARCH_QUERIES),"consultas_concluidas":len(SEARCH_QUERIES),
-        "paginas_produto_encontradas":len(candidates),"paginas_loja_analisadas":len(results),
+        "paginas_produto_encontradas":len(candidates),"paginas_loja_analisadas":len(detected),
+        "total_computadores_detetados":len(detected),
+        "excluidos_por_criterio_4k":len(detected)-len(results),
         "total_pistas":len(results),"contagem_por_classificacao":counts,
+        "criterio_4k":"A lista principal inclui apenas GPUs com nivel_4k_orientativo >= 6 (exclui RTX 5060/5060 Ti e inferiores).",
         "erros":errors,
-        "nota":"Compensa agrega preços e portes de lojas portuguesas. Preço habitual não é promoção; alerta_recomendado só fica ativo para preço historicamente baixo/bom preço. Confirmar sempre no checkout.",
+        "nota":"Compensa agrega preços e portes de lojas portuguesas. A lista principal exclui PCs que não cumprem o patamar mínimo definido para jogos AAA em 4K. Preço habitual não é promoção; alertas só para preço historicamente baixo/bom preço, com preço dentro do orçamento e stock indicado. Confirmar sempre no checkout da loja.",
         "ofertas":results
     }
     OUTPUT.parent.mkdir(parents=True,exist_ok=True)
