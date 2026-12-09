@@ -5,7 +5,7 @@ Monitor gratuito de computadores desktop para jogos AAA em 4K, com orçamento m�
 ## Fontes e validação
 
 - **Compensa** é a fonte principal para descobrir computadores, comparar lojas, consultar o preço total indicado com portes e ver histórico de preços.
-- **Bing RSS** é uma fonte secundária para descobrir páginas adicionais; uma pista de pesquisa nunca é tratada automaticamente como promoção.
+- **Bing RSS** é uma fonte secundária para descobrir páginas adicionais, com consultas específicas para PcComponentes, PCDIGA, Globaldata, Amazon.es, MediaMarkt Espanha, Worten, FNAC e Chip7; uma pista de pesquisa nunca é tratada automaticamente como promoção.
 - Para os computadores que cumprem o patamar 4K, o coletor segue até três ligações de loja e tenta confirmar na página do vendedor o modelo da GPU, o preço atual e o estado de stock.
 - O JSON distingue o preço indicado pelo comparador do preço lido na página da loja e distingue o stock indicado pelo comparador do stock verificado na loja.
 - Se a loja bloquear o acesso, não mostrar o preço ou não permitir confirmar o modelo, o preço/stock ficam por confirmar e não podem gerar alerta.
