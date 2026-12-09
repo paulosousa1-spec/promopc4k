@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # PromoPC 4K - comparador portugues + validacao de computadores gaming
-# Versao 0.8.3
+# Versao 0.8.4
 # Fonte principal: Compensa (precos totais, lojas, portes e historico quando disponivel).
 # Fonte secundaria: Bing RSS. Nao publica produtos sem identificar uma GPU dedicada.
 import html, json, re, time, urllib.parse, urllib.request
@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "0.8.3"
+VERSION = "0.8.4"
 MAX_PRICE = 1400.0
 MAX_PRODUCTS = 60
 OUTPUT = Path("dados/ofertas.json")
@@ -213,6 +213,23 @@ def parse_product(url,title,source):
     quality_4k = ("4K forte" if tier is not None and tier >= 9 else
                   "4K com ajustes/upscaling" if adequate_4k else
                   "Abaixo do objetivo 4K AAA")
+    # Verify up to three store links for target 4K PCs; Compensa stock alone is not proof.
+    selected=None
+    if adequate_4k:
+        if not stores and "compensa.com.pt" not in (urllib.parse.urlparse(final).hostname or ""):
+            stores=[{"loja":urllib.parse.urlparse(final).hostname or "Loja","url":final}]
+        for store in stores[:3]:
+            checked=verify_store_offer(store["url"],gpu,store["loja"])
+            if checked: store.update(checked)
+        selected=next((x for x in stores if x.get("verificado") and x.get("preco_loja_eur") is not None and x.get("stock_confirmado_na_loja") is True),None)
+        if selected is None:
+            selected=next((x for x in stores if x.get("verificado") and x.get("preco_loja_eur") is not None),None)
+        if selected is None:
+            selected=next((x for x in stores if x.get("verificado")),None)
+    price_store=selected.get("preco_loja_eur") if selected else None
+    stock_store=selected.get("stock_confirmado_na_loja") if selected else None
+    price_confirmed=bool(price_store is not None and (price is None or price_store<=price+30))
+    seller_final=selected.get("loja") if selected and selected.get("verificado") else seller
     # Price history shown by Compensa, if present.
     avg=minimum=None
     m=re.search(r"Média 90 dias\s*([0-9][0-9.]*,[0-9]{2})\s*€?",txt,re.I)
