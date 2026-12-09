@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "0.8.8"
+VERSION = "0.8.9"
 MAX_PRICE = 1400.0
 MAX_PRODUCTS = 150
 OUTPUT = Path("dados/ofertas.json")
@@ -23,6 +23,16 @@ SEARCH_QUERIES = [
     'site:pccomponentes.pt/desktops-pcs RTX 5070',
     'site:pcdiga.com computador desktop gaming RTX 5070',
     'site:globaldata.pt computador gaming RTX desktop',
+    'site:amazon.es PC gaming torre RTX 5070',
+    'site:amazon.es ordenador gaming torre RX 9070 XT',
+    'site:mediamarkt.es PC gaming torre RTX 5070',
+    'site:mediamarkt.es ordenador gaming RX 9070 XT',
+    'site:worten.pt computador torre gaming RTX 5070',
+    'site:worten.pt computador gaming RX 9070 XT',
+    'site:fnac.pt computador gaming torre RTX 5070',
+    'site:chip7.pt computador gaming RTX 5070',
+    'site:pcdiga.com computador gaming RX 9070 XT',
+    'site:globaldata.pt computador gaming RX 9070 XT',
 ]
 GPU_PATTERNS = [
     ("RTX 5090",32,10),("RTX 5080",16,9),("RTX 5070 Ti",16,8),("RTX 5070",12,7),
@@ -113,7 +123,7 @@ def discover_bing():
             with urllib.request.urlopen(req,timeout=12) as r: root=ET.fromstring(r.read())
             for item in root.findall(".//item"):
                 link=item.findtext("link",""); title=clean(item.findtext("title",""))
-                if "compensa.com.pt/p/" in link or any(d in link for d in ("pcdiga.com","pccomponentes.pt","globaldata.pt")):
+                if "compensa.com.pt/p/" in link or any(d in link for d in ("pcdiga.com","pccomponentes.pt","globaldata.pt","amazon.es","mediamarkt.es","worten.pt","fnac.pt","chip7.pt")):
                     if gpu_detect(title)[0]: found[link.split("?")[0]]=(link,title,"bing")
         except Exception as e: print("Bing falhou:",str(e)[:100])
         time.sleep(0.35)
