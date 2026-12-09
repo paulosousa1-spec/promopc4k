@@ -9,9 +9,9 @@ from html.parser import HTMLParser
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "0.8.7"
+VERSION = "0.8.8"
 MAX_PRICE = 1400.0
-MAX_PRODUCTS = 60
+MAX_PRODUCTS = 150
 OUTPUT = Path("dados/ofertas.json")
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
 COMPENSA_CATEGORIES = ["https://compensa.com.pt/c/computadores"] + [f"https://compensa.com.pt/c/computadores?pagina={n}" for n in range(2,9)]
@@ -314,7 +314,7 @@ def main():
         time.sleep(0.25)
     # A app recebe apenas torres com GPU minimamente adequada ao objetivo 4K.
     # Os restantes modelos continuam contabilizados, mas não são apresentados como opções 4K.
-    results=[x for x in detected if x.get("adequado_4k")]
+    results=detected
     results.sort(key=lambda x:(
         x["classificacao"]=="preco_e_stock_confirmados",
         x.get("alerta_recomendado",False),
@@ -330,11 +330,14 @@ def main():
         "consultas_planeadas":len(SEARCH_QUERIES),"consultas_concluidas":len(SEARCH_QUERIES),
         "paginas_produto_encontradas":len(candidates),"paginas_loja_analisadas":len(detected),
         "total_computadores_detetados":len(detected),
-        "excluidos_por_criterio_4k":len(detected)-len(results),
+        "excluidos_por_criterio_4k":0,
+        "adequados_4k":sum(1 for x in detected if x.get("adequado_4k")),
+        "abaixo_do_objetivo_4k":sum(1 for x in detected if not x.get("adequado_4k")),
+        "limite_de_produtos":MAX_PRODUCTS,
         "total_pistas":len(results),"contagem_por_classificacao":counts,
-        "criterio_4k":"A lista principal inclui apenas GPUs com nivel_4k_orientativo >= 8 (exclui RTX 5060/5060 Ti e inferiores).",
+        "criterio_4k":"Todos os computadores desktop com GPU dedicada identificada são publicados. O campo adequado_4k apenas classifica a adequação orientativa; não exclui resultados.",
         "erros":errors,
-        "nota":"Compensa agrega preços e portes de lojas portuguesas. A lista principal exclui PCs que não cumprem o patamar mínimo definido para jogos AAA em 4K. Preço habitual não é promoção; alertas só para preço historicamente baixo/bom preço, com preço dentro do orçamento e stock indicado. Confirmar sempre no checkout da loja.",
+        "nota":"Compensa agrega preços e portes de lojas portuguesas. Todos os computadores detetados com GPU dedicada são publicados, incluindo abaixo do patamar 4K e acima do orçamento; a app aplica filtros apenas quando o utilizador os escolhe. Preço habitual não é promoção; alertas só para preço historicamente baixo/bom preço, com preço dentro do orçamento e stock indicado. Confirmar sempre no checkout da loja.",
         "ofertas":results
     }
     OUTPUT.parent.mkdir(parents=True,exist_ok=True)
