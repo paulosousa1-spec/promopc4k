@@ -155,7 +155,7 @@ def parse_product(url,title,source):
         stores[0]["loja"] = seller or "Loja indicada pelo comparador"
     stock=True if re.search(r"\bEm stock\b",txt,re.I) else (False if re.search(r"\bEsgotado\b|\bSem stock\b",txt,re.I) else None)
     # O objetivo é 4K AAA: RTX 5060/5060 Ti e placas inferiores não entram na lista principal.
-    adequate_4k = bool(tier is not None and tier >= 6)
+    adequate_4k = bool(tier is not None and tier >= 8)
     quality_4k = ("4K forte" if tier is not None and tier >= 8 else
                   "4K com ajustes/upscaling" if adequate_4k else
                   "Abaixo do objetivo 4K AAA")
@@ -247,7 +247,7 @@ def main():
         "total_computadores_detetados":len(detected),
         "excluidos_por_criterio_4k":len(detected)-len(results),
         "total_pistas":len(results),"contagem_por_classificacao":counts,
-        "criterio_4k":"A lista principal inclui apenas GPUs com nivel_4k_orientativo >= 6 (exclui RTX 5060/5060 Ti e inferiores).",
+        "criterio_4k":"A lista principal inclui apenas GPUs com nivel_4k_orientativo >= 8 (exclui RTX 5060/5060 Ti e inferiores).",
         "erros":errors,
         "nota":"Compensa agrega preços e portes de lojas portuguesas. A lista principal exclui PCs que não cumprem o patamar mínimo definido para jogos AAA em 4K. Preço habitual não é promoção; alertas só para preço historicamente baixo/bom preço, com preço dentro do orçamento e stock indicado. Confirmar sempre no checkout da loja.",
         "ofertas":results
