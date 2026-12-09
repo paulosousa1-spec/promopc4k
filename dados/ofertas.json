@@ -1,23 +1,276 @@
 {
-  "versao": "0.8.7",
-  "atualizado_em_utc": "2026-12-09T15:55:32.691697+00:00",
+  "versao": "0.8.9",
+  "atualizado_em_utc": "2026-12-09T18:06:40.715588+00:00",
   "fonte": "Compensa (preço total/portes/stock/histórico) + Bing RSS secundário",
   "idade_maxima_dias": 21,
   "orcamento_maximo_eur": 1400.0,
-  "consultas_planeadas": 7,
-  "consultas_concluidas": 7,
+  "consultas_planeadas": 17,
+  "consultas_concluidas": 17,
   "paginas_produto_encontradas": 38,
   "paginas_loja_analisadas": 24,
   "total_computadores_detetados": 24,
-  "excluidos_por_criterio_4k": 19,
-  "total_pistas": 5,
+  "excluidos_por_criterio_4k": 0,
+  "adequados_4k": 5,
+  "abaixo_do_objetivo_4k": 19,
+  "limite_de_produtos": 150,
+  "total_pistas": 24,
   "contagem_por_classificacao": {
-    "acima_do_orcamento": 5
+    "preco_compensa_sem_confirmacao_loja": 5,
+    "acima_do_orcamento": 19
   },
-  "criterio_4k": "A lista principal inclui apenas GPUs com nivel_4k_orientativo >= 8 (exclui RTX 5060/5060 Ti e inferiores).",
+  "criterio_4k": "Todos os computadores desktop com GPU dedicada identificada são publicados. O campo adequado_4k apenas classifica a adequação orientativa; não exclui resultados.",
   "erros": 0,
-  "nota": "Compensa agrega preços e portes de lojas portuguesas. A lista principal exclui PCs que não cumprem o patamar mínimo definido para jogos AAA em 4K. Preço habitual não é promoção; alertas só para preço historicamente baixo/bom preço, com preço dentro do orçamento e stock indicado. Confirmar sempre no checkout da loja.",
+  "nota": "Compensa agrega preços e portes de lojas portuguesas. Todos os computadores detetados com GPU dedicada são publicados, incluindo abaixo do patamar 4K e acima do orçamento; a app aplica filtros apenas quando o utilizador os escolhe. Preço habitual não é promoção; alertas só para preço historicamente baixo/bom preço, com preço dentro do orçamento e stock indicado. Confirmar sempre no checkout da loja.",
   "ofertas": [
+    {
+      "classificacao": "preco_compensa_sem_confirmacao_loja",
+      "titulo": "Lenovo LOQ Tower 26ADR10 (Ryzen 7 8745HX · 16 GB RAM · 1 TB · RTX 5060 · Sem sistema operativo) desde 1.394,80 € — Compensa",
+      "resumo": "Lenovo LOQ Tower 26ADR10 Ryzen 7 8745HX · 16 GB RAM · 1 TB · RTX 5060 · Sem sistema operativo Torre · 5 lojas desde 1.394,80 € com portes Preço habitual",
+      "url_origem": "https://compensa.com.pt/p/lenovo-loq-tower-26adr10-ryzen-7-8745hx-16-gb-ram-1-tb",
+      "url_produto_direto": "https://compensa.com.pt/ir/16543?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-16-gb-ram-1-tb",
+      "url_comparador": "https://compensa.com.pt/p/lenovo-loq-tower-26adr10-ryzen-7-8745hx-16-gb-ram-1-tb",
+      "dominio_origem": "compensa.com.pt",
+      "preco_mencionado_eur": 1394.8,
+      "preco_confirmado": false,
+      "preco_loja_confirmado_eur": null,
+      "preco_compensa_eur": 1394.8,
+      "preco_com_portes_eur": 1394.8,
+      "preco_total_compensa_confirmado": true,
+      "moeda_preco": "EUR",
+      "fonte_preco": "Compensa, sem confirmação na loja",
+      "stock_confirmado": false,
+      "em_stock": null,
+      "stock_compensa_confirmado": true,
+      "em_stock_compensa": true,
+      "vendedor": "Tek4life",
+      "vendedor_confirmado": false,
+      "ofertas_lojas": [
+        {
+          "loja": "Tek4life",
+          "url": "https://compensa.com.pt/ir/16543?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-16-gb-ram-1-tb"
+        },
+        {
+          "loja": "PCDiga",
+          "url": "https://compensa.com.pt/ir/66514?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-16-gb-ram-1-tb"
+        },
+        {
+          "loja": "Worten",
+          "url": "https://compensa.com.pt/ir/19448?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-16-gb-ram-1-tb"
+        },
+        {
+          "loja": "Novo Atalho",
+          "url": "https://compensa.com.pt/ir/50337?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-16-gb-ram-1-tb"
+        },
+        {
+          "loja": "Chip7",
+          "url": "https://compensa.com.pt/ir/57049?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-16-gb-ram-1-tb"
+        }
+      ],
+      "gpu": "RTX 5060",
+      "vram_gb": 8,
+      "nivel_4k_orientativo": 3,
+      "adequado_4k": false,
+      "avaliacao_4k": "Abaixo do objetivo 4K AAA",
+      "media_90_dias_eur": 1370.81,
+      "minimo_historico_disponivel_eur": 1299.9,
+      "classificacao_preco": "preco_habitual",
+      "alerta_recomendado": false,
+      "idade_dias": 0,
+      "fonte_descoberta": "compensa",
+      "validacao_pendente": [
+        "preço atual na página da loja",
+        "stock atual na página da loja",
+        "confirmar portes finais e condições no checkout"
+      ]
+    },
+    {
+      "classificacao": "preco_compensa_sem_confirmacao_loja",
+      "titulo": "Acer Aspire TC101-13H5U (Core i5-13420H · 16 GB RAM · 512 GB · RTX 5060) desde 1.002,89 € — Compensa",
+      "resumo": "Acer Aspire TC101-13H5U Core i5-13420H · 16 GB RAM · 512 GB · RTX 5060 Torre · 1 loja 1.002,89 € com portes",
+      "url_origem": "https://compensa.com.pt/p/acer-aspire-tc101-13h5u-core-i5-13420h-16-gb-ram-512-gb",
+      "url_produto_direto": "https://compensa.com.pt/ir/72721?de=%2Fp%2Facer-aspire-tc101-13h5u-core-i5-13420h-16-gb-ram-512-gb",
+      "url_comparador": "https://compensa.com.pt/p/acer-aspire-tc101-13h5u-core-i5-13420h-16-gb-ram-512-gb",
+      "dominio_origem": "compensa.com.pt",
+      "preco_mencionado_eur": 1002.89,
+      "preco_confirmado": false,
+      "preco_loja_confirmado_eur": null,
+      "preco_compensa_eur": 1002.89,
+      "preco_com_portes_eur": 1002.89,
+      "preco_total_compensa_confirmado": true,
+      "moeda_preco": "EUR",
+      "fonte_preco": "Compensa, sem confirmação na loja",
+      "stock_confirmado": false,
+      "em_stock": null,
+      "stock_compensa_confirmado": true,
+      "em_stock_compensa": true,
+      "vendedor": "Radio Popular",
+      "vendedor_confirmado": false,
+      "ofertas_lojas": [
+        {
+          "loja": "Radio Popular",
+          "url": "https://compensa.com.pt/ir/72721?de=%2Fp%2Facer-aspire-tc101-13h5u-core-i5-13420h-16-gb-ram-512-gb"
+        },
+        {
+          "loja": "Worten",
+          "url": "https://compensa.com.pt/ir/30190?de=%2Fp%2Facer-aspire-tc101-13h5u-core-i5-13420h-16-gb-ram-512-gb"
+        }
+      ],
+      "gpu": "RTX 5060",
+      "vram_gb": 8,
+      "nivel_4k_orientativo": 3,
+      "adequado_4k": false,
+      "avaliacao_4k": "Abaixo do objetivo 4K AAA",
+      "media_90_dias_eur": 1060.56,
+      "minimo_historico_disponivel_eur": 1002.89,
+      "classificacao_preco": "possivel_bom_preco",
+      "alerta_recomendado": false,
+      "idade_dias": 0,
+      "fonte_descoberta": "compensa",
+      "validacao_pendente": [
+        "preço atual na página da loja",
+        "stock atual na página da loja",
+        "confirmar portes finais e condições no checkout"
+      ]
+    },
+    {
+      "classificacao": "preco_compensa_sem_confirmacao_loja",
+      "titulo": "GIGABYTE EAGLE 5 (Ryzen 5 8400F · 16 GB RAM · 1 TB · RTX 5060) desde 1.199,00 € — Compensa",
+      "resumo": "GIGABYTE EAGLE 5 Ryzen 5 8400F · 16 GB RAM · 1 TB · RTX 5060 Torre · 1 loja 1.199,00 € com portes",
+      "url_origem": "https://compensa.com.pt/p/gigabyte-eagle-5-ryzen-5-8400f-16-gb-ram-1-tb",
+      "url_produto_direto": "https://compensa.com.pt/ir/58418?de=%2Fp%2Fgigabyte-eagle-5-ryzen-5-8400f-16-gb-ram-1-tb",
+      "url_comparador": "https://compensa.com.pt/p/gigabyte-eagle-5-ryzen-5-8400f-16-gb-ram-1-tb",
+      "dominio_origem": "compensa.com.pt",
+      "preco_mencionado_eur": 1199.0,
+      "preco_confirmado": false,
+      "preco_loja_confirmado_eur": null,
+      "preco_compensa_eur": 1199.0,
+      "preco_com_portes_eur": 1199.0,
+      "preco_total_compensa_confirmado": true,
+      "moeda_preco": "EUR",
+      "fonte_preco": "Compensa, sem confirmação na loja",
+      "stock_confirmado": false,
+      "em_stock": null,
+      "stock_compensa_confirmado": true,
+      "em_stock_compensa": true,
+      "vendedor": "Worten",
+      "vendedor_confirmado": false,
+      "ofertas_lojas": [
+        {
+          "loja": "Worten",
+          "url": "https://compensa.com.pt/ir/58418?de=%2Fp%2Fgigabyte-eagle-5-ryzen-5-8400f-16-gb-ram-1-tb"
+        }
+      ],
+      "gpu": "RTX 5060",
+      "vram_gb": 8,
+      "nivel_4k_orientativo": 3,
+      "adequado_4k": false,
+      "avaliacao_4k": "Abaixo do objetivo 4K AAA",
+      "media_90_dias_eur": 1199.0,
+      "minimo_historico_disponivel_eur": 1199.0,
+      "classificacao_preco": "sem_classificacao",
+      "alerta_recomendado": false,
+      "idade_dias": 0,
+      "fonte_descoberta": "compensa",
+      "validacao_pendente": [
+        "preço atual na página da loja",
+        "stock atual na página da loja",
+        "confirmar portes finais e condições no checkout"
+      ]
+    },
+    {
+      "classificacao": "preco_compensa_sem_confirmacao_loja",
+      "titulo": "GIGABYTE EAGLE 5 (Ryzen 7 8700F · 16 GB RAM · 1 TB · RTX 5060) desde 1.299,00 € — Compensa",
+      "resumo": "GIGABYTE EAGLE 5 Ryzen 7 8700F · 16 GB RAM · 1 TB · RTX 5060 Torre · 1 loja 1.299,00 € com portes",
+      "url_origem": "https://compensa.com.pt/p/gigabyte-eagle-5-ryzen-7-8700f-16-gb-ram-1-tb",
+      "url_produto_direto": "https://compensa.com.pt/ir/58429?de=%2Fp%2Fgigabyte-eagle-5-ryzen-7-8700f-16-gb-ram-1-tb",
+      "url_comparador": "https://compensa.com.pt/p/gigabyte-eagle-5-ryzen-7-8700f-16-gb-ram-1-tb",
+      "dominio_origem": "compensa.com.pt",
+      "preco_mencionado_eur": 1299.0,
+      "preco_confirmado": false,
+      "preco_loja_confirmado_eur": null,
+      "preco_compensa_eur": 1299.0,
+      "preco_com_portes_eur": 1299.0,
+      "preco_total_compensa_confirmado": true,
+      "moeda_preco": "EUR",
+      "fonte_preco": "Compensa, sem confirmação na loja",
+      "stock_confirmado": false,
+      "em_stock": null,
+      "stock_compensa_confirmado": true,
+      "em_stock_compensa": true,
+      "vendedor": "Worten",
+      "vendedor_confirmado": false,
+      "ofertas_lojas": [
+        {
+          "loja": "Worten",
+          "url": "https://compensa.com.pt/ir/58429?de=%2Fp%2Fgigabyte-eagle-5-ryzen-7-8700f-16-gb-ram-1-tb"
+        }
+      ],
+      "gpu": "RTX 5060",
+      "vram_gb": 8,
+      "nivel_4k_orientativo": 3,
+      "adequado_4k": false,
+      "avaliacao_4k": "Abaixo do objetivo 4K AAA",
+      "media_90_dias_eur": 1299.0,
+      "minimo_historico_disponivel_eur": 1299.0,
+      "classificacao_preco": "sem_classificacao",
+      "alerta_recomendado": false,
+      "idade_dias": 0,
+      "fonte_descoberta": "compensa",
+      "validacao_pendente": [
+        "preço atual na página da loja",
+        "stock atual na página da loja",
+        "confirmar portes finais e condições no checkout"
+      ]
+    },
+    {
+      "classificacao": "preco_compensa_sem_confirmacao_loja",
+      "titulo": "Lenovo LOQ Tower 17IRR9 (Core i5-14400 · 32 GB RAM · 1 TB · RTX 5060 · Sem sistema operativo) desde 1.399,90 € — Compensa",
+      "resumo": "Lenovo LOQ Tower 17IRR9 Core i5-14400 · 32 GB RAM · 1 TB · RTX 5060 · Sem sistema operativo Torre · 1 loja 1.399,90 € com portes",
+      "url_origem": "https://compensa.com.pt/p/lenovo-loq-tower-17irr9-core-i5-14400-32-gb-ram-1-tb",
+      "url_produto_direto": "https://compensa.com.pt/ir/52784?de=%2Fp%2Flenovo-loq-tower-17irr9-core-i5-14400-32-gb-ram-1-tb",
+      "url_comparador": "https://compensa.com.pt/p/lenovo-loq-tower-17irr9-core-i5-14400-32-gb-ram-1-tb",
+      "dominio_origem": "compensa.com.pt",
+      "preco_mencionado_eur": 1399.9,
+      "preco_confirmado": false,
+      "preco_loja_confirmado_eur": null,
+      "preco_compensa_eur": 1399.9,
+      "preco_com_portes_eur": 1399.9,
+      "preco_total_compensa_confirmado": true,
+      "moeda_preco": "EUR",
+      "fonte_preco": "Compensa, sem confirmação na loja",
+      "stock_confirmado": false,
+      "em_stock": null,
+      "stock_compensa_confirmado": true,
+      "em_stock_compensa": true,
+      "vendedor": "Chip7",
+      "vendedor_confirmado": false,
+      "ofertas_lojas": [
+        {
+          "loja": "Chip7",
+          "url": "https://compensa.com.pt/ir/52784?de=%2Fp%2Flenovo-loq-tower-17irr9-core-i5-14400-32-gb-ram-1-tb"
+        },
+        {
+          "loja": "Worten",
+          "url": "https://compensa.com.pt/ir/30160?de=%2Fp%2Flenovo-loq-tower-17irr9-core-i5-14400-32-gb-ram-1-tb"
+        }
+      ],
+      "gpu": "RTX 5060",
+      "vram_gb": 8,
+      "nivel_4k_orientativo": 3,
+      "adequado_4k": false,
+      "avaliacao_4k": "Abaixo do objetivo 4K AAA",
+      "media_90_dias_eur": 1284.17,
+      "minimo_historico_disponivel_eur": 1099.0,
+      "classificacao_preco": "sem_classificacao",
+      "alerta_recomendado": false,
+      "idade_dias": 0,
+      "fonte_descoberta": "compensa",
+      "validacao_pendente": [
+        "preço atual na página da loja",
+        "stock atual na página da loja",
+        "confirmar portes finais e condições no checkout"
+      ]
+    },
     {
       "classificacao": "acima_do_orcamento",
       "titulo": "Lenovo Legion T7 34IAS10 (Core Ultra 7 270K Plus · 64 GB RAM · 2 TB · RTX 5080 · Sem sistema operativo) desde 4.349,90 € — Compensa",
@@ -281,6 +534,764 @@
       "avaliacao_4k": "4K com ajustes/upscaling",
       "media_90_dias_eur": 2899.06,
       "minimo_historico_disponivel_eur": 2799.0,
+      "classificacao_preco": "preco_habitual",
+      "alerta_recomendado": false,
+      "idade_dias": 0,
+      "fonte_descoberta": "compensa",
+      "validacao_pendente": [
+        "preço atual na página da loja",
+        "stock atual na página da loja",
+        "confirmar portes finais e condições no checkout"
+      ]
+    },
+    {
+      "classificacao": "acima_do_orcamento",
+      "titulo": "Lenovo LOQ Tower 26ADR10 (Ryzen 7 8745HX · 32 GB RAM · 1 TB · RTX 5070 · Sem sistema operativo) desde 1.899,00 € — Compensa",
+      "resumo": "Lenovo LOQ Tower 26ADR10 Ryzen 7 8745HX · 32 GB RAM · 1 TB · RTX 5070 · Sem sistema operativo Torre · 4 lojas 1.899,00 € com portes Preço habitual",
+      "url_origem": "https://compensa.com.pt/p/lenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5070-sem-sistema-operativo",
+      "url_produto_direto": "https://compensa.com.pt/ir/63868?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5070-sem-sistema-operativo",
+      "url_comparador": "https://compensa.com.pt/p/lenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5070-sem-sistema-operativo",
+      "dominio_origem": "compensa.com.pt",
+      "preco_mencionado_eur": 1899.0,
+      "preco_confirmado": false,
+      "preco_loja_confirmado_eur": null,
+      "preco_compensa_eur": 1899.0,
+      "preco_com_portes_eur": 1899.0,
+      "preco_total_compensa_confirmado": true,
+      "moeda_preco": "EUR",
+      "fonte_preco": "Compensa, sem confirmação na loja",
+      "stock_confirmado": false,
+      "em_stock": null,
+      "stock_compensa_confirmado": true,
+      "em_stock_compensa": true,
+      "vendedor": "PCDiga",
+      "vendedor_confirmado": false,
+      "ofertas_lojas": [
+        {
+          "loja": "PCDiga",
+          "url": "https://compensa.com.pt/ir/63868?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5070-sem-sistema-operativo"
+        },
+        {
+          "loja": "Tek4life",
+          "url": "https://compensa.com.pt/ir/16557?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5070-sem-sistema-operativo"
+        },
+        {
+          "loja": "Novo Atalho",
+          "url": "https://compensa.com.pt/ir/49813?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5070-sem-sistema-operativo"
+        },
+        {
+          "loja": "Chip7",
+          "url": "https://compensa.com.pt/ir/57304?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5070-sem-sistema-operativo"
+        }
+      ],
+      "gpu": "RTX 5070",
+      "vram_gb": 12,
+      "nivel_4k_orientativo": 7,
+      "adequado_4k": false,
+      "avaliacao_4k": "Abaixo do objetivo 4K AAA",
+      "media_90_dias_eur": 1949.0,
+      "minimo_historico_disponivel_eur": 1899.0,
+      "classificacao_preco": "preco_habitual",
+      "alerta_recomendado": false,
+      "idade_dias": 0,
+      "fonte_descoberta": "compensa",
+      "validacao_pendente": [
+        "preço atual na página da loja",
+        "stock atual na página da loja",
+        "confirmar portes finais e condições no checkout"
+      ]
+    },
+    {
+      "classificacao": "acima_do_orcamento",
+      "titulo": "Lenovo LOQ Tower 26ADR10 (Ryzen 9 8945HX · 32 GB RAM · 1 TB · RTX 5070 · Sem sistema operativo) desde 2.199,90 € — Compensa",
+      "resumo": "Lenovo LOQ Tower 26ADR10 Ryzen 9 8945HX · 32 GB RAM · 1 TB · RTX 5070 · Sem sistema operativo Torre · 3 lojas 2.199,90 € com portes",
+      "url_origem": "https://compensa.com.pt/p/lenovo-loq-tower-26adr10-ryzen-9-8945hx-32-gb-ram-1-tb",
+      "url_produto_direto": "https://compensa.com.pt/ir/34409?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-9-8945hx-32-gb-ram-1-tb",
+      "url_comparador": "https://compensa.com.pt/p/lenovo-loq-tower-26adr10-ryzen-9-8945hx-32-gb-ram-1-tb",
+      "dominio_origem": "compensa.com.pt",
+      "preco_mencionado_eur": 2199.9,
+      "preco_confirmado": false,
+      "preco_loja_confirmado_eur": null,
+      "preco_compensa_eur": 2199.9,
+      "preco_com_portes_eur": 2199.9,
+      "preco_total_compensa_confirmado": true,
+      "moeda_preco": "EUR",
+      "fonte_preco": "Compensa, sem confirmação na loja",
+      "stock_confirmado": false,
+      "em_stock": null,
+      "stock_compensa_confirmado": true,
+      "em_stock_compensa": true,
+      "vendedor": "Novo Atalho",
+      "vendedor_confirmado": false,
+      "ofertas_lojas": [
+        {
+          "loja": "Novo Atalho",
+          "url": "https://compensa.com.pt/ir/34409?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-9-8945hx-32-gb-ram-1-tb"
+        },
+        {
+          "loja": "Tek4life",
+          "url": "https://compensa.com.pt/ir/68967?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-9-8945hx-32-gb-ram-1-tb"
+        },
+        {
+          "loja": "Chip7",
+          "url": "https://compensa.com.pt/ir/57050?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-9-8945hx-32-gb-ram-1-tb"
+        },
+        {
+          "loja": "PCDiga",
+          "url": "https://compensa.com.pt/ir/65366?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-9-8945hx-32-gb-ram-1-tb"
+        }
+      ],
+      "gpu": "RTX 5070",
+      "vram_gb": 12,
+      "nivel_4k_orientativo": 7,
+      "adequado_4k": false,
+      "avaliacao_4k": "Abaixo do objetivo 4K AAA",
+      "media_90_dias_eur": 2249.9,
+      "minimo_historico_disponivel_eur": 2199.9,
+      "classificacao_preco": "sem_classificacao",
+      "alerta_recomendado": false,
+      "idade_dias": 0,
+      "fonte_descoberta": "compensa",
+      "validacao_pendente": [
+        "preço atual na página da loja",
+        "stock atual na página da loja",
+        "confirmar portes finais e condições no checkout"
+      ]
+    },
+    {
+      "classificacao": "acima_do_orcamento",
+      "titulo": "Lenovo LOQ Tower 26ADR10 (Ryzen 7 8745HX · 32 GB RAM · 1 TB · RTX 5070) desde 2.299,90 € — Compensa",
+      "resumo": "Lenovo LOQ Tower 26ADR10 Ryzen 7 8745HX · 32 GB RAM · 1 TB · RTX 5070 Torre · 3 lojas 2.299,90 € com portes Preço habitual",
+      "url_origem": "https://compensa.com.pt/p/lenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5070",
+      "url_produto_direto": "https://compensa.com.pt/ir/33742?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5070",
+      "url_comparador": "https://compensa.com.pt/p/lenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5070",
+      "dominio_origem": "compensa.com.pt",
+      "preco_mencionado_eur": 2299.9,
+      "preco_confirmado": false,
+      "preco_loja_confirmado_eur": null,
+      "preco_compensa_eur": 2299.9,
+      "preco_com_portes_eur": 2299.9,
+      "preco_total_compensa_confirmado": true,
+      "moeda_preco": "EUR",
+      "fonte_preco": "Compensa, sem confirmação na loja",
+      "stock_confirmado": false,
+      "em_stock": null,
+      "stock_compensa_confirmado": true,
+      "em_stock_compensa": true,
+      "vendedor": "Novo Atalho",
+      "vendedor_confirmado": false,
+      "ofertas_lojas": [
+        {
+          "loja": "Novo Atalho",
+          "url": "https://compensa.com.pt/ir/33742?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5070"
+        },
+        {
+          "loja": "PCDiga",
+          "url": "https://compensa.com.pt/ir/65686?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5070"
+        },
+        {
+          "loja": "Loja no Compensa",
+          "url": "https://compensa.com.pt/ir/72763?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5070"
+        },
+        {
+          "loja": "Loja no Compensa",
+          "url": "https://compensa.com.pt/ir/6543?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5070"
+        },
+        {
+          "loja": "Loja no Compensa",
+          "url": "https://compensa.com.pt/ir/8134?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5070"
+        },
+        {
+          "loja": "Worten",
+          "url": "https://compensa.com.pt/ir/23089?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5070"
+        },
+        {
+          "loja": "Chip7",
+          "url": "https://compensa.com.pt/ir/57305?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5070"
+        },
+        {
+          "loja": "Loja no Compensa",
+          "url": "https://compensa.com.pt/ir/55229?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5070"
+        }
+      ],
+      "gpu": "RTX 5070",
+      "vram_gb": 12,
+      "nivel_4k_orientativo": 7,
+      "adequado_4k": false,
+      "avaliacao_4k": "Abaixo do objetivo 4K AAA",
+      "media_90_dias_eur": 2199.87,
+      "minimo_historico_disponivel_eur": 1999.99,
+      "classificacao_preco": "preco_habitual",
+      "alerta_recomendado": false,
+      "idade_dias": 0,
+      "fonte_descoberta": "compensa",
+      "validacao_pendente": [
+        "preço atual na página da loja",
+        "stock atual na página da loja",
+        "confirmar portes finais e condições no checkout"
+      ]
+    },
+    {
+      "classificacao": "acima_do_orcamento",
+      "titulo": "Lenovo Legion T5 30IAX10 (Core Ultra 9 275HX · 32 GB RAM · 1 TB · RTX 5070) desde 2.499,90 € — Compensa",
+      "resumo": "Lenovo Legion T5 30IAX10 Core Ultra 9 275HX · 32 GB RAM · 1 TB · RTX 5070 Torre · 2 lojas 2.499,90 € com portes",
+      "url_origem": "https://compensa.com.pt/p/lenovo-legion-t5-30iax10-core-ultra-9-275hx-32-gb-ram-1-tb",
+      "url_produto_direto": "https://compensa.com.pt/ir/39850?de=%2Fp%2Flenovo-legion-t5-30iax10-core-ultra-9-275hx-32-gb-ram-1-tb",
+      "url_comparador": "https://compensa.com.pt/p/lenovo-legion-t5-30iax10-core-ultra-9-275hx-32-gb-ram-1-tb",
+      "dominio_origem": "compensa.com.pt",
+      "preco_mencionado_eur": 2499.9,
+      "preco_confirmado": false,
+      "preco_loja_confirmado_eur": null,
+      "preco_compensa_eur": 2499.9,
+      "preco_com_portes_eur": 2499.9,
+      "preco_total_compensa_confirmado": true,
+      "moeda_preco": "EUR",
+      "fonte_preco": "Compensa, sem confirmação na loja",
+      "stock_confirmado": false,
+      "em_stock": null,
+      "stock_compensa_confirmado": true,
+      "em_stock_compensa": true,
+      "vendedor": "Novo Atalho",
+      "vendedor_confirmado": false,
+      "ofertas_lojas": [
+        {
+          "loja": "Novo Atalho",
+          "url": "https://compensa.com.pt/ir/39850?de=%2Fp%2Flenovo-legion-t5-30iax10-core-ultra-9-275hx-32-gb-ram-1-tb"
+        },
+        {
+          "loja": "PCDiga",
+          "url": "https://compensa.com.pt/ir/64753?de=%2Fp%2Flenovo-legion-t5-30iax10-core-ultra-9-275hx-32-gb-ram-1-tb"
+        },
+        {
+          "loja": "Worten",
+          "url": "https://compensa.com.pt/ir/30330?de=%2Fp%2Flenovo-legion-t5-30iax10-core-ultra-9-275hx-32-gb-ram-1-tb"
+        },
+        {
+          "loja": "Loja no Compensa",
+          "url": "https://compensa.com.pt/ir/6917?de=%2Fp%2Flenovo-legion-t5-30iax10-core-ultra-9-275hx-32-gb-ram-1-tb"
+        }
+      ],
+      "gpu": "RTX 5070",
+      "vram_gb": 12,
+      "nivel_4k_orientativo": 7,
+      "adequado_4k": false,
+      "avaliacao_4k": "Abaixo do objetivo 4K AAA",
+      "media_90_dias_eur": 2499.69,
+      "minimo_historico_disponivel_eur": 2499.0,
+      "classificacao_preco": "sem_classificacao",
+      "alerta_recomendado": false,
+      "idade_dias": 0,
+      "fonte_descoberta": "compensa",
+      "validacao_pendente": [
+        "preço atual na página da loja",
+        "stock atual na página da loja",
+        "confirmar portes finais e condições no checkout"
+      ]
+    },
+    {
+      "classificacao": "acima_do_orcamento",
+      "titulo": "Lenovo Legion T5 26IRB8 (Core i9-13900F · 16 GB RAM · 1 TB · RTX 4070 Ti · Sem sistema operativo) desde 2.764,80 € — Compensa",
+      "resumo": "Lenovo Legion T5 26IRB8 Core i9-13900F · 16 GB RAM · 1 TB · RTX 4070 Ti · Sem sistema operativo Torre · 1 loja desde 2.764,80 € com portes",
+      "url_origem": "https://compensa.com.pt/p/lenovo-legion-t5-26irb8-core-i9-13900f-16-gb-ram-1-tb",
+      "url_produto_direto": "https://compensa.com.pt/ir/15914?de=%2Fp%2Flenovo-legion-t5-26irb8-core-i9-13900f-16-gb-ram-1-tb",
+      "url_comparador": "https://compensa.com.pt/p/lenovo-legion-t5-26irb8-core-i9-13900f-16-gb-ram-1-tb",
+      "dominio_origem": "compensa.com.pt",
+      "preco_mencionado_eur": 2764.8,
+      "preco_confirmado": false,
+      "preco_loja_confirmado_eur": null,
+      "preco_compensa_eur": 2764.8,
+      "preco_com_portes_eur": 2764.8,
+      "preco_total_compensa_confirmado": true,
+      "moeda_preco": "EUR",
+      "fonte_preco": "Compensa, sem confirmação na loja",
+      "stock_confirmado": false,
+      "em_stock": null,
+      "stock_compensa_confirmado": true,
+      "em_stock_compensa": true,
+      "vendedor": "Tek4life",
+      "vendedor_confirmado": false,
+      "ofertas_lojas": [
+        {
+          "loja": "Tek4life",
+          "url": "https://compensa.com.pt/ir/15914?de=%2Fp%2Flenovo-legion-t5-26irb8-core-i9-13900f-16-gb-ram-1-tb"
+        },
+        {
+          "loja": "Chip7",
+          "url": "https://compensa.com.pt/ir/40638?de=%2Fp%2Flenovo-legion-t5-26irb8-core-i9-13900f-16-gb-ram-1-tb"
+        }
+      ],
+      "gpu": "RTX 4070 Ti",
+      "vram_gb": 12,
+      "nivel_4k_orientativo": 7,
+      "adequado_4k": false,
+      "avaliacao_4k": "Abaixo do objetivo 4K AAA",
+      "media_90_dias_eur": null,
+      "minimo_historico_disponivel_eur": null,
+      "classificacao_preco": "sem_classificacao",
+      "alerta_recomendado": false,
+      "idade_dias": 0,
+      "fonte_descoberta": "compensa",
+      "validacao_pendente": [
+        "preço atual na página da loja",
+        "stock atual na página da loja",
+        "confirmar portes finais e condições no checkout"
+      ]
+    },
+    {
+      "classificacao": "acima_do_orcamento",
+      "titulo": "HP GT22-2004np (Core i9-14900K · 32 GB RAM · 2 TB · RTX 4070 Ti) desde 3.399,00 € — Compensa",
+      "resumo": "HP GT22-2004np Core i9-14900K · 32 GB RAM · 2 TB · RTX 4070 Ti Torre · 1 loja 3.399,00 € com portes",
+      "url_origem": "https://compensa.com.pt/p/hp-gt22-2004np-core-i9-14900k-32-gb-ram-2-tb",
+      "url_produto_direto": "https://compensa.com.pt/ir/45203?de=%2Fp%2Fhp-gt22-2004np-core-i9-14900k-32-gb-ram-2-tb",
+      "url_comparador": "https://compensa.com.pt/p/hp-gt22-2004np-core-i9-14900k-32-gb-ram-2-tb",
+      "dominio_origem": "compensa.com.pt",
+      "preco_mencionado_eur": 3399.0,
+      "preco_confirmado": false,
+      "preco_loja_confirmado_eur": null,
+      "preco_compensa_eur": 3399.0,
+      "preco_com_portes_eur": 3399.0,
+      "preco_total_compensa_confirmado": true,
+      "moeda_preco": "EUR",
+      "fonte_preco": "Compensa, sem confirmação na loja",
+      "stock_confirmado": false,
+      "em_stock": null,
+      "stock_compensa_confirmado": true,
+      "em_stock_compensa": true,
+      "vendedor": "Chip7",
+      "vendedor_confirmado": false,
+      "ofertas_lojas": [
+        {
+          "loja": "Chip7",
+          "url": "https://compensa.com.pt/ir/45203?de=%2Fp%2Fhp-gt22-2004np-core-i9-14900k-32-gb-ram-2-tb"
+        },
+        {
+          "loja": "Loja no Compensa",
+          "url": "https://compensa.com.pt/ir/1392?de=%2Fp%2Fhp-gt22-2004np-core-i9-14900k-32-gb-ram-2-tb"
+        }
+      ],
+      "gpu": "RTX 4070 Ti",
+      "vram_gb": 12,
+      "nivel_4k_orientativo": 7,
+      "adequado_4k": false,
+      "avaliacao_4k": "Abaixo do objetivo 4K AAA",
+      "media_90_dias_eur": 3399.0,
+      "minimo_historico_disponivel_eur": 3399.0,
+      "classificacao_preco": "sem_classificacao",
+      "alerta_recomendado": false,
+      "idade_dias": 0,
+      "fonte_descoberta": "compensa",
+      "validacao_pendente": [
+        "preço atual na página da loja",
+        "stock atual na página da loja",
+        "confirmar portes finais e condições no checkout"
+      ]
+    },
+    {
+      "classificacao": "acima_do_orcamento",
+      "titulo": "Lenovo LOQ Tower 26ADR10 (Ryzen 7 8745HX · 32 GB RAM · 1 TB · RTX 5060 Ti · Sem sistema operativo) desde 1.664,80 € — Compensa",
+      "resumo": "Lenovo LOQ Tower 26ADR10 Ryzen 7 8745HX · 32 GB RAM · 1 TB · RTX 5060 Ti · Sem sistema operativo Torre · 3 lojas desde 1.664,80 € com portes",
+      "url_origem": "https://compensa.com.pt/p/lenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5060-ti-sem-sistema-operativo",
+      "url_produto_direto": "https://compensa.com.pt/ir/16542?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5060-ti-sem-sistema-operativo",
+      "url_comparador": "https://compensa.com.pt/p/lenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5060-ti-sem-sistema-operativo",
+      "dominio_origem": "compensa.com.pt",
+      "preco_mencionado_eur": 1664.8,
+      "preco_confirmado": false,
+      "preco_loja_confirmado_eur": null,
+      "preco_compensa_eur": 1664.8,
+      "preco_com_portes_eur": 1664.8,
+      "preco_total_compensa_confirmado": true,
+      "moeda_preco": "EUR",
+      "fonte_preco": "Compensa, sem confirmação na loja",
+      "stock_confirmado": false,
+      "em_stock": null,
+      "stock_compensa_confirmado": true,
+      "em_stock_compensa": true,
+      "vendedor": "Tek4life",
+      "vendedor_confirmado": false,
+      "ofertas_lojas": [
+        {
+          "loja": "Tek4life",
+          "url": "https://compensa.com.pt/ir/16542?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5060-ti-sem-sistema-operativo"
+        },
+        {
+          "loja": "Novo Atalho",
+          "url": "https://compensa.com.pt/ir/33750?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5060-ti-sem-sistema-operativo"
+        },
+        {
+          "loja": "Chip7",
+          "url": "https://compensa.com.pt/ir/57051?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5060-ti-sem-sistema-operativo"
+        }
+      ],
+      "gpu": "RTX 5060 Ti",
+      "vram_gb": null,
+      "nivel_4k_orientativo": 5,
+      "adequado_4k": false,
+      "avaliacao_4k": "Abaixo do objetivo 4K AAA",
+      "media_90_dias_eur": 1799.9,
+      "minimo_historico_disponivel_eur": 1799.9,
+      "classificacao_preco": "possivel_bom_preco",
+      "alerta_recomendado": false,
+      "idade_dias": 0,
+      "fonte_descoberta": "compensa",
+      "validacao_pendente": [
+        "preço atual na página da loja",
+        "stock atual na página da loja",
+        "confirmar portes finais e condições no checkout"
+      ]
+    },
+    {
+      "classificacao": "acima_do_orcamento",
+      "titulo": "MSI MAG Infinite S AI 2NVM7 (Core Ultra 7 265F · 16 GB RAM · 1 TB · RTX 5060 Ti) desde 1.749,00 € — Compensa",
+      "resumo": "MSI MAG Infinite S AI 2NVM7 Core Ultra 7 265F · 16 GB RAM · 1 TB · RTX 5060 Ti Torre · 1 loja 1.749,00 € com portes Preço habitual",
+      "url_origem": "https://compensa.com.pt/p/msi-mag-infinite-s-ai-2nvm7-010eu-core-ultra-7-265f-16-gb-ram-1-tb",
+      "url_produto_direto": "https://compensa.com.pt/ir/6904?de=%2Fp%2Fmsi-mag-infinite-s-ai-2nvm7-010eu-core-ultra-7-265f-16-gb-ram-1-tb",
+      "url_comparador": "https://compensa.com.pt/p/msi-mag-infinite-s-ai-2nvm7-010eu-core-ultra-7-265f-16-gb-ram-1-tb",
+      "dominio_origem": "compensa.com.pt",
+      "preco_mencionado_eur": 1749.0,
+      "preco_confirmado": false,
+      "preco_loja_confirmado_eur": null,
+      "preco_compensa_eur": 1749.0,
+      "preco_com_portes_eur": 1749.0,
+      "preco_total_compensa_confirmado": true,
+      "moeda_preco": "EUR",
+      "fonte_preco": "Compensa, sem confirmação na loja",
+      "stock_confirmado": false,
+      "em_stock": null,
+      "stock_compensa_confirmado": true,
+      "em_stock_compensa": true,
+      "vendedor": "Darty",
+      "vendedor_confirmado": false,
+      "ofertas_lojas": [
+        {
+          "loja": "Darty",
+          "url": "https://compensa.com.pt/ir/6904?de=%2Fp%2Fmsi-mag-infinite-s-ai-2nvm7-010eu-core-ultra-7-265f-16-gb-ram-1-tb"
+        }
+      ],
+      "gpu": "RTX 5060 Ti",
+      "vram_gb": null,
+      "nivel_4k_orientativo": 5,
+      "adequado_4k": false,
+      "avaliacao_4k": "Abaixo do objetivo 4K AAA",
+      "media_90_dias_eur": 1775.67,
+      "minimo_historico_disponivel_eur": 1749.0,
+      "classificacao_preco": "preco_habitual",
+      "alerta_recomendado": false,
+      "idade_dias": 0,
+      "fonte_descoberta": "compensa",
+      "validacao_pendente": [
+        "preço atual na página da loja",
+        "stock atual na página da loja",
+        "confirmar portes finais e condições no checkout"
+      ]
+    },
+    {
+      "classificacao": "acima_do_orcamento",
+      "titulo": "HP Z1 Tower G1i Desktop PC (Core Ultra 9 285 · 32 GB RAM · 1 TB · RTX 5060 Ti) desde 3.399,90 € — Compensa",
+      "resumo": "HP Z1 Tower G1i Desktop PC Core Ultra 9 285 · 32 GB RAM · 1 TB · RTX 5060 Ti Torre · 1 loja 3.399,90 € com portes",
+      "url_origem": "https://compensa.com.pt/p/hp-z1-tower-g1i-desktop-pc-core-ultra-9-285-32-gb-ram-1-tb",
+      "url_produto_direto": "https://compensa.com.pt/ir/32156?de=%2Fp%2Fhp-z1-tower-g1i-desktop-pc-core-ultra-9-285-32-gb-ram-1-tb",
+      "url_comparador": "https://compensa.com.pt/p/hp-z1-tower-g1i-desktop-pc-core-ultra-9-285-32-gb-ram-1-tb",
+      "dominio_origem": "compensa.com.pt",
+      "preco_mencionado_eur": 3399.9,
+      "preco_confirmado": false,
+      "preco_loja_confirmado_eur": null,
+      "preco_compensa_eur": 3399.9,
+      "preco_com_portes_eur": 3399.9,
+      "preco_total_compensa_confirmado": true,
+      "moeda_preco": "EUR",
+      "fonte_preco": "Compensa, sem confirmação na loja",
+      "stock_confirmado": false,
+      "em_stock": null,
+      "stock_compensa_confirmado": true,
+      "em_stock_compensa": false,
+      "vendedor": "Novo Atalho",
+      "vendedor_confirmado": false,
+      "ofertas_lojas": [
+        {
+          "loja": "Novo Atalho",
+          "url": "https://compensa.com.pt/ir/32156?de=%2Fp%2Fhp-z1-tower-g1i-desktop-pc-core-ultra-9-285-32-gb-ram-1-tb"
+        },
+        {
+          "loja": "Chip7",
+          "url": "https://compensa.com.pt/ir/54310?de=%2Fp%2Fhp-z1-tower-g1i-desktop-pc-core-ultra-9-285-32-gb-ram-1-tb"
+        }
+      ],
+      "gpu": "RTX 5060 Ti",
+      "vram_gb": null,
+      "nivel_4k_orientativo": 5,
+      "adequado_4k": false,
+      "avaliacao_4k": "Abaixo do objetivo 4K AAA",
+      "media_90_dias_eur": 3399.9,
+      "minimo_historico_disponivel_eur": 3399.9,
+      "classificacao_preco": "sem_classificacao",
+      "alerta_recomendado": false,
+      "idade_dias": 0,
+      "fonte_descoberta": "compensa",
+      "validacao_pendente": [
+        "preço atual na página da loja",
+        "stock atual na página da loja",
+        "confirmar portes finais e condições no checkout"
+      ]
+    },
+    {
+      "classificacao": "acima_do_orcamento",
+      "titulo": "Lenovo LOQ Tower 26ADR10 (Ryzen 7 8745HX · 32 GB RAM · 1 TB · RTX 5060 · Sem sistema operativo) desde 1.594,80 € — Compensa",
+      "resumo": "Lenovo LOQ Tower 26ADR10 Ryzen 7 8745HX · 32 GB RAM · 1 TB · RTX 5060 · Sem sistema operativo Torre · 5 lojas desde 1.594,80 € com portes Acima do habitual",
+      "url_origem": "https://compensa.com.pt/p/lenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb",
+      "url_produto_direto": "https://compensa.com.pt/ir/16544?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb",
+      "url_comparador": "https://compensa.com.pt/p/lenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb",
+      "dominio_origem": "compensa.com.pt",
+      "preco_mencionado_eur": 1594.8,
+      "preco_confirmado": false,
+      "preco_loja_confirmado_eur": null,
+      "preco_compensa_eur": 1594.8,
+      "preco_com_portes_eur": 1594.8,
+      "preco_total_compensa_confirmado": true,
+      "moeda_preco": "EUR",
+      "fonte_preco": "Compensa, sem confirmação na loja",
+      "stock_confirmado": false,
+      "em_stock": null,
+      "stock_compensa_confirmado": true,
+      "em_stock_compensa": true,
+      "vendedor": "Tek4life",
+      "vendedor_confirmado": false,
+      "ofertas_lojas": [
+        {
+          "loja": "Tek4life",
+          "url": "https://compensa.com.pt/ir/16544?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb"
+        },
+        {
+          "loja": "PCDiga",
+          "url": "https://compensa.com.pt/ir/65680?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb"
+        },
+        {
+          "loja": "Loja no Compensa",
+          "url": "https://compensa.com.pt/ir/63924?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb"
+        },
+        {
+          "loja": "Worten",
+          "url": "https://compensa.com.pt/ir/20822?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb"
+        },
+        {
+          "loja": "Novo Atalho",
+          "url": "https://compensa.com.pt/ir/49821?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb"
+        },
+        {
+          "loja": "Chip7",
+          "url": "https://compensa.com.pt/ir/57052?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb"
+        }
+      ],
+      "gpu": "RTX 5060",
+      "vram_gb": 8,
+      "nivel_4k_orientativo": 3,
+      "adequado_4k": false,
+      "avaliacao_4k": "Abaixo do objetivo 4K AAA",
+      "media_90_dias_eur": 1502.89,
+      "minimo_historico_disponivel_eur": 1349.0,
+      "classificacao_preco": "acima_do_habitual",
+      "alerta_recomendado": false,
+      "idade_dias": 0,
+      "fonte_descoberta": "compensa",
+      "validacao_pendente": [
+        "preço atual na página da loja",
+        "stock atual na página da loja",
+        "confirmar portes finais e condições no checkout"
+      ]
+    },
+    {
+      "classificacao": "acima_do_orcamento",
+      "titulo": "Lenovo ThinkStation P2 Tower Gen 2 (Core Ultra 7 265 · 32 GB RAM · 1 TB · RTX 5060) desde 2.802,90 € — Compensa",
+      "resumo": "Lenovo ThinkStation P2 Tower Gen 2 Core Ultra 7 265 · 32 GB RAM · 1 TB · RTX 5060 Torre · 2 lojas 2.802,90 € com portes",
+      "url_origem": "https://compensa.com.pt/p/lenovo-thinkstation-p2-tower-gen-2-core-ultra-7-265-32-gb-ram-1-tb",
+      "url_produto_direto": "https://compensa.com.pt/ir/53659?de=%2Fp%2Flenovo-thinkstation-p2-tower-gen-2-core-ultra-7-265-32-gb-ram-1-tb",
+      "url_comparador": "https://compensa.com.pt/p/lenovo-thinkstation-p2-tower-gen-2-core-ultra-7-265-32-gb-ram-1-tb",
+      "dominio_origem": "compensa.com.pt",
+      "preco_mencionado_eur": 2802.9,
+      "preco_confirmado": false,
+      "preco_loja_confirmado_eur": null,
+      "preco_compensa_eur": 2802.9,
+      "preco_com_portes_eur": 2802.9,
+      "preco_total_compensa_confirmado": true,
+      "moeda_preco": "EUR",
+      "fonte_preco": "Compensa, sem confirmação na loja",
+      "stock_confirmado": false,
+      "em_stock": null,
+      "stock_compensa_confirmado": true,
+      "em_stock_compensa": true,
+      "vendedor": "Chip7",
+      "vendedor_confirmado": false,
+      "ofertas_lojas": [
+        {
+          "loja": "Chip7",
+          "url": "https://compensa.com.pt/ir/53659?de=%2Fp%2Flenovo-thinkstation-p2-tower-gen-2-core-ultra-7-265-32-gb-ram-1-tb"
+        },
+        {
+          "loja": "Novo Atalho",
+          "url": "https://compensa.com.pt/ir/48606?de=%2Fp%2Flenovo-thinkstation-p2-tower-gen-2-core-ultra-7-265-32-gb-ram-1-tb"
+        }
+      ],
+      "gpu": "RTX 5060",
+      "vram_gb": 8,
+      "nivel_4k_orientativo": 3,
+      "adequado_4k": false,
+      "avaliacao_4k": "Abaixo do objetivo 4K AAA",
+      "media_90_dias_eur": 2842.15,
+      "minimo_historico_disponivel_eur": 2802.9,
+      "classificacao_preco": "sem_classificacao",
+      "alerta_recomendado": false,
+      "idade_dias": 0,
+      "fonte_descoberta": "compensa",
+      "validacao_pendente": [
+        "preço atual na página da loja",
+        "stock atual na página da loja",
+        "confirmar portes finais e condições no checkout"
+      ]
+    },
+    {
+      "classificacao": "acima_do_orcamento",
+      "titulo": "Lenovo ThinkStation P2 Tower Gen 2 (Core Ultra 9 285 · 32 GB RAM · 1 TB · RTX 5060) desde 3.356,90 € — Compensa",
+      "resumo": "Lenovo ThinkStation P2 Tower Gen 2 Core Ultra 9 285 · 32 GB RAM · 1 TB · RTX 5060 Torre · 2 lojas 3.356,90 € com portes",
+      "url_origem": "https://compensa.com.pt/p/lenovo-thinkstation-p2-tower-gen-2-core-ultra-9-285-32-gb-ram-1-tb",
+      "url_produto_direto": "https://compensa.com.pt/ir/57318?de=%2Fp%2Flenovo-thinkstation-p2-tower-gen-2-core-ultra-9-285-32-gb-ram-1-tb",
+      "url_comparador": "https://compensa.com.pt/p/lenovo-thinkstation-p2-tower-gen-2-core-ultra-9-285-32-gb-ram-1-tb",
+      "dominio_origem": "compensa.com.pt",
+      "preco_mencionado_eur": 3356.9,
+      "preco_confirmado": false,
+      "preco_loja_confirmado_eur": null,
+      "preco_compensa_eur": 3356.9,
+      "preco_com_portes_eur": 3356.9,
+      "preco_total_compensa_confirmado": true,
+      "moeda_preco": "EUR",
+      "fonte_preco": "Compensa, sem confirmação na loja",
+      "stock_confirmado": false,
+      "em_stock": null,
+      "stock_compensa_confirmado": true,
+      "em_stock_compensa": true,
+      "vendedor": "Chip7",
+      "vendedor_confirmado": false,
+      "ofertas_lojas": [
+        {
+          "loja": "Chip7",
+          "url": "https://compensa.com.pt/ir/57318?de=%2Fp%2Flenovo-thinkstation-p2-tower-gen-2-core-ultra-9-285-32-gb-ram-1-tb"
+        },
+        {
+          "loja": "Loja no Compensa",
+          "url": "https://compensa.com.pt/ir/54740?de=%2Fp%2Flenovo-thinkstation-p2-tower-gen-2-core-ultra-9-285-32-gb-ram-1-tb"
+        },
+        {
+          "loja": "Novo Atalho",
+          "url": "https://compensa.com.pt/ir/32539?de=%2Fp%2Flenovo-thinkstation-p2-tower-gen-2-core-ultra-9-285-32-gb-ram-1-tb"
+        }
+      ],
+      "gpu": "RTX 5060",
+      "vram_gb": 8,
+      "nivel_4k_orientativo": 3,
+      "adequado_4k": false,
+      "avaliacao_4k": "Abaixo do objetivo 4K AAA",
+      "media_90_dias_eur": 3357.65,
+      "minimo_historico_disponivel_eur": 3287.9,
+      "classificacao_preco": "sem_classificacao",
+      "alerta_recomendado": false,
+      "idade_dias": 0,
+      "fonte_descoberta": "compensa",
+      "validacao_pendente": [
+        "preço atual na página da loja",
+        "stock atual na página da loja",
+        "confirmar portes finais e condições no checkout"
+      ]
+    },
+    {
+      "classificacao": "acima_do_orcamento",
+      "titulo": "Lenovo LOQ Tower 26ADR10 (Ryzen 7 8745HX · 32 GB RAM · 1 TB · RTX 5060) desde 1.599,99 € — Compensa",
+      "resumo": "Lenovo LOQ Tower 26ADR10 Ryzen 7 8745HX · 32 GB RAM · 1 TB · RTX 5060 Torre · 1 loja 1.599,99 € com portes Preço habitual",
+      "url_origem": "https://compensa.com.pt/p/lenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5060",
+      "url_produto_direto": "https://compensa.com.pt/ir/6542?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5060",
+      "url_comparador": "https://compensa.com.pt/p/lenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5060",
+      "dominio_origem": "compensa.com.pt",
+      "preco_mencionado_eur": 1599.99,
+      "preco_confirmado": false,
+      "preco_loja_confirmado_eur": null,
+      "preco_compensa_eur": 1599.99,
+      "preco_com_portes_eur": 1599.99,
+      "preco_total_compensa_confirmado": true,
+      "moeda_preco": "EUR",
+      "fonte_preco": "Compensa, sem confirmação na loja",
+      "stock_confirmado": false,
+      "em_stock": null,
+      "stock_compensa_confirmado": true,
+      "em_stock_compensa": true,
+      "vendedor": "Darty",
+      "vendedor_confirmado": false,
+      "ofertas_lojas": [
+        {
+          "loja": "Darty",
+          "url": "https://compensa.com.pt/ir/6542?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5060"
+        },
+        {
+          "loja": "Worten",
+          "url": "https://compensa.com.pt/ir/21081?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5060"
+        },
+        {
+          "loja": "Chip7",
+          "url": "https://compensa.com.pt/ir/55345?de=%2Fp%2Flenovo-loq-tower-26adr10-ryzen-7-8745hx-32-gb-ram-1-tb-rtx-5060"
+        }
+      ],
+      "gpu": "RTX 5060",
+      "vram_gb": 8,
+      "nivel_4k_orientativo": 3,
+      "adequado_4k": false,
+      "avaliacao_4k": "Abaixo do objetivo 4K AAA",
+      "media_90_dias_eur": 1599.66,
+      "minimo_historico_disponivel_eur": 1599.0,
+      "classificacao_preco": "preco_habitual",
+      "alerta_recomendado": false,
+      "idade_dias": 0,
+      "fonte_descoberta": "compensa",
+      "validacao_pendente": [
+        "preço atual na página da loja",
+        "stock atual na página da loja",
+        "confirmar portes finais e condições no checkout"
+      ]
+    },
+    {
+      "classificacao": "acima_do_orcamento",
+      "titulo": "Lenovo LOQ Tower 17IRR9 (Core i7-14700 · 32 GB RAM · 1 TB · RTX 5060 · Sem sistema operativo) desde 1.699,00 € — Compensa",
+      "resumo": "Lenovo LOQ Tower 17IRR9 Core i7-14700 · 32 GB RAM · 1 TB · RTX 5060 · Sem sistema operativo Torre · 1 loja 1.699,00 € com portes Preço habitual",
+      "url_origem": "https://compensa.com.pt/p/lenovo-loq-tower-17irr9-core-i7-14700-32-gb-ram-1-tb",
+      "url_produto_direto": "https://compensa.com.pt/ir/52687?de=%2Fp%2Flenovo-loq-tower-17irr9-core-i7-14700-32-gb-ram-1-tb",
+      "url_comparador": "https://compensa.com.pt/p/lenovo-loq-tower-17irr9-core-i7-14700-32-gb-ram-1-tb",
+      "dominio_origem": "compensa.com.pt",
+      "preco_mencionado_eur": 1699.0,
+      "preco_confirmado": false,
+      "preco_loja_confirmado_eur": null,
+      "preco_compensa_eur": 1699.0,
+      "preco_com_portes_eur": 1699.0,
+      "preco_total_compensa_confirmado": true,
+      "moeda_preco": "EUR",
+      "fonte_preco": "Compensa, sem confirmação na loja",
+      "stock_confirmado": false,
+      "em_stock": null,
+      "stock_compensa_confirmado": true,
+      "em_stock_compensa": true,
+      "vendedor": "Chip7",
+      "vendedor_confirmado": false,
+      "ofertas_lojas": [
+        {
+          "loja": "Chip7",
+          "url": "https://compensa.com.pt/ir/52687?de=%2Fp%2Flenovo-loq-tower-17irr9-core-i7-14700-32-gb-ram-1-tb"
+        },
+        {
+          "loja": "Worten",
+          "url": "https://compensa.com.pt/ir/20476?de=%2Fp%2Flenovo-loq-tower-17irr9-core-i7-14700-32-gb-ram-1-tb"
+        }
+      ],
+      "gpu": "RTX 5060",
+      "vram_gb": 8,
+      "nivel_4k_orientativo": 3,
+      "adequado_4k": false,
+      "avaliacao_4k": "Abaixo do objetivo 4K AAA",
+      "media_90_dias_eur": 1627.57,
+      "minimo_historico_disponivel_eur": 1499.0,
       "classificacao_preco": "preco_habitual",
       "alerta_recomendado": false,
       "idade_dias": 0,
