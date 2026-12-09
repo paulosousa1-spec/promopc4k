@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # PromoPC 4K - comparador portugues + validacao de computadores gaming
-# Versao 0.8.6
+# Versao 0.8.7
 # Fonte principal: Compensa (precos totais, lojas, portes e historico quando disponivel).
 # Fonte secundaria: Bing RSS. Nao publica produtos sem identificar uma GPU dedicada.
 import html, json, re, time, urllib.parse, urllib.request
@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "0.8.6"
+VERSION = "0.8.7"
 MAX_PRICE = 1400.0
 MAX_PRODUCTS = 60
 OUTPUT = Path("dados/ofertas.json")
@@ -37,8 +37,13 @@ GPU_PATTERNS = [
 def clean(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", " ", s or ""))).strip()
 
-def fetch(url, timeout=12):
-    req=urllib.request.Request(url,headers={"User-Agent":UA,"Accept-Language":"pt-PT,pt;q=0.9,en;q=0.7"})
+def fetch(url, timeout=12, referer=None):
+    headers={"User-Agent":UA,"Accept-Language":"pt-PT,pt;q=0.9,en;q=0.7"}
+    if referer:
+        headers.update({"Referer":referer,"Origin":"https://compensa.com.pt",
+                        "Sec-Fetch-Mode":"navigate","Sec-Fetch-Dest":"document",
+                        "Sec-Fetch-User":"?1","Upgrade-Insecure-Requests":"1"})
+    req=urllib.request.Request(url,headers=headers)
     with urllib.request.urlopen(req,timeout=timeout) as r:
         return r.geturl(),r.read(5_000_000).decode(r.headers.get_content_charset() or "utf-8","replace")
 
@@ -122,10 +127,10 @@ def iter_dicts(obj):
     elif isinstance(obj,list):
         for value in obj: yield from iter_dicts(value)
 
-def verify_store_offer(url,expected_gpu,fallback_shop):
+def verify_store_offer(url,expected_gpu,fallback_shop,referer=None):
     """Confirma o produto, preço e disponibilidade na página da loja."""
     try:
-        final,page=fetch(url,timeout=8)
+        final,page=fetch(url,timeout=8,referer=referer)
         host=(urllib.parse.urlparse(final).hostname or "").lower()
         if not host or "compensa.com.pt" in host: return None
         parser=PageParser(); parser.feed(page)
@@ -133,7 +138,7 @@ def verify_store_offer(url,expected_gpu,fallback_shop):
         found_gpu,_,_=gpu_detect(text)
         if found_gpu!=expected_gpu: return None
         shop=fallback_shop
-        for domain,label in (("pcdiga","PCDIGA"),("worten","Worten"),("globaldata","Globaldata"),
+        for domain,label in (("pcdiga","PCDIGA"),("worten","Worten"),("globaldata","Globaldata"),("darty","Darty"),
                              ("chip7","Chip7"),("chiptec","Chiptec"),("tek4life","Tek4life"),
                              ("fnac","FNAC"),("amazon","Amazon.pt"),("pccomponentes","PcComponentes")):
             if domain in host: shop=label; break
@@ -219,7 +224,7 @@ def parse_product(url,title,source):
         if not stores and "compensa.com.pt" not in (urllib.parse.urlparse(final).hostname or ""):
             stores=[{"loja":urllib.parse.urlparse(final).hostname or "Loja","url":final}]
         for store in stores[:3]:
-            checked=verify_store_offer(store["url"],gpu,store["loja"])
+            checked=verify_store_offer(store["url"],gpu,store["loja"],final)
             if checked: store.update(checked)
         selected=next((x for x in stores if x.get("verificado") and x.get("preco_loja_eur") is not None and x.get("stock_confirmado_na_loja") is True),None)
         if selected is None:
