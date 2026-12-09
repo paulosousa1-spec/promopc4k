@@ -9,12 +9,12 @@ from html.parser import HTMLParser
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "0.8.0"
+VERSION = "0.8.1"
 MAX_PRICE = 1400.0
 MAX_PRODUCTS = 100
 OUTPUT = Path("dados/ofertas.json")
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
-COMPENSA_CATEGORY = "https://compensa.com.pt/c/computadores"
+COMPENSA_CATEGORIES = ["https://compensa.com.pt/c/computadores"] + [f"https://compensa.com.pt/c/computadores?pagina={n}" for n in range(2,9)]
 SEARCH_QUERIES = [
     'site:compensa.com.pt/p/ computador torre RTX 5070',
     'site:compensa.com.pt/p/ computador torre RTX 5060 Ti',
@@ -60,10 +60,10 @@ class PageParser(HTMLParser):
 def gpu_detect(text):
     u=(text or "").upper().replace("GEFORCE ","")
     for model,vram,tier in GPU_PATTERNS:
-        if model in u:
-            if model=="RTX 5060 TI":
+        if model.upper() in u:
+            if model.upper()=="RTX 5060 TI":
                 m=re.search(r"RTX\s*5060\s*TI\D{0,10}(8|16)\s*GB",u); vram=int(m.group(1)) if m else None
-            if model=="RX 9060 XT":
+            if model.upper()=="RX 9060 XT":
                 m=re.search(r"RX\s*9060\s*XT\D{0,10}(8|16)\s*GB",u); vram=int(m.group(1)) if m else None
             return model,vram,tier
     return None,None,None
@@ -83,17 +83,20 @@ def euro(s):
 
 def discover_compensa():
     found={}
-    try:
-        final,page=fetch(COMPENSA_CATEGORY)
-        p=PageParser(); p.feed(page)
-        for href,title in p.links:
-            full=urllib.parse.urljoin(final,href)
-            if "/p/" in urllib.parse.urlparse(full).path and title:
-                model,_,_=gpu_detect(title)
-                if model: found[full.split("?")[0]]=(full,title,"compensa")
-        print("Compensa: ligações de produto gaming encontradas:",len(found))
-    except Exception as e:
-        print("Compensa categoria falhou:",str(e)[:180])
+    for category in COMPENSA_CATEGORIES:
+        try:
+            final,page=fetch(category)
+            p=PageParser(); p.feed(page)
+            for href,title in p.links:
+                full=urllib.parse.urljoin(final,href)
+                if "/p/" in urllib.parse.urlparse(full).path and title:
+                    model,_,_=gpu_detect(title)
+                    if model: found[full.split("?")[0]]=(full,title,"compensa")
+            print("Compensa página",category.split("pagina=")[-1] if "pagina=" in category else "1",
+                  "- candidatos acumulados:",len(found))
+        except Exception as e:
+            print("Compensa categoria falhou:",category,str(e)[:140])
+        time.sleep(0.25)
     return found
 
 def discover_bing():
@@ -130,13 +133,20 @@ def parse_product(url,title,source):
         if m: price=euro(m.group(1))
     # Vendor links are taken from the comparator's own offer rows.
     stores=[]
-    for href,label in p.links:
-        label=clean(label)
-        if not label: continue
-        if re.search(r"(PCDiga|Worten|Globaldata|Chip7|Chiptec|Tek4life|Novo Atalho|FNAC|Amazon|PcComponentes)",label,re.I):
-            direct=urllib.parse.urljoin(final,href)
-            if direct.startswith("http") and direct not in [x["url"] for x in stores]:
-                stores.append({"loja":label[:80],"url":direct})
+    # Compensa links use /ir/ redirects; the shop name is printed in the same offer row.
+    for match in re.finditer(r"""<a[^>]+href=["']([^"']*/ir/[^"']*)["'][^>]*>(.*?)</a>""",page,re.I|re.S):
+        direct=urllib.parse.urljoin(final,html.unescape(match.group(1)))
+        before=clean(page[max(0,match.start()-650):match.start()])
+        names=re.findall(r"(PCDiga|Worten|Globaldata|Chip7|Chiptec|Tek4life|Novo Atalho|FNAC|Amazon|PcComponentes)",before,re.I)
+        shop=names[-1] if names else "Loja no Compensa"
+        if direct.startswith("http") and direct not in [x["url"] for x in stores]:
+            stores.append({"loja":shop,"url":direct})
+    if not stores:
+        for href,label in p.links:
+            if re.search(r"(PCDiga|Worten|Globaldata|Chip7|Chiptec|Tek4life|Novo Atalho|FNAC|Amazon|PcComponentes)",label,re.I):
+                direct=urllib.parse.urljoin(final,href)
+                if direct.startswith("http") and direct not in [x["url"] for x in stores]:
+                    stores.append({"loja":clean(label)[:80],"url":direct})
     # Best store and stock status.
     seller=None
     m=re.search(r"\bna\s+([A-ZÁÉÍÓÚ][A-Za-zÁÉÍÓÚáéíóú0-9 ._-]{1,35})\s*[·|]",txt)
@@ -146,8 +156,20 @@ def parse_product(url,title,source):
     avg=minimum=None
     m=re.search(r"Média 90 dias\s*([0-9][0-9.]*,[0-9]{2})\s*€?",txt,re.I)
     if m: avg=euro(m.group(1))
-    m=re.search(r"Mínimo\s+\d+\s+dias\s*([0-9][0-9.]*,[0-9]{2})\s*€?",txt,re.I)
+    m=re.search(r"Mínimo\s+\d+\s+dias\s*[:：]?\s*([0-9][0-9.]*,[0-9]{2})\s*€?",txt,re.I)
     if m: minimum=euro(m.group(1))
+    price_tag="sem_classificacao"
+    tag_text=title+" "+txt
+    if re.search(r"Preço mínimo histórico|Mínimo histórico|Novo mínimo",tag_text,re.I):
+        price_tag="minimo_historico"
+    elif re.search(r"\bBom preço\b",tag_text,re.I):
+        price_tag="bom_preco_compensa"
+    elif re.search(r"Acima do habitual",tag_text,re.I):
+        price_tag="acima_do_habitual"
+    elif re.search(r"Preço habitual",tag_text,re.I):
+        price_tag="preco_habitual"
+    elif price is not None and avg is not None and price <= avg*0.95:
+        price_tag="possivel_bom_preco"
     name=None
     for tag in re.findall(r"<title[^>]*>(.*?)</title>",page,re.I|re.S):
         name=clean(tag); break
@@ -178,6 +200,8 @@ def parse_product(url,title,source):
         "vendedor":seller,"vendedor_confirmado":bool(seller),
         "ofertas_lojas":stores,"gpu":gpu,"vram_gb":vram,"nivel_4k_orientativo":tier,
         "media_90_dias_eur":avg,"minimo_historico_disponivel_eur":minimum,
+        "classificacao_preco":price_tag,
+        "alerta_recomendado":bool(price is not None and price<=MAX_PRICE and stock is True and price_tag in ("minimo_historico","bom_preco_compensa","possivel_bom_preco")),
         "idade_dias":0,"fonte_descoberta":source,
         "validacao_pendente":pending
     }
@@ -210,7 +234,7 @@ def main():
         "paginas_produto_encontradas":len(candidates),"paginas_loja_analisadas":len(results),
         "total_pistas":len(results),"contagem_por_classificacao":counts,
         "erros":errors,
-        "nota":"Compensa agrega preços e portes de lojas portuguesas. A ligação do comparador e a ligação direta da loja são separadas. Confirmar sempre preço/stock no checkout; não há garantia de histórico para todos os produtos.",
+        "nota":"Compensa agrega preços e portes de lojas portuguesas. Preço habitual não é promoção; alerta_recomendado só fica ativo para preço historicamente baixo/bom preço. Confirmar sempre no checkout.",
         "ofertas":results
     }
     OUTPUT.parent.mkdir(parents=True,exist_ok=True)
