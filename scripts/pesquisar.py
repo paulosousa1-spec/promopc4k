@@ -31,7 +31,7 @@ QUERIES = [
     'site:fnac.pt desktop gaming RTX 5070 OR RTX 5070 Ti OR RX 9070 XT',
     'site:mediamarkt.pt PC gaming RTX 5070 OR RTX 5070 Ti OR RX 9070 XT',
     'site:kuantokusta.pt computador gaming RTX 5070 OR RTX 5070 Ti',
-    'site:amazon.es computador gaming RTX 5070 Portugal',
+    'site:amazon.pt computador gaming RTX 5070 Portugal',
     '"PC gaming" RTX 5070 Ti preço Portugal',
     '"PC gaming" RTX 5070 preço Portugal',
     '"PC gaming" RX 9070 XT preço Portugal',
