@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # PromoPC 4K - comparador portugues + validacao de computadores gaming
-# Versao 0.8.4
+# Versao 0.8.5
 # Fonte principal: Compensa (precos totais, lojas, portes e historico quando disponivel).
 # Fonte secundaria: Bing RSS. Nao publica produtos sem identificar uma GPU dedicada.
 import html, json, re, time, urllib.parse, urllib.request
@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "0.8.4"
+VERSION = "0.8.5"
 MAX_PRICE = 1400.0
 MAX_PRODUCTS = 60
 OUTPUT = Path("dados/ofertas.json")
@@ -156,7 +156,7 @@ def verify_store_offer(url,expected_gpu,fallback_shop):
         if price is None and currency=="EUR":
             price=euro(metas.get("product:price:amount") or metas.get("og:price:amount"))
         if price is None:
-            m=re.search(r"([0-9][0-9.]*,[0-9]{2})\s*€",text)
+            m=re.search(r"((?:[0-9]{1,3}(?:[ .][0-9]{3})+|[0-9]+),[0-9]{2})\s*€",text)
             if m: price=euro(m.group(1))
         if re.search(r"\b(esgotado|sem stock|fora de stock|indispon[ií]vel|out of stock|sold out|não disponível)\b",text,re.I):
             stock=False
